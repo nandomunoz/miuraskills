@@ -1,0 +1,115 @@
+{
+  "textos": [
+    [
+      "Física de andar por casa",
+      "Everyday physics",
+      "فيزياء الحياة اليومية"
+    ],
+    [
+      "¿Por qué flota un barco de <span class=\"resalte\">acero</span>?",
+      "Why does a <span class=\"resalte\">steel</span> ship float?",
+      "لماذا تطفو سفينة من <span class=\"resalte\">الفولاذ</span>؟"
+    ],
+    [
+      "Un tornillo se hunde. Un barco enorme, no.",
+      "A screw sinks. A huge ship doesn’t.",
+      "البرغي يغرق. والسفينة الضخمة لا."
+    ],
+    [
+      "Los dos son de acero",
+      "Both are made of steel",
+      "كلاهما من الفولاذ"
+    ],
+    [
+      "top:560px\">Se hunde",
+      "top:560px\">It sinks",
+      "top:560px\">يغرق"
+    ],
+    [
+      "top:860px\">Flota",
+      "top:860px\">It floats",
+      "top:860px\">تطفو"
+    ],
+    [
+      "El barco <span class=\"acento\">aparta agua</span> para hacerse sitio",
+      "The ship <span class=\"acento\">pushes water aside</span> to make room",
+      "<span class=\"acento\">تزيح السفينة الماء</span> لتأخذ مكانها"
+    ],
+    [
+      "Esa agua lo <span class=\"acento\">empuja hacia arriba</span>",
+      "That water <span class=\"acento\">pushes it upwards</span>",
+      "هذا الماء <span class=\"acento\">يدفعها إلى الأعلى</span>"
+    ],
+    [
+      "Baja hasta que <span class=\"acento\">las dos fuerzas</span> se igualan",
+      "It goes down until <span class=\"acento\">the two forces</span> are equal",
+      "تهبط حتى تتساوى <span class=\"acento\">القوتان</span>"
+    ],
+    [
+      "Agua que aparta",
+      "Water it moves",
+      "الماء المُزاح"
+    ],
+    [
+      ">Peso<",
+      ">Weight<",
+      ">الوزن<"
+    ],
+    [
+      ">Empuje<",
+      ">Upthrust<",
+      ">قوة الطفو<"
+    ],
+    [
+      "Un kilo de acero, dos formas",
+      "One kilo of steel, two shapes",
+      "كيلوغرام من الفولاذ بشكلين"
+    ],
+    [
+      "Bola: aparta <span class=\"acento\">0,13 litros</span>",
+      "Ball: moves <span class=\"acento\">0.13 litres</span>",
+      "الكرة تزيح <span class=\"acento\">0.13 لتر</span>"
+    ],
+    [
+      "Cuenco: aparta <span class=\"acento\">1 litro</span>",
+      "Bowl: moves <span class=\"acento\">1 litre</span>",
+      "الوعاء يزيح <span class=\"acento\">لترًا واحدًا</span>"
+    ],
+    [
+      "Lo que decide es el agua",
+      "The water decides",
+      "الماء هو الذي يحسم"
+    ],
+    [
+      "<h3>Se hunde</h3>",
+      "<h3>It sinks</h3>",
+      "<h3>يغرق</h3>"
+    ],
+    [
+      "si pesa más que toda el agua que puede apartar.",
+      "if it weighs more than all the water it can move.",
+      "إذا كان أثقل من كل الماء الذي يمكنه إزاحته."
+    ],
+    [
+      "<h3>Flota</h3>",
+      "<h3>It floats</h3>",
+      "<h3>يطفو</h3>"
+    ],
+    [
+      "si le basta con apartar tanta agua como pesa.",
+      "if it only has to move as much water as it weighs.",
+      "إذا كفاه أن يزيح ماءً بقدر وزنه."
+    ],
+    [
+      "No basta con mirar cuánto pesa.",
+      "Don’t just look at how much it weighs.",
+      "لا تنظر إلى الوزن فقط."
+    ],
+    [
+      "Mira cuánta <span class=\"resalte\">agua aparta</span>.",
+      "Look at how much <span class=\"resalte\">water it moves</span>.",
+      "انظر إلى كمية <span class=\"resalte\">الماء المُزاح</span>."
+    ]
+  ],
+  "ar": []
+}

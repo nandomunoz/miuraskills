@@ -7,6 +7,7 @@ import { calm, clamp, halve } from "../utils.js";
 import CopyButton from "./CopyButton.vue";
 import PlayerIcon from "./PlayerIcon.vue";
 import SkillPlayer from "./SkillPlayer.vue";
+import SkillTech from "./SkillTech.vue";
 import TheBull from "./TheBull.vue";
 
 const props = defineProps({ skill: { type: Object, required: true } });
@@ -21,6 +22,7 @@ const hero = useTemplateRef("hero");
 const bull = useTemplateRef("bull");
 const player = useTemplateRef("player");
 const play = useTemplateRef("play");
+const tech = useTemplateRef("tech");
 const showing = ref(false);
 const shown = ref(false);
 const gone = ref(0);
@@ -28,6 +30,7 @@ const gone = ref(0);
 async function show() {
   if (showing.value) return;
   showing.value = true;
+  player.value.unlock();
   bull.value.open(0);
   await bull.value.morph(1, player.value.box());
   if (!showing.value) return;
@@ -57,7 +60,8 @@ function press({ target }) {
   if (!showing.value) show();
   else if (shown.value && (target.closest(".close") || !target.closest(".bar"))) close();
 }
-const key = (event) => event.key === "Escape" && showing.value && !document.fullscreenElement && close();
+// Con la ficha técnica abierta, Escape cierra solo la ficha.
+const key = (event) => event.key === "Escape" && !document.querySelector("dialog[open]") && showing.value && !document.fullscreenElement && close();
 
 // Al abrir una skill, los trozos del toro se juntan, y el play aparece cuando
 // ya está entero.
@@ -114,12 +118,13 @@ watch(() => props.skill.name, assemble, { flush: "post" });
       </template>
     </div>
     <div class="intro">
-      <h1 tabindex="-1" :style="{ '--n': longest }"><span v-for="line in lines" :key="line">{{ line }}</span></h1>
-      <p class="summary">{{ skill.summary }}</p>
+      <h1 tabindex="-1" :style="{ '--n': longest }"><span v-for="line in lines" :key="line" dir="ltr">{{ line }}</span></h1>
+      <p class="summary">{{ skill.summary }}<template v-if="skill.tech">{{ " " }}<button type="button" class="tech-link" aria-haspopup="dialog" @click="tech.open()">{{ t.tech }}</button></template></p>
       <div class="actions">
         <a class="more" href="#skills">{{ t.more }}</a>
         <CopyButton v-if="skill.prompt" :key="skill.name" :prompt="skill.prompt" />
       </div>
+      <SkillTech v-if="skill.tech" :key="skill.name" ref="tech" :skill="skill" />
     </div>
   </section>
 </template>

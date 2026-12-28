@@ -1,0 +1,226 @@
+{
+  "textos": [
+    [
+      "<title>/illo: primero el plan",
+      "<title>/illo: the plan comes first",
+      "<title>/illo: الخطة أولًا"
+    ],
+    [
+      "¿Tu agente sabe lo que <span class=\"resalte\">quieres</span>?",
+      "Does your agent know what you <span class=\"resalte\">want</span>?",
+      "هل يعرف وكيلك ما <span class=\"resalte\">تريد</span>؟"
+    ],
+    [
+      "O se lo está imaginando.",
+      "Or is it guessing?",
+      "أم أنه يخمّن؟"
+    ],
+    [
+      "Lo que no dices, lo <span class=\"acento\">supone</span>",
+      "What you don’t say, it <span class=\"acento\">assumes</span>",
+      "ما لا تقوله، <span class=\"acento\">يفترضه</span>"
+    ],
+    [
+      "Quiero una web para reservar plaza en mi taller.",
+      "I want a website to book a place in my workshop.",
+      "أريد موقعًا لحجز مكان في ورشتي."
+    ],
+    [
+      "¡Hecha!",
+      "Done!",
+      "تم!"
+    ],
+    [
+      "Se paga el mismo día",
+      "You pay on the day",
+      "الدفع في اليوم نفسه"
+    ],
+    [
+      "Sin lista de espera",
+      "No waiting list",
+      "بلا قائمة انتظار"
+    ],
+    [
+      "Hay que crear una cuenta",
+      "You need an account",
+      "يجب إنشاء حساب"
+    ],
+    [
+      "/illo <span class=\"acento\">pregunta</span> antes de empezar",
+      "/illo <span class=\"acento\">asks</span> before it starts",
+      "<span class=\"acento\">تسأل</span> <bdi dir=\"ltr\">/illo</bdi> قبل أن تبدأ"
+    ],
+    [
+      "¿Cómo se paga la plaza?",
+      "How do people pay for a place?",
+      "كيف يُدفع ثمن المكان؟"
+    ],
+    [
+      "<b>El mismo día</b>",
+      "<b>On the day</b>",
+      "<b>في اليوم نفسه</b>"
+    ],
+    [
+      "No hay que montar pagos. Alguien puede no venir.",
+      "No payments to set up. Some may not turn up.",
+      "لا حاجة إلى نظام دفع. قد يتغيب أحدهم."
+    ],
+    [
+      "Por internet, al reservar",
+      "Online, when booking",
+      "عبر الإنترنت عند الحجز"
+    ],
+    [
+      "Menos plazas vacías. Hace falta cobrar en la web.",
+      "Fewer empty places. The site must take payments.",
+      "أماكن فارغة أقل. يجب أن يقبل الموقع الدفع."
+    ],
+    [
+      "Una señal por internet",
+      "A deposit online",
+      "عربون عبر الإنترنت"
+    ],
+    [
+      "Punto medio. Hay que decidir las devoluciones.",
+      "A middle way. You have to decide on refunds.",
+      "حل وسط. يجب تحديد قواعد الاسترداد."
+    ],
+    [
+      "Reservas del taller",
+      "Workshop bookings",
+      "حجوزات الورشة"
+    ],
+    [
+      "¿Cómo se paga?",
+      "How do they pay?",
+      "كيف يُدفع؟"
+    ],
+    [
+      "Con una señal",
+      "With a deposit",
+      "بعربون"
+    ],
+    [
+      "¿Y si se llena?",
+      "What if it is full?",
+      "وإذا امتلأت؟"
+    ],
+    [
+      "<span class=\"a\">Lista de espera",
+      "<span class=\"a\">Waiting list",
+      "<span class=\"a\">قائمة انتظار"
+    ],
+    [
+      "¿Cuándo se devuelve?",
+      "When is it refunded?",
+      "متى يُسترد؟"
+    ],
+    [
+      "Hasta dos días antes",
+      "Up to two days before",
+      "حتى يومين قبل الموعد"
+    ],
+    [
+      "¿Cómo se avisa?",
+      "How are they told?",
+      "كيف يتم الإبلاغ؟"
+    ],
+    [
+      "<span class=\"a\">Por correo",
+      "<span class=\"a\">By email",
+      "<span class=\"a\">بالبريد الإلكتروني"
+    ],
+    [
+      "Un plan es un <span class=\"acento\">árbol</span> de decisiones",
+      "A plan is a <span class=\"acento\">tree</span> of decisions",
+      "الخطة <span class=\"acento\">شجرة</span> من القرارات"
+    ],
+    [
+      "Cada respuesta <span class=\"acento\">abre otra pregunta</span>",
+      "Every answer <span class=\"acento\">opens another question</span>",
+      "كل إجابة <span class=\"acento\">تفتح سؤالًا جديدًا</span>"
+    ],
+    [
+      "Sigue hasta que <span class=\"acento\">nada queda abierto</span>",
+      "It goes on until <span class=\"acento\">nothing is left open</span>",
+      "تستمر حتى <span class=\"acento\">لا يبقى سؤال مفتوح</span>"
+    ],
+    [
+      "Al final, te resume el plan",
+      "At the end, it sums up the plan",
+      "في النهاية تلخص لك الخطة"
+    ],
+    [
+      "Decidido",
+      "Decided",
+      "ما تقرر"
+    ],
+    [
+      "Señal, devolución y lista de espera.",
+      "Deposit, refunds and waiting list.",
+      "العربون والاسترداد وقائمة الانتظار."
+    ],
+    [
+      "Supuesto",
+      "Assumed",
+      "ما افتُرض"
+    ],
+    [
+      "Avisos por correo. Lo recomendó él y tú lo aceptas.",
+      "Notices by email. It suggested it and you accepted.",
+      "الإشعارات بالبريد: اقتراح منها وافقت عليه."
+    ],
+    [
+      "Fuera",
+      "Left out",
+      "ما استُبعد"
+    ],
+    [
+      "Cuentas y códigos de descuento.",
+      "Accounts and discount codes.",
+      "الحسابات ورموز الخصم."
+    ],
+    [
+      "Hasta que no digas que sí, no empieza",
+      "Until you say yes, it doesn’t start",
+      "لن تبدأ حتى توافق"
+    ],
+    [
+      "Primero se cierra el plan.",
+      "First, settle the plan.",
+      "نتفق على الخطة أولًا."
+    ],
+    [
+      "Después <span class=\"resalte\">se empieza</span>.",
+      "Then, <span class=\"resalte\">get started</span>.",
+      "ثم <span class=\"resalte\">نبدأ</span>."
+    ],
+    [
+      "0.04em\">/illo<",
+      "0.04em\">/illo<",
+      "0.04em\"><bdi dir=\"ltr\">/illo</bdi><"
+    ]
+  ],
+  "ar": [
+    [
+      "left:120px;top:535px",
+      "left:1360px;top:535px"
+    ],
+    [
+      "n3\" style=\"left:1360px;top:355px",
+      "n3\" style=\"left:120px;top:355px"
+    ],
+    [
+      "n4\" style=\"left:1360px;top:715px",
+      "n4\" style=\"left:120px;top:715px"
+    ],
+    [
+      "x: 700, y: 600",
+      "x: 1220, y: 600"
+    ],
+    [
+      "inset(0% 100% 0% 0% round",
+      "inset(0% 0% 0% 100% round"
+    ]
+  ]
+}

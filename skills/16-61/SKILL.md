@@ -3,17 +3,25 @@ name: 16-61
 description: Checks whether a project works for people aged 16 to 61 and says what to change so that it does. It reviews who the project speaks to, its words, legibility, ease of use, content and data, with evidence from the project itself. Use it when the user types /16-61 or asks whether a website, an app, a document or an idea suits an audience from 16 to 61 years old.
 license: MIT
 metadata:
+  collection: miuraskills
   title: /16-61
+  headline: "comprueba si tu proyecto sirve de los 16 a los 61 años"
+  headline-en: "check that your project works from age 16 to 61"
+  headline-ar: "هل يناسب مشروعك من عمره 16 إلى 61 عامًا؟"
   summary: Comprueba si tu proyecto funciona para alguien de 16 años y para alguien de 61, y te dice qué cambiar para que así sea.
   tags: público, revisión
   date: 2026-12-28
-  example: example.webm
-  example-alt: Alguien escribe /16-61 para revisar la web de su taller. El agente la recorre con cuatro edades y responde «Sí, con cambios», con tres problemas, dónde está cada uno y cómo arreglarlo. Al final pregunta qué cambios hace.
-  example-alt-en: "Someone types /16-61 to review the website of their workshop. The agent goes through it as four ages and answers \"Yes, with changes\", with three problems, where each one is and how to fix it. At the end it asks which changes to make."
+  example: example.mp4
+  example-alt: "Un vídeo pregunta si algo se entiende igual a los 16 que a los 61. Cuatro personas de 16, 30, 45 y 61 años miran la web de un taller y cada una dice qué la frena. Después se señala y se arregla cada fallo, y salen los tres veredictos posibles."
+  example-alt-en: "A video asks whether something is as clear at 16 as it is at 61. Four people aged 16, 30, 45 and 61 look at the website of a workshop and each one says what stops them. Then each problem is pointed out and fixed, and the three possible verdicts appear."
+  example-alt-ar: "فيديو يسأل: هل يُفهم الشيء في سن 16 كما يُفهم في سن 61؟ أربعة أشخاص أعمارهم 16 و30 و45 و61 عامًا ينظرون إلى موقع ورشة، ويقول كل منهم ما الذي يعيقه. بعد ذلك تُحدَّد كل مشكلة وتُصلَح، ثم تظهر الأحكام الثلاثة الممكنة."
   summary-en: Checks whether your project works for someone aged 16 and for someone aged 61, and tells you what to change so that it does.
+  summary-ar: "تتحقق مما إذا كان مشروعك مناسبًا لمن عمره 16 عامًا ولمن عمره 61 عامًا، وتخبرك بما يجب تغييره ليصبح كذلك."
 ---
 
 # /16-61
+
+Part of [miuraskills](https://nandomunoz.com/miuraskills/), a collection of skills for AI agents.
 
 Decide whether the project works for people from 16 to 61 years old, and say what to change if it does not. The project is what the user names after `/16-61`: a folder, a web address, a document or an idea. If they name nothing, it is the project you are in.
 

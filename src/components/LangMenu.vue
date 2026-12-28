@@ -1,7 +1,7 @@
 <script setup>
 import { useTemplateRef } from "vue";
 import { useRoute } from "vue-router";
-import { LANGS, pathTo, useLang } from "../i18n.js";
+import { LANGS, dirOf, pathTo, useLang } from "../i18n.js";
 
 const { lang, t } = useLang();
 const route = useRoute();
@@ -16,7 +16,7 @@ const menu = useTemplateRef("menu");
   </button>
   <ul id="langs" ref="menu" popover>
     <li v-for="(name, code) in LANGS" :key="code">
-      <RouterLink :to="pathTo(code, route.meta.name)" :lang="code" :hreflang="code" @click="menu.hidePopover()">{{ name }}</RouterLink>
+      <RouterLink :to="pathTo(code, route.meta.name)" :lang="code" :dir="dirOf(code)" :hreflang="code" @click="menu.hidePopover()">{{ name }}</RouterLink>
     </li>
   </ul>
 </template>

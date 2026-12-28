@@ -3,7 +3,7 @@
    añade las suyas (--miura-*). La portada y las preguntas son rojas siempre,
    menos en alto contraste. */
 [data-theme="miura"] {
-  --luz-font-body: "Hanken Grotesk Variable", sans-serif;
+  --luz-font-body: "Hanken Grotesk Variable", "Readex Pro Variable", sans-serif;
   --luz-font-heading: var(--luz-font-body);
   --luz-font-mono: "JetBrains Mono Variable", monospace;
 
@@ -15,6 +15,7 @@
   --miura-spark: var(--miura-red); /* flechas y avance del vídeo */
   --miura-mark: var(--miura-ink);  /* marca de las preguntas */
   --miura-edge: transparent;
+  --miura-quiet: #f5dcdf;        /* enlace discreto sobre el rojo */
 
   --luz-surface-page: var(--miura-ink);
   --luz-text-primary: #fff;
@@ -26,6 +27,13 @@
   --luz-brand-primary: #fff;
   --luz-brand-hover: #fff;
   --luz-brand-fill: var(--miura-ink);
+}
+/* LUZ cambia de fuente en cada elemento en árabe, no solo en la raíz; aquí se queda
+   la de la web, con Readex Pro detrás. */
+[data-theme="miura"]:lang(ar), [data-theme="miura"] :lang(ar) {
+  --luz-font-body: "Hanken Grotesk Variable", "Readex Pro Variable", sans-serif;
+  --luz-font-heading: var(--luz-font-body);
+  --luz-font-mono: "JetBrains Mono Variable", monospace;
 }
 [data-theme="miura"][data-mode="light"] {
   --miura-pick: var(--miura-red);
@@ -43,6 +51,7 @@
   --miura-spark: #ffd400;
   --miura-mark: #ffd400;
   --miura-edge: #fff;
+  --miura-quiet: #fff;
   --luz-surface-page: #000;
   --luz-text-secondary: #fff;
   --luz-text-muted: #d0d0d0;

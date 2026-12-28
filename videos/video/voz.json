@@ -1,0 +1,188 @@
+{
+  "es": [
+    [
+      "titulo",
+      0.6,
+      "¿Por qué flota un barco de acero, si un tornillo se hunde?"
+    ],
+    [
+      "problema",
+      0.7,
+      "Los dos son de acero."
+    ],
+    [
+      "problema",
+      2.7,
+      "El tornillo se va al fondo."
+    ],
+    [
+      "problema",
+      5.6,
+      "El barco, no."
+    ],
+    [
+      "idea",
+      0.7,
+      "El barco aparta agua para hacerse sitio."
+    ],
+    [
+      "idea",
+      5.4,
+      "Esa agua lo empuja hacia arriba."
+    ],
+    [
+      "idea",
+      8.6,
+      "Y baja hasta que las dos fuerzas se igualan."
+    ],
+    [
+      "forma",
+      0.7,
+      "Un kilo de acero en forma de bola aparta muy poca agua, y se hunde."
+    ],
+    [
+      "forma",
+      6.2,
+      "Con forma de cuenco aparta un litro, y flota."
+    ],
+    [
+      "regla",
+      0.7,
+      "Si pesa más que el agua que puede apartar, se hunde."
+    ],
+    [
+      "regla",
+      4.6,
+      "Si le basta con apartar tanta agua como pesa, flota."
+    ],
+    [
+      "cierre",
+      0.8,
+      "No mires solo cuánto pesa. Mira cuánta agua aparta."
+    ]
+  ],
+  "en": [
+    [
+      "titulo",
+      0.6,
+      "Why does a steel ship float, when a screw sinks?"
+    ],
+    [
+      "problema",
+      0.7,
+      "Both are made of steel."
+    ],
+    [
+      "problema",
+      2.7,
+      "The screw goes to the bottom."
+    ],
+    [
+      "problema",
+      5.6,
+      "The ship doesn't."
+    ],
+    [
+      "idea",
+      0.7,
+      "The ship pushes water aside to make room."
+    ],
+    [
+      "idea",
+      5.4,
+      "That water pushes it up."
+    ],
+    [
+      "idea",
+      8.6,
+      "And it goes down until the two forces are equal."
+    ],
+    [
+      "forma",
+      0.7,
+      "A kilo of steel shaped like a ball moves very little water, and it sinks."
+    ],
+    [
+      "forma",
+      6.2,
+      "Shaped like a bowl, it moves one litre, and it floats."
+    ],
+    [
+      "regla",
+      0.7,
+      "If it weighs more than the water it can move, it sinks."
+    ],
+    [
+      "regla",
+      4.6,
+      "If it only has to move as much water as it weighs, it floats."
+    ],
+    [
+      "cierre",
+      0.8,
+      "Don't just look at how much it weighs. Look at how much water it moves."
+    ]
+  ],
+  "ar": [
+    [
+      "titulo",
+      0.6,
+      "لماذا تطفو سفينة من الفولاذ بينما يغرق البرغي؟"
+    ],
+    [
+      "problema",
+      0.7,
+      "كلاهما من الفولاذ."
+    ],
+    [
+      "problema",
+      2.7,
+      "البرغي يهبط إلى القاع."
+    ],
+    [
+      "problema",
+      5.6,
+      "أما السفينة فلا."
+    ],
+    [
+      "idea",
+      0.7,
+      "تزيح السفينة الماء لتأخذ مكانها."
+    ],
+    [
+      "idea",
+      5.4,
+      "وهذا الماء يدفعها إلى الأعلى."
+    ],
+    [
+      "idea",
+      8.6,
+      "وتهبط حتى تتساوى القوتان."
+    ],
+    [
+      "forma",
+      0.7,
+      "كيلوغرام من الفولاذ على شكل كرة يزيح ماءً قليلًا، فيغرق."
+    ],
+    [
+      "forma",
+      6.2,
+      "وعلى شكل وعاء يزيح لترًا كاملًا، فيطفو."
+    ],
+    [
+      "regla",
+      0.7,
+      "إذا كان أثقل من الماء الذي يمكنه إزاحته، يغرق."
+    ],
+    [
+      "regla",
+      4.6,
+      "وإذا كفاه أن يزيح ماءً بقدر وزنه، يطفو."
+    ],
+    [
+      "cierre",
+      0.8,
+      "لا تنظر إلى الوزن فقط، بل إلى كمية الماء المُزاح."
+    ]
+  ]
+}

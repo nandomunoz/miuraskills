@@ -21,8 +21,10 @@ h1:focus { outline: none; }
 header { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-items: center; gap: 0.25rem; padding: 0.75rem var(--pad); }
 .brand { display: flex; align-items: center; gap: 0.6rem; margin-inline-end: auto; min-block-size: 2.75rem; font-size: 1.125rem; text-decoration: none; }
 .brand svg { inline-size: 1.9rem; fill: currentColor; }
-header nav { display: none; gap: 1.5rem; margin-inline-end: 1.25rem; }
-header nav a { text-decoration: none; text-underline-offset: 0.3em; }
+header nav { display: flex; gap: 1.5rem; }
+/* En el móvil solo cabe un enlace, y con su nombre corto. */
+header nav .wide, .about-long { display: none; }
+header nav a { display: flex; align-items: center; min-block-size: 2.75rem; font-size: 1rem; text-decoration: none; text-underline-offset: 0.3em; }
 header nav a:hover { text-decoration: underline; }
 header button { display: grid; place-items: center; min-block-size: 2.75rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
 header button:hover { background: rgb(255 255 255 / 0.16); }
@@ -31,7 +33,7 @@ header button:hover { background: rgb(255 255 255 / 0.16); }
 .lang-name { display: none; }
 .mode { inline-size: 2.75rem; }
 .mode svg { inline-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
-#langs { position: absolute; inset: 3.75rem var(--pad) auto auto; inline-size: 11rem; margin: 0; padding: 0.4rem; border: 2px solid var(--miura-edge); border-radius: 0.75rem; background: #fff; color: #14060a; box-shadow: 0 0.75rem 2rem rgb(20 6 10 / 0.35); }
+#langs { position: absolute; inset-block: 3.75rem auto; inset-inline: auto var(--pad); inline-size: 11rem; margin: 0; padding: 0.4rem; border: 2px solid var(--miura-edge); border-radius: 0.75rem; background: #fff; color: #14060a; box-shadow: 0 0.75rem 2rem rgb(20 6 10 / 0.35); }
 #langs a { display: grid; align-items: center; min-block-size: 2.75rem; padding-inline: 0.8rem; border-radius: 0.6rem; color: inherit; font-size: 1rem; text-decoration: none; }
 #langs a:hover { background: #f1e6e8; }
 #langs a[aria-current] { font-weight: 650; }
@@ -80,6 +82,8 @@ figure { position: relative; z-index: 1; overflow: hidden; }
 [hidden] { display: none; }
 .bar--image { justify-content: end; }
 figure > :is(img, video) { display: block; inline-size: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+video::cue { background: rgb(20 6 10 / 0.85); color: #fff; font-family: var(--luz-font-body); }
+@media (width < 40em) { video::cue { font-size: 1rem; } }
 .bar { display: flex; align-items: center; gap: 0.25rem; padding: 0 0.5rem 0.4rem; }
 .bar button { flex: none; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; border-radius: 0.5rem; background: none; color: #fff; cursor: pointer; }
 .bar button:hover { background: rgb(255 255 255 / 0.2); }
@@ -100,6 +104,29 @@ figure > :is(img, video) { display: block; inline-size: 100%; aspect-ratio: 16 /
 figure:fullscreen { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-radius: 0; }
 figure:fullscreen video { block-size: 100%; aspect-ratio: auto; }
 pre { max-block-size: 20rem; padding: 1.75rem; font: 400 0.875rem/1.65 var(--luz-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* --- Ficha técnica: hoja desde abajo en el móvil, ventana centrada en lo demás --- */
+.tech-link { margin: -0.5rem 0; padding: 0.5rem 0; border: 0; background: none; color: var(--miura-quiet); font: inherit; font-size: 0.8em; font-style: italic; text-decoration: underline 1px; text-underline-offset: 0.25em; cursor: pointer; }
+.tech-link:hover { color: #fff; text-decoration-thickness: 2px; }
+html:has(.tech[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.tech { inline-size: 100%; max-inline-size: none; max-block-size: 85dvh; margin: auto 0 0; padding: 0; overflow: auto; overscroll-behavior: contain; border: 2px solid var(--miura-edge); border-radius: 1rem 1rem 0 0; background: var(--luz-surface-page); color: var(--luz-text-primary); }
+.tech::backdrop { background: rgb(20 6 10 / 0.7); }
+.tech-in { display: grid; gap: 1.75rem; padding: 0 var(--gutter) max(2rem, env(safe-area-inset-bottom)); }
+.tech-top { position: sticky; inset-block-start: 0; display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem 0.5rem; background: var(--luz-surface-page); }
+.tech h2 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -0.02em; }
+.tech h3 { margin-block-end: 0.25rem; color: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.4; }
+.tech li { padding-block: 0.75rem; border-block-end: 1px solid color-mix(in srgb, var(--luz-outline) 45%, transparent); }
+.tech li:last-child { border: 0; }
+.tech a { text-underline-offset: 0.25em; }
+.tech-more { color: var(--luz-text-secondary); font-size: 1rem; }
+.tech-top button { flex: none; display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; margin-inline-end: -0.75rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; color: inherit; cursor: pointer; }
+.tech-top button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+.tech-top svg { inline-size: 1.15rem; fill: currentColor; }
+.tech :focus-visible { outline-color: var(--luz-text-primary); }
+@media (width >= 40em) {
+  .tech { inline-size: 34rem; margin: auto; border-radius: 1rem; }
+  .tech-in { padding-inline: 2rem; }
+}
 
 /* --- Catálogo ------------------------------------------------------------------ */
 .cat { position: relative; z-index: 3; background: var(--luz-surface-page); color: var(--luz-text-primary); }
@@ -139,6 +166,14 @@ input::-webkit-search-cancel-button { filter: grayscale(1) brightness(3); }
 .faq [open] summary::after { rotate: 180deg; }
 .faq p { max-inline-size: 60ch; padding-block-end: 1.5rem; text-wrap: pretty; }
 .faq code { font: 400 0.9em var(--luz-font-mono); overflow-wrap: anywhere; }
+/* --- Quiénes somos --------------------------------------------------------------- */
+.about { position: relative; z-index: 2; display: grid; gap: 1.5rem; padding: 5rem var(--pad) 4rem; background: var(--luz-surface-page); color: var(--luz-text-primary); }
+.about h2 { font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.035em; }
+.about p { max-inline-size: 52ch; font-size: 1.25rem; line-height: 1.5; text-wrap: pretty; }
+.about p + p { margin-block-start: 1rem; }
+.about-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.about-links a { display: grid; align-items: center; min-block-size: 2.75rem; text-underline-offset: 0.3em; }
+.about :focus-visible { outline-color: var(--luz-text-primary); }
 footer > * { white-space: nowrap; }
 footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify-content: space-between; gap: 1rem; padding: 2rem var(--pad); background: var(--luz-surface-page); color: var(--luz-text-secondary); font-size: 1rem; }
 
@@ -148,7 +183,11 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
   .lang { padding-inline: 0.35rem !important; }
 }
 @media (width >= 60em) {
-  header nav { display: flex; }
+  header nav { margin-inline-end: 1.25rem; }
+  header nav .wide, .about-long { display: inline; }
+  header nav a { min-block-size: 0; font-size: inherit; }
+  .about-short { display: none; }
+  .about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 6rem); padding-block: 7rem; }
   .lang-name { display: inline; }
   .lang-code, .foot-git { display: none; }
   .hero { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: clamp(3rem, 5vw, 6rem); padding-block: 5rem 3rem; }
@@ -179,7 +218,7 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
   .index .is-active a { color: var(--luz-text-primary); }
   .index a { position: relative; padding-block: 0.9rem; padding-inline-end: 2.5rem; border-block-end: 1px solid color-mix(in srgb, var(--luz-outline) 45%, transparent); color: var(--luz-text-primary); }
   .index small { display: block; max-inline-size: 60ch; margin-block-start: 0.35rem; color: var(--luz-text-secondary); font-size: 1rem; font-weight: 450; line-height: 1.45; letter-spacing: 0; text-wrap: pretty; }
-  .index a::after { content: ""; position: absolute; inset: 1.55rem 0 auto auto; inline-size: 0.7rem; block-size: 0.9rem; background: var(--miura-spark); clip-path: polygon(0 0, 100% 50%, 0 100%); }
+  .index a::after { content: ""; position: absolute; inset-block: 1.55rem auto; inset-inline: auto 0; inline-size: 0.7rem; block-size: 0.9rem; background: var(--miura-spark); clip-path: polygon(0 0, 100% 50%, 0 100%); }
   .index a:active { color: var(--miura-pick); }
   .card { display: none; }
 }
@@ -190,3 +229,13 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
   .index a::after { inset-block-start: 2.1rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+
+/* --- Árabe ---------------------------------------------------------------------
+   Las letras van unidas: sin espaciado negativo, con más alto de línea y sin
+   cursiva, que no existe en esta escritura. Las flechas miran al otro lado. */
+:lang(ar) :is(h2, .index a) { letter-spacing: 0; }
+:lang(ar) .index bdi { letter-spacing: -0.035em; }
+:lang(ar) :is(.faq h2, .about h2) { line-height: 1.35; }
+:lang(ar) :is(.summary, .what) { line-height: 1.6; }
+:lang(ar) .tech-link { font-style: normal; }
+[dir="rtl"] :is(.index a, #langs a[aria-current])::after { scale: -1 1; }

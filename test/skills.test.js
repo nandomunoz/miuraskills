@@ -4,6 +4,8 @@ import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { buildPrompt, parseFrontmatter, pickFeatured, readSkills } from "../lib/skills.js";
+import { site } from "../site.config.js";
+import { LANGS, TAGS, TEXTS } from "../src/i18n.js";
 import { filterSkills } from "../src/search.js";
 
 function folder(files) {
@@ -36,6 +38,64 @@ test("a skill with only a name and a description works", () => {
   assert.equal(only.example, null);
 });
 
+test("every skill of the repository says its licences and dependencies", () => {
+  for (const { name, tech } of readSkills(resolve("skills"))) {
+    assert.ok(tech.licence && tech.licences && tech.dependencies, `skills/${name} needs a tech.yaml with licences and dependencies`);
+  }
+});
+
+test("every language has all the texts of the site", () => {
+  assert.deepEqual(Object.keys(LANGS), site.langs);
+  for (const lang of site.langs) {
+    assert.deepEqual(Object.keys(TEXTS[lang]).sort(), Object.keys(TEXTS.es).sort(), lang);
+    assert.equal(TEXTS[lang].questions.length, TEXTS.es.questions.length, lang);
+    assert.equal(TEXTS[lang].aboutText.length, TEXTS.es.aboutText.length, lang);
+  }
+});
+
+test("every skill of the repository is translated", () => {
+  for (const { name, tags } of readSkills(resolve("skills"))) {
+    const { metadata } = parseFrontmatter(readFileSync(resolve("skills", name, "SKILL.md"), "utf8"));
+    const tech = readFileSync(resolve("skills", name, "tech.yaml"), "utf8");
+    const count = (key) => tech.match(new RegExp(`^ *${key}:`, "gm"))?.length ?? 0;
+    assert.equal(count("use"), 1, `skills/${name}/tech.yaml does not say how to use the skill`);
+    for (const lang of site.langs.slice(1)) {
+      assert.ok(metadata[`summary-${lang}`], `skills/${name} has no summary-${lang}`);
+      if (metadata.example) assert.ok(metadata[`example-alt-${lang}`], `skills/${name} has no example-alt-${lang}`);
+      for (const tag of tags) assert.ok(TAGS[lang][tag], `the tag "${tag}" has no ${lang} translation in src/i18n.js`);
+      for (const key of ["use", "note"]) assert.equal(count(`${key}-${lang}`), count(key), `skills/${name}/tech.yaml: a ${key} has no ${lang}`);
+    }
+  }
+});
+
+// Solo se libra una skill de otros, que lo dice con `vendor` en su metadata.
+test("every skill says that it belongs to miuraskills, unless it is a vendor's", () => {
+  for (const name of ["_template", ...readSkills(resolve("skills")).map((one) => one.name)]) {
+    const source = readFileSync(resolve("skills", name, "SKILL.md"), "utf8");
+    const { metadata } = parseFrontmatter(source);
+    if (metadata?.vendor) continue;
+    assert.equal(metadata?.collection, "miuraskills", `skills/${name} needs "collection: miuraskills" in metadata`);
+    assert.match(source, /^Part of \[miuraskills\]\(/m, `skills/${name} does not say in its text that it is part of miuraskills`);
+  }
+});
+
+test("tech.yaml feeds the technical sheet and is not installed", () => {
+  const list = "dependencies:\n  - name: Uno\n    name-en: One\n    licence: MIT\n    optional: true\n";
+  const [a, b] = readSkills(folder({
+    "a/SKILL.md": skill("a", "license: MIT, except the fonts\n"),
+    "a/tech.yaml": list,
+    "b/SKILL.md": skill("b"),
+  }));
+  assert.deepEqual(a.files, ["SKILL.md"]);
+  assert.equal(a.tech.licence, "MIT");
+  assert.equal(a.tech.dependencies[0].name, "Uno");
+  assert.equal(a.en.tech.dependencies[0].name, "One");
+  assert.equal(a.tech.dependencies[0].optional, true);
+  assert.equal(a.tech.licences, null);
+  assert.equal(b.tech.dependencies, null);
+  assert.throws(() => readSkills(folder({ "a/SKILL.md": skill("a"), "a/tech.yaml": "dependencies:\n  - name: Uno\n" })), /name and a licence/);
+});
+
 test("the prompt lists every file, but not the example or hidden files", () => {
   const [one] = readSkills(
     folder({
@@ -51,6 +111,23 @@ test("the prompt lists every file, but not the example or hidden files", () => {
   assert.equal(one.example.type, "image");
 });
 
+test("a video has its version, captions and poster in each language, and none is installed", () => {
+  const [a] = readSkills(folder({
+    "a/SKILL.md": skill("a", "metadata:\n  example: demo.mp4\n  example-alt: Un vídeo\n"),
+    "a/demo.mp4": "", "a/demo.jpg": "", "a/demo.vtt": "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nHola.\n\n00:00:03.000 --> 00:00:04.000\nAdiós.\n",
+    "a/demo-en.mp4": "", "a/demo-en.vtt": "WEBVTT\n\n00:00:01.000 --> 00:00:02.000\nHello.\n",
+    "a/demo-notes.md": "",
+  }));
+  assert.deepEqual(a.files, ["SKILL.md", "demo-notes.md"]);
+  assert.equal(a.exampleFiles.length, 5);
+  assert.equal(a.example.transcript, "Hola. Adiós.");
+  assert.match(a.example.poster, /demo\.jpg$/);
+  assert.match(a.en.example.url, /demo-en\.mp4$/);
+  assert.equal(a.en.example.transcript, "Hello.");
+  assert.equal(a.en.example.poster, "");
+  assert.equal(a.ar.example.lang, "es");
+});
+
 test("the English page has its own prompt and texts, or falls back to what there is", () => {
   const [a, b] = readSkills(
     folder({
@@ -62,6 +139,8 @@ test("the English page has its own prompt and texts, or falls back to what there
   assert.equal(a.en.summary, "Makes a.");
   assert.equal(b.en.summary, "Does b.");
   assert.match(a.prompt, /^Instálame la skill "a"/);
+  assert.equal(a.ar.summary, "Makes a.");
+  assert.match(a.ar.prompt, /skills\/a\/SKILL\.md/);
   assert.match(a.en.prompt, /^Install the "a" skill[\s\S]*skills\/a\/SKILL\.md/);
 });
 

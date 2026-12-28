@@ -1,0 +1,173 @@
+{
+  "es": [
+    [
+      "titulo",
+      0.6,
+      "¿Tu agente sabe lo que quieres, o se lo está imaginando?"
+    ],
+    [
+      "problema",
+      0.7,
+      "Le pides una web para reservar plaza en tu taller."
+    ],
+    [
+      "problema",
+      5,
+      "Lo que no le dices, lo supone: el pago, la espera, las cuentas."
+    ],
+    [
+      "dialogo",
+      0.7,
+      "Esta skill pregunta antes de empezar."
+    ],
+    [
+      "dialogo",
+      4,
+      "Cada opción te dice qué ganas y qué pierdes. Tú eliges."
+    ],
+    [
+      "arbol",
+      0.7,
+      "Un plan es un árbol de decisiones."
+    ],
+    [
+      "arbol",
+      5.1,
+      "Cada respuesta abre otra pregunta."
+    ],
+    [
+      "arbol",
+      10.8,
+      "Y sigue hasta que no queda nada abierto."
+    ],
+    [
+      "plan",
+      0.7,
+      "Al final te resume el plan: lo decidido, lo supuesto y lo que queda fuera."
+    ],
+    [
+      "plan",
+      6.6,
+      "Hasta que no digas que sí, no empieza."
+    ],
+    [
+      "cierre",
+      0.8,
+      "Primero se cierra el plan. Después, se empieza."
+    ]
+  ],
+  "en": [
+    [
+      "titulo",
+      0.6,
+      "Does your agent know what you want, or is it guessing?"
+    ],
+    [
+      "problema",
+      0.7,
+      "You ask for a website to book a place in your workshop."
+    ],
+    [
+      "problema",
+      5,
+      "What you don't say, it assumes: payment, waiting list, accounts."
+    ],
+    [
+      "dialogo",
+      0.7,
+      "This skill asks before it starts."
+    ],
+    [
+      "dialogo",
+      4,
+      "Each option tells you what you gain and what you lose. You choose."
+    ],
+    [
+      "arbol",
+      0.7,
+      "A plan is a tree of decisions."
+    ],
+    [
+      "arbol",
+      5.1,
+      "Every answer opens another question."
+    ],
+    [
+      "arbol",
+      10.8,
+      "And it goes on until nothing is left open."
+    ],
+    [
+      "plan",
+      0.7,
+      "At the end, it sums up the plan: what is decided, what is assumed, and what is left out."
+    ],
+    [
+      "plan",
+      6.6,
+      "Until you say yes, it doesn't start."
+    ],
+    [
+      "cierre",
+      0.8,
+      "First, settle the plan. Then, get started."
+    ]
+  ],
+  "ar": [
+    [
+      "titulo",
+      0.6,
+      "هل يعرف وكيلك ما تريد، أم أنه يخمّن؟"
+    ],
+    [
+      "problema",
+      0.7,
+      "تطلب منه موقعًا لحجز مكان في ورشتك."
+    ],
+    [
+      "problema",
+      5,
+      "وما لا تقوله له، يفترضه من عنده."
+    ],
+    [
+      "dialogo",
+      0.7,
+      "هذه المهارة تسأل قبل أن تبدأ."
+    ],
+    [
+      "dialogo",
+      4,
+      "كل خيار يوضح لك ما تكسبه وما تخسره. والقرار لك."
+    ],
+    [
+      "arbol",
+      0.7,
+      "الخطة شجرة من القرارات."
+    ],
+    [
+      "arbol",
+      5.1,
+      "كل إجابة تفتح سؤالًا جديدًا."
+    ],
+    [
+      "arbol",
+      10.8,
+      "وتستمر حتى لا يبقى سؤال مفتوح."
+    ],
+    [
+      "plan",
+      0.7,
+      "وفي النهاية تلخص لك الخطة: ما تقرر، وما افتُرض، وما استُبعد."
+    ],
+    [
+      "plan",
+      6.6,
+      "ولن تبدأ حتى توافق."
+    ],
+    [
+      "cierre",
+      0.8,
+      "نتفق على الخطة أولًا، ثم نبدأ."
+    ]
+  ]
+}

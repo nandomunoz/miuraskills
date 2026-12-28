@@ -1,0 +1,23 @@
+# La ficha técnica de la página. No se instala con la skill.
+# Primero, una frase breve que diga qué es. Después, cómo se usa, en dos o tres frases y con un ejemplo.
+use: /my-skill hace esto. Escribe /my-skill y lo que quieres hacer.
+use-en: /my-skill does this. Type /my-skill and what you want to do.
+use-ar: تفعل /my-skill هذا. اكتب /my-skill ثم ما تريد فعله.
+
+# La licencia de la skill sale de `license`, en SKILL.md: aquí va solo lo de otros.
+licences: []
+#  - name: Fuente Inter
+#    licence: OFL-1.1
+#    url: https://github.com/rsms/inter
+#    note: Va incluida en la carpeta.
+#    note-en: Included in the folder.
+#    note-ar: موجود في المجلد.
+
+# Lo que hay que tener para usarla. Si no necesita nada, déjalo en [].
+dependencies: []
+#  - name: Node.js 22 o posterior
+#    name-en: Node.js 22 or later
+#    name-ar: Node.js 22 أو أحدث
+#    licence: MIT
+#    url: https://nodejs.org/
+#    optional: true

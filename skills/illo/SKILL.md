@@ -4,19 +4,27 @@ description: Interviews the user about a plan, a design or an idea until nothing
 disable-model-invocation: true
 license: MIT
 metadata:
+  collection: miuraskills
   title: /illo
+  headline: "la skill que cuestiona tu plan antes de empezar"
+  headline-en: "the skill that questions your plan before you start"
+  headline-ar: "المهارة التي تناقش خطتك قبل البدء"
   summary: Te interroga sobre tu plan hasta que no queda nada por suponer, con preguntas interactivas si tu agente las tiene.
   tags: planificación, entrevista
   date: 2026-12-28
   featured: "true"
-  example: example.webm
-  example-alt: Alguien escribe /illo con la idea de una página de reservas. El agente hace dos preguntas con opciones, la persona elige una en cada una y el agente cierra con un resumen que señala lo que sigue abierto.
+  example: example.mp4
+  example-alt: "Un vídeo pregunta si tu agente sabe lo que quieres. Alguien pide una web de reservas y el agente supone lo que falta. Con /illo, pregunta con opciones, cada respuesta abre otra pregunta y al final resume el plan antes de empezar."
   summary-en: Questions you about your plan until nothing is left to assume, with interactive questions if your agent has them.
-  example-alt-en: "Someone types /illo with an idea for a booking page. The agent asks two questions with options, the person picks one each time, and the agent ends with a summary of what is still open."
+  summary-ar: "تسألك عن خطتك حتى لا يبقى فيها شيء متروك للتخمين، بأسئلة تفاعلية إن كان وكيلك يدعمها."
+  example-alt-en: "A video asks whether your agent knows what you want. Someone asks for a booking website and the agent assumes what is missing. With /illo it asks questions with options, each answer opens another question, and it sums up the plan before starting."
+  example-alt-ar: "فيديو يسأل: هل يعرف وكيلك ما تريده؟ يطلب شخص موقعًا للحجز فيفترض الوكيل ما لم يُذكر. مع illo يطرح أسئلة لها خيارات، وكل إجابة تفتح سؤالًا جديدًا، وفي النهاية يلخّص الخطة قبل البدء."
   inspired-by: grill-me, by Matt Pocock (MIT), https://github.com/mattpocock/skills
 ---
 
 # /illo
+
+Part of [miuraskills](https://nandomunoz.com/miuraskills/), a collection of skills for AI agents.
 
 Question the user about what they want to do until you both have the same plan in mind. The subject is what they wrote after `/illo`, or else what the conversation is about. If there is neither, your first question is what they want to plan.
 

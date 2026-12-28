@@ -1,0 +1,185 @@
+{
+  "textos": [
+    [
+      "<title>/16-61: la misma pantalla, cuatro edades",
+      "<title>/16-61: the same screen, four ages",
+      "<title>/16-61: شاشة واحدة وأربعة أعمار"
+    ],
+    [
+      "¿Se entiende igual a los 16 que a los <span class=\"resalte\">61</span>?",
+      "Is it as clear at 16 as it is at <span class=\"resalte\">61</span>?",
+      "هل هو واضح في سن 16 كما في سن <span class=\"resalte\">61</span>؟"
+    ],
+    [
+      "Tu web, tu app, tu documento o tu idea.",
+      "Your website, your app, your document or your idea.",
+      "موقعك أو تطبيقك أو مستندك أو فكرتك."
+    ],
+    [
+      "A ti tu web te parece clara",
+      "Your website looks clear to you",
+      "يبدو لك موقعك واضحًا"
+    ],
+    [
+      "Pero tú ya la conoces.",
+      "But you already know it.",
+      "لكنك تعرفه من قبل."
+    ],
+    [
+      "Taller de barro",
+      "Pottery workshop",
+      "ورشة الفخار"
+    ],
+    [
+      "Curso de torno alto",
+      "Standing wheel class",
+      "دورة الدولاب العالي"
+    ],
+    [
+      "El torno en el que trabajas de pie.",
+      "The potter’s wheel you use standing up.",
+      "دولاب الفخار الذي تعمل عليه واقفًا."
+    ],
+    [
+      "35 € la clase, con material",
+      "€35 a class, materials included",
+      "35 يورو للحصة، شاملة المواد"
+    ],
+    [
+      "class=\"pal\">Reservar",
+      "class=\"pal\">Book now",
+      "class=\"pal\">احجز الآن"
+    ],
+    [
+      "/16-61 la mira con <span class=\"acento\">cuatro edades</span>",
+      "/16-61 looks at it through <span class=\"acento\">four ages</span>",
+      "تراه <bdi dir=\"ltr\">/16-61</bdi> بعيون <span class=\"acento\">أربعة أعمار</span>"
+    ],
+    [
+      "¿Qué es un «torno alto»?",
+      "What is a “standing wheel”?",
+      "ما هو «الدولاب العالي»؟"
+    ],
+    [
+      "¿Esto es un botón?",
+      "Is this a button?",
+      "هل هذا زر؟"
+    ],
+    [
+      "No leo bien el precio.",
+      "I can’t read the price.",
+      "لا أقرأ السعر جيدًا."
+    ],
+    [
+      "Yo tampoco lo leo.",
+      "I can’t either.",
+      "ولا أنا أقرؤه."
+    ],
+    [
+      "Dice qué falla y <span class=\"acento\">cómo arreglarlo</span>",
+      "It says what is wrong and <span class=\"acento\">how to fix it</span>",
+      "تحدد الخلل و<span class=\"acento\">كيفية إصلاحه</span>"
+    ],
+    [
+      "El precio mide 12 px",
+      "The price is 12 px",
+      "حجم السعر 12 بكسل"
+    ],
+    [
+      "Súbelo a 16 px",
+      "Make it 16 px",
+      "اجعله 16 بكسل"
+    ],
+    [
+      "precios.css:14",
+      "prices.css:14",
+      "<bdi dir=\"ltr\">prices.css:14</bdi>"
+    ],
+    [
+      "Reservar es solo un icono",
+      "Booking is just an icon",
+      "الحجز مجرد أيقونة"
+    ],
+    [
+      "Añade la palabra",
+      "Add the word",
+      "أضف الكلمة"
+    ],
+    [
+      "inicio.html:32",
+      "home.html:32",
+      "<bdi dir=\"ltr\">home.html:32</bdi>"
+    ],
+    [
+      "«Torno alto» no se explica",
+      "“Standing wheel” is not explained",
+      "«الدولاب العالي» بلا شرح"
+    ],
+    [
+      "Explícalo en una frase",
+      "Explain it in one sentence",
+      "اشرحه في جملة واحدة"
+    ],
+    [
+      "clases.html:8",
+      "classes.html:8",
+      "<bdi dir=\"ltr\">classes.html:8</bdi>"
+    ],
+    [
+      "Y te da un veredicto",
+      "And it gives you a verdict",
+      "ثم تعطيك الحكم"
+    ],
+    [
+      "<h3>Sí</h3>",
+      "<h3>Yes</h3>",
+      "<h3>نعم</h3>"
+    ],
+    [
+      "Funciona de los 16 a los 61.",
+      "It works from 16 to 61.",
+      "مناسب من 16 إلى 61."
+    ],
+    [
+      "Sí, con cambios",
+      "Yes, with changes",
+      "نعم، مع تعديلات"
+    ],
+    [
+      "Encaja, pero algo estorba a una parte.",
+      "It fits, but something gets in the way for some.",
+      "مناسب، لكن شيئًا ما يعيق بعضهم."
+    ],
+    [
+      "<h3>No</h3>",
+      "<h3>No</h3>",
+      "<h3>لا</h3>"
+    ],
+    [
+      "Deja fuera a una parte de esas edades.",
+      "It leaves out some of those ages.",
+      "يستبعد جزءًا من هذه الأعمار."
+    ],
+    [
+      "Es una revisión: no sustituye probarlo con personas.",
+      "It is a review: it doesn’t replace testing with people.",
+      "إنها مراجعة، ولا تغني عن التجربة مع الناس."
+    ],
+    [
+      "Los fallos están en la web,",
+      "The faults are in the website,",
+      "العيب في الموقع،"
+    ],
+    [
+      "<span class=\"resalte\">no en la gente</span>.",
+      "<span class=\"resalte\">not in the people</span>.",
+      "<span class=\"resalte\">لا في الناس</span>."
+    ],
+    [
+      "0.04em\">/16-61<",
+      "0.04em\">/16-61<",
+      "0.04em\"><bdi dir=\"ltr\">/16-61</bdi><"
+    ]
+  ],
+  "ar": []
+}

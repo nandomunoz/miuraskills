@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>/illo: primero el plan</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  .arriba { position: absolute !important; left: 120px; right: 120px; top: 100px; text-align: center; }
+  .frases { display: flex; flex-direction: column; gap: 22px; }
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; flex: 1; align-items: center; }
+  .tres .tarjeta { min-height: 480px; padding: 44px 40px; }
+  .tres .tarjeta h3 { margin: 26px 0 20px; font-size: 60px; }
+  .tres .tarjeta p { font-size: 44px; line-height: 1.3; }
+  .quien { position: absolute !important; bottom: -20px; width: 460px; }
+  .bocadillo.b { position: absolute; bottom: 510px; font-size: 44px; max-width: 700px; }
+  .supone { position: absolute !important; left: 625px; width: 670px; display: flex; flex-direction: column; gap: 24px; top: 640px; }
+  .supone div { padding: 20px 30px; border: 3px dashed var(--mal); border-radius: 20px; background: var(--fondo-2); font: 700 44px/1.2 var(--f-titular); }
+  .pregunta { position: absolute !important; left: 260px; width: 1400px; top: 262px; padding: 40px; }
+  .pregunta h3 { margin: 0 32px 26px !important; font-size: 60px !important; }
+  .opciones { position: relative; }
+  .op { position: relative; height: 158px; padding: 24px 32px; }
+  .op b { display: block; font: 700 50px/1.15 var(--f-titular); }
+  .op span { font-size: 40px; color: var(--tinta-2); }
+  .barra { position: absolute; left: 0; right: 0; top: 0; height: 158px; border-radius: 22px; background: var(--marca-fuerte); }
+  .deci { position: absolute; width: 440px; height: 170px; display: grid; place-items: center; text-align: center; border: 4px dashed var(--tinta-3); border-radius: 30px; background: var(--fondo-2); font: 700 46px/1.12 var(--f-titular); }
+  .deci span { grid-area: 1 / 1; padding: 0 20px; }
+  .deci .a { align-self: stretch; justify-self: stretch; margin: -4px; display: grid; place-items: center; border-radius: 30px; background: var(--acento); color: var(--sobre-acento); }
+  .deci.raiz { border-style: solid; border-color: var(--claro); background: var(--claro); color: var(--oscuro); }
+  .listo { align-self: center; }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="3.4">
+  <section class="escena" id="titulo" data-dur="5.4">
+    <div class="fondo luces"></div><div class="fondo rejilla"></div>
+    <div class="centro">
+      <p class="antetitulo" style="text-transform:none;font-size:44px;letter-spacing:0.04em">/illo</p>
+      <h1 class="titular" style="margin:36px 0 44px">¿Tu agente sabe lo que <span class="resalte">quieres</span>?</h1>
+      <p class="entradilla">O se lo está imaginando.</p>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · Problema: lo que falta en el encargo, el agente lo rellena. -->
+  <section class="escena" id="problema" data-dur="10" data-entrada="barrido">
+    <div class="fondo luces" style="--lx:20%;--ly:10%"></div>
+    <h2 class="titular m arriba">Lo que no dices, lo <span class="acento">supone</span></h2>
+    <div class="quien p" data-kit="persona" data-pelo="rizado" data-piel="#c98f63" data-color-pelo="#2a1a16" data-ropa="var(--apoyo)" style="left:120px"></div>
+    <div class="quien g" data-kit="agente" style="right:120px"></div>
+    <div class="bocadillo b b1" style="left:300px">Quiero una web para reservar plaza en mi taller.</div>
+    <div class="bocadillo ia der b b2" style="right:300px">¡Hecha!</div>
+    <div class="supone"><div>Se paga el mismo día</div><div>Sin lista de espera</div><div>Hay que crear una cuenta</div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Idea: pregunta con opciones, y cada una dice qué se gana y qué se pierde. -->
+  <section class="escena" id="dialogo" data-dur="11.5" data-entrada="empuje">
+    <div class="fondo luces" style="--lx:35%;--ly:0%"></div>
+    <h2 class="titular m arriba">/illo <span class="acento">pregunta</span> antes de empezar</h2>
+    <div class="tarjeta pregunta">
+      <h3>¿Cómo se paga la plaza?</h3>
+      <div class="opciones"><div class="barra"></div>
+        <div class="op"><b>El mismo día</b><span>No hay que montar pagos. Alguien puede no venir.</span></div>
+        <div class="op"><b>Por internet, al reservar</b><span>Menos plazas vacías. Hace falta cobrar en la web.</span></div>
+        <div class="op"><b>Una señal por internet</b><span>Punto medio. Hay que decidir las devoluciones.</span></div>
+      </div>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · El árbol: una respuesta abre la pregunta siguiente. -->
+  <section class="escena" id="arbol" data-dur="15" data-entrada="subida">
+    <div class="fondo puntos"></div>
+    <div class="mundo">
+      <div class="deci raiz" style="left:120px;top:535px"><span class="q">Reservas del taller</span></div>
+      <div class="deci n1" style="left:740px;top:355px"><span class="q">¿Cómo se paga?</span><span class="a">Con una señal</span></div>
+      <div class="deci n2" style="left:740px;top:715px"><span class="q">¿Y si se llena?</span><span class="a">Lista de espera</span></div>
+      <div class="deci n3" style="left:1360px;top:355px"><span class="q">¿Cuándo se devuelve?</span><span class="a">Hasta dos días antes</span></div>
+      <div class="deci n4" style="left:1360px;top:715px"><span class="q">¿Cómo se avisa?</span><span class="a">Por correo</span></div>
+    </div>
+    <h2 class="titular s arriba l1">Un plan es un <span class="acento">árbol</span> de decisiones</h2>
+    <h2 class="titular s arriba l2">Cada respuesta <span class="acento">abre otra pregunta</span></h2>
+    <h2 class="titular s arriba l3">Sigue hasta que <span class="acento">nada queda abierto</span></h2>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 5 · Resultado: el resumen que hay que aprobar. -->
+  <section class="escena clara" id="plan" data-dur="10" data-entrada="cortina">
+    <div class="fondo luces"></div>
+    <h2 class="titular m" style="text-align:center">Al final, te resume el plan</h2>
+    <div class="tres">
+      <div class="tarjeta"><i data-icono="check"></i><h3>Decidido</h3><p>Señal, devolución y lista de espera.</p></div>
+      <div class="tarjeta"><i data-icono="bombilla"></i><h3>Supuesto</h3><p>Avisos por correo. Lo recomendó él y tú lo aceptas.</p></div>
+      <div class="tarjeta"><i data-icono="equis"></i><h3>Fuera</h3><p>Cuentas y códigos de descuento.</p></div>
+    </div>
+    <div class="pildora llena l listo">Hasta que no digas que sí, no empieza</div>
+    <div class="fondo grano"></div>
+  </section>
+  <section class="escena" id="cierre" data-dur="6" data-entrada="iris">
+    <div class="fondo luces" style="--lx:50%;--ly:30%"></div><div class="fondo rejilla"></div>
+    <div class="centro"><div class="frases titular m"><div>Primero se cierra el plan.</div><div>Después <span class="resalte">se empieza</span>.</div></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+const entra = (tl, el, pos) => tl.from(el, { y: 50, opacity: 0, duration: 0.7, ease: 'suave' }, pos);
+const sale = (tl, el, pos) => tl.to(el, { y: -40, opacity: 0, duration: 0.35, ease: 'power2.in' }, pos);
+const luz = (tl, $, dur) => tl.to($('.luces'), { '--lx': '65%', duration: dur, ease: 'none' }, 0);
+
+Video.escena('titulo', ({ tl, $, dur }) => {
+  const t = SplitText.create($('.titular'), { type: 'words,chars' });
+  tl.from($('.antetitulo'), { y: 24, opacity: 0, duration: 1, ease: 'suave' }, 0.2)
+    .from(t.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)', stagger: 0.024, duration: 0.9, ease: 'suave' }, 0.4)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 1.5)
+    .from($('.entradilla'), { y: 30, opacity: 0, duration: 0.8, ease: 'suave' }, 1.9)
+    .to($('.centro'), { scale: 1.035, duration: dur, ease: 'none' }, 0);
+});
+
+Video.escena('problema', ({ tl, $, $$, dur }) => {
+  const p = $('.p'), g = $('.g');
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from(p, { y: 560, duration: 0.9, ease: 'suave' }, 0.7).from(g, { y: 560, duration: 0.9, ease: 'suave' }, 0.9);
+  Kit.respirar(tl, p, dur - 1.8, 1.8); Kit.respirar(tl, g, dur - 2, 2);
+  tl.from($('.b1'), { scale: 0, opacity: 0, duration: 0.5, ease: 'tension' }, 1.7);
+  Kit.hablar(tl, p, 1.4, 1.8); Kit.gesto(tl, p, 'contento', 3.3); Kit.gesto(tl, g, 'pensando', 2.6);
+  tl.from($('.b2'), { scale: 0, opacity: 0, duration: 0.5, ease: 'tension' }, 4.4);
+  Kit.gesto(tl, g, 'contento', 4.3); Kit.hablar(tl, g, 0.6, 4.5);
+  tl.from($$('.supone div'), { x: 160, opacity: 0, stagger: 0.95, duration: 0.6, ease: 'suave' }, 5.3);
+  Kit.gesto(tl, p, 'sorpresa', 5.7); Kit.gesto(tl, p, 'agobio', 7.4); Kit.parpadeo(tl, g, 7.9);
+});
+Video.escena('dialogo', ({ tl, $, $$, dur }) => {
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from($('.pregunta'), { y: 120, opacity: 0, duration: 0.8, ease: 'suave' }, 1)
+    .from($$('.op'), { x: 80, opacity: 0, stagger: 1.7, duration: 0.6, ease: 'suave' }, 2)
+    .from($('.barra'), { opacity: 0, duration: 0.3 }, 2)
+    .to($('.barra'), { y: 158, duration: 0.4, ease: 'cine' }, 3.8)
+    .to($('.barra'), { y: 316, duration: 0.4, ease: 'cine' }, 5.5)
+    .to($('.barra'), { scaleX: 1.025, duration: 0.18, ease: 'power2.out', yoyo: true, repeat: 1 }, 8.6)
+    .to($$('.op').slice(0, 2), { opacity: 0.35, duration: 0.5 }, 8.7)
+    .to($('.pregunta'), { scale: 1.025, duration: dur - 1.9, ease: 'none' }, 1.9);
+});
+Video.escena('arbol', ({ tl, $, dur }) => {
+  const m = $('.mundo'), cam = Video.camara(m, { x: 700, y: 600, zoom: 1.3 });
+  const n = (c) => m.querySelector(c);
+  const rama = (a, b, pos) => {
+    Video.trazar(tl, Video.conectar(n(a), n(b), { clase: 'acento' }), { dur: 0.7, pos });
+    tl.from(n(b), { scale: 0.4, opacity: 0, duration: 0.55, ease: 'tension' }, pos + 0.5);
+  };
+  const contesta = (c, pos) => tl.from(n(c + ' .a'), { clipPath: 'inset(0% 100% 0% 0% round 30px)', duration: 0.6, ease: 'cine' }, pos);
+  tl.from(n('.raiz'), { scale: 0.4, opacity: 0, duration: 0.6, ease: 'tension' }, 0.9);
+  entra(tl, $('.l1'), 0.6); rama('.raiz', '.n1', 2); rama('.raiz', '.n2', 2.9); sale(tl, $('.l1'), 4.6);
+  cam.general(tl, 1.5, 4.7);
+  entra(tl, $('.l2'), 5); contesta('.n1', 5.8); rama('.n1', '.n3', 6.7); contesta('.n2', 8.3); rama('.n2', '.n4', 9.1); sale(tl, $('.l2'), 10.3);
+  entra(tl, $('.l3'), 10.7); contesta('.n3', 11.5); contesta('.n4', 12.4);
+});
+Video.escena('plan', ({ tl, $, $$ }) => {
+  entra(tl, $('.titular'), 0.6);
+  tl.from($$('.tarjeta'), { y: 120, opacity: 0, stagger: 1.7, duration: 0.8, ease: 'suave' }, 1.4)
+    .from($('.listo'), { scale: 0.5, opacity: 0, duration: 0.6, ease: 'tension' }, 6.7)
+    .to($('.listo'), { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1 }, 8.2);
+});
+
+Video.escena('cierre', ({ tl, $, $$, dur }) => {
+  tl.from($$('.frases > div'), { y: 70, opacity: 0, filter: 'blur(10px)', stagger: 1, duration: 0.9, ease: 'suave' }, 0.7)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 2.6)
+    .to($('.frases'), { scale: 1.04, duration: dur, ease: 'none' }, 0)
+    .to($('.centro'), { opacity: 0, duration: 0.5, ease: 'power2.in' }, dur - 0.5);
+});
+</script>
+</body>
+</html>

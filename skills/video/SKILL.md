@@ -3,17 +3,25 @@ name: video
 description: Makes short explanatory videos (30 to 90 seconds) about any subject from an idea, a text or a website. It plans the shots, builds them in HTML, CSS and JavaScript with GSAP and exports MP4 and WebM with headless Chrome and FFmpeg, with an optional local voice. Use it when the user types /video or asks for an explanatory video, an animated explainer or motion graphics about a concept, a product or a process, or wants to change a video made with it. Not for editing recorded footage.
 license: MIT, except the fonts (OFL-1.1). See LICENSE
 metadata:
+  collection: miuraskills
   title: /video
+  headline: "crea vídeos explicativos con tu agente de IA"
+  headline-en: "make explainer videos with your AI agent"
+  headline-ar: "إنشاء فيديوهات شرح بوكيل الذكاء الاصطناعي"
   summary: Convierte una idea, un texto o una web en un vídeo animado de menos de minuto y medio que explica una sola cosa.
   tags: vídeo, animación, explicar
   date: 2026-12-28
-  example: example.webm
+  example: example.mp4
   example-alt: Un vídeo pregunta por qué flota un barco de acero. Un tornillo se hunde y un barco no; el barco aparta agua y esa agua lo empuja hacia arriba. Un kilo de acero en forma de bola se hunde y en forma de cuenco flota.
   summary-en: Turns an idea, a text or a website into an animated video, under a minute and a half, that explains one thing.
+  summary-ar: "تحوّل فكرة أو نصًا أو موقعًا إلى فيديو متحرك مدته أقل من دقيقة ونصف يشرح شيئًا واحدًا."
   example-alt-en: "A video asks why a steel ship floats. A screw sinks and a ship does not; the ship pushes water away and that water pushes it up. A kilo of steel sinks as a ball and floats as a bowl."
+  example-alt-ar: "فيديو يسأل: لماذا تطفو سفينة من الفولاذ؟ يغرق البرغي ولا تغرق السفينة؛ فالسفينة تزيح الماء، وهذا الماء يدفعها إلى أعلى. كيلوغرام من الفولاذ يغرق إذا كان كرة ويطفو إذا كان وعاءً."
 ---
 
 # /video
+
+Part of [miuraskills](https://nandomunoz.com/miuraskills/), a collection of skills for AI agents.
 
 Make a short video that explains one thing. The subject is what the user wrote after `/video`: an idea, a text, a file or a web address. If there is nothing, ask what they want to explain.
 

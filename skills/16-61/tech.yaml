@@ -1,0 +1,5 @@
+use: "/16-61 revisa si tu proyecto lo entiende y lo usa bien alguien de 16 años y alguien de 61. Escribe /16-61 y lo que quieres revisar: una carpeta, una dirección web, un documento o una idea. Si no pones nada, revisa el proyecto en el que estás. No cambia nada sin preguntarte."
+use-en: "/16-61 checks whether a 16-year-old and a 61-year-old can both understand and use your project. Type /16-61 and what you want to review: a folder, a web address, a document or an idea. If you add nothing, it reviews the project you are in. It changes nothing without asking you."
+use-ar: "تراجع /16-61 مشروعك لتعرف هل يفهمه ويستخدمه بسهولة من عمره 16 عامًا ومن عمره 61 عامًا. اكتب /16-61 ثم ما تريد مراجعته: مجلد أو عنوان موقع أو مستند أو فكرة. إذا لم تضف شيئًا، تراجع المهارة المشروع الذي تعمل فيه. ولا تغيّر شيئًا قبل أن تسألك."
+licences: []
+dependencies: []

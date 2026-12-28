@@ -32,5 +32,5 @@ onBeforeUnmount(() => clearTimeout(timer));
 
 <template>
   <button type="button" class="copy" v-bind="$attrs" @click="copy">{{ t[state] }}</button>
-  <pre v-if="byHand" tabindex="0">{{ prompt }}</pre>
+  <pre v-if="byHand" tabindex="0" dir="auto">{{ prompt }}</pre>
 </template>

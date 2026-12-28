@@ -89,7 +89,7 @@ onBeforeUnmount(() => {
     </div>
     <ol v-if="found.length" ref="index" class="index">
       <li v-for="(skill, i) in found" :key="skill.name" :class="{ 'is-active': i === active }">
-        <RouterLink :to="to(skill.name)" @pointermove="point(i, $event)" @focus="focus(i, $event)">{{ command(skill) }}<small>{{ skill.summary }}</small></RouterLink>
+        <RouterLink :to="to(skill.name)" @pointermove="point(i, $event)" @focus="focus(i, $event)"><bdi dir="ltr">{{ command(skill) }}</bdi><small>{{ skill.summary }}</small></RouterLink>
       </li>
     </ol>
     <p v-else class="index nothing">{{ t.none }}</p>

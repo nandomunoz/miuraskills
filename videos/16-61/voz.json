@@ -1,0 +1,203 @@
+{
+  "es": [
+    [
+      "titulo",
+      0.6,
+      "¿Se entiende igual a los dieciséis que a los sesenta y uno?"
+    ],
+    [
+      "problema",
+      0.7,
+      "A ti tu web te parece clara."
+    ],
+    [
+      "problema",
+      3.6,
+      "Pero tú ya la conoces."
+    ],
+    [
+      "edades",
+      0.7,
+      "Esta skill la mira con cuatro edades."
+    ],
+    [
+      "edades",
+      3.3,
+      "Una persona no entiende una palabra. Otra no ve el botón."
+    ],
+    [
+      "edades",
+      7.7,
+      "Y dos no leen bien el precio."
+    ],
+    [
+      "arreglos",
+      0.8,
+      "Te dice qué falla."
+    ],
+    [
+      "arreglos",
+      2.6,
+      "El precio es muy pequeño: hay que agrandarlo."
+    ],
+    [
+      "arreglos",
+      6.3,
+      "Reservar es solo un icono: falta la palabra."
+    ],
+    [
+      "arreglos",
+      10.2,
+      "Y el torno alto no se explica: basta una frase."
+    ],
+    [
+      "veredicto",
+      0.7,
+      "Y te da un veredicto: sí, sí con cambios, o no."
+    ],
+    [
+      "veredicto",
+      5.9,
+      "Es una revisión. No sustituye probarlo con personas."
+    ],
+    [
+      "cierre",
+      0.8,
+      "Los fallos están en la web, no en la gente."
+    ]
+  ],
+  "en": [
+    [
+      "titulo",
+      0.6,
+      "Is it just as clear at sixteen as it is at sixty-one?"
+    ],
+    [
+      "problema",
+      0.7,
+      "Your website looks clear to you."
+    ],
+    [
+      "problema",
+      3.6,
+      "But you already know it."
+    ],
+    [
+      "edades",
+      0.7,
+      "This skill looks at it through four ages."
+    ],
+    [
+      "edades",
+      3.3,
+      "One person doesn't know a word. Another can't see the button."
+    ],
+    [
+      "edades",
+      7.7,
+      "And two can't read the price."
+    ],
+    [
+      "arreglos",
+      0.8,
+      "It tells you what's wrong."
+    ],
+    [
+      "arreglos",
+      2.6,
+      "The price is too small: make it bigger."
+    ],
+    [
+      "arreglos",
+      6.3,
+      "Booking is just an icon: add the word."
+    ],
+    [
+      "arreglos",
+      10.2,
+      "And nobody explains the standing wheel: one sentence is enough."
+    ],
+    [
+      "veredicto",
+      0.7,
+      "And it gives you a verdict: yes, yes with changes, or no."
+    ],
+    [
+      "veredicto",
+      5.9,
+      "It is a review. It doesn't replace testing with people."
+    ],
+    [
+      "cierre",
+      0.8,
+      "The faults are in the website, not in the people."
+    ]
+  ],
+  "ar": [
+    [
+      "titulo",
+      0.6,
+      "هل هو واضح في السادسة عشرة كما في الحادية والستين؟"
+    ],
+    [
+      "problema",
+      0.7,
+      "يبدو لك موقعك واضحًا."
+    ],
+    [
+      "problema",
+      3.6,
+      "لكنك تعرفه من قبل."
+    ],
+    [
+      "edades",
+      0.7,
+      "تنظر إليه بعيون أربعة أعمار."
+    ],
+    [
+      "edades",
+      3.5,
+      "شخص لا يفهم كلمة، وآخر لا يرى الزر."
+    ],
+    [
+      "edades",
+      7.7,
+      "واثنان لا يقرآن السعر جيدًا."
+    ],
+    [
+      "arreglos",
+      0.8,
+      "تخبرك بموضع الخلل."
+    ],
+    [
+      "arreglos",
+      2.8,
+      "السعر صغير جدًا، فيجب تكبيره."
+    ],
+    [
+      "arreglos",
+      6.3,
+      "الحجز مجرد أيقونة، وتنقصه الكلمة."
+    ],
+    [
+      "arreglos",
+      10.2,
+      "والدولاب العالي بلا شرح، وتكفيه جملة واحدة."
+    ],
+    [
+      "veredicto",
+      0.7,
+      "ثم تعطيك الحكم: نعم، أو نعم مع تعديلات، أو لا."
+    ],
+    [
+      "veredicto",
+      5.9,
+      "إنها مراجعة، ولا تغني عن التجربة مع الناس."
+    ],
+    [
+      "cierre",
+      0.8,
+      "العيب في الموقع، لا في الناس."
+    ]
+  ]
+}

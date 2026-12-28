@@ -1,7 +1,9 @@
 import { ViteSSG } from "vite-ssg";
 import { skills } from "virtual:skills";
 import "@fontsource-variable/hanken-grotesk/wght.css";
+import "@fontsource-variable/hanken-grotesk/wght-italic.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource-variable/readex-pro/wght.css";
 import "@luz-ds/tokens/tokens.css";
 import "@luz-ds/core/base.css";
 import "@luz-ds/core/components/skip-link.css";

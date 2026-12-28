@@ -1,0 +1,13 @@
+use: "/illo te hace preguntas sobre tu plan antes de empezar, hasta que todo queda claro. Escribe /illo y lo que quieres hacer, por ejemplo «/illo quiero una web de reservas». Responde a sus preguntas y, al final, confirma el plan."
+use-en: "/illo asks you questions about your plan before you start, until everything is clear. Type /illo and what you want to do, for example “/illo I want a booking website”. Answer its questions and confirm the plan at the end."
+use-ar: "تطرح عليك /illo أسئلة عن خطتك قبل البدء حتى يتضح كل شيء. اكتب /illo ثم ما تريد فعله، مثل: «/illo أريد موقعًا للحجز». أجب عن الأسئلة، وأكّد الخطة في النهاية."
+licences:
+  - name: grill-me y grilling, de Matt Pocock
+    name-en: grill-me and grilling, by Matt Pocock
+    name-ar: grill-me وgrilling من Matt Pocock
+    licence: MIT
+    url: https://github.com/mattpocock/skills
+    note: La skill se basa en sus ideas.
+    note-en: The skill is based on their ideas.
+    note-ar: تستند المهارة إلى أفكارهما.
+dependencies: []
