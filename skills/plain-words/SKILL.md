@@ -8,6 +8,9 @@ metadata:
   date: 2026-12-28
   example: example.webp
   example-alt: A la izquierda, un párrafo formal sobre un pago pendiente. A la derecha, el mismo mensaje en dos frases cortas y claras.
+  title-en: Plain words
+  summary-en: Turns dense text into something anyone understands the first time, without losing a single fact.
+  example-alt-en: "On the left, a formal paragraph about an unpaid invoice. On the right, the same message in two short sentences."
 ---
 
 # Plain Words

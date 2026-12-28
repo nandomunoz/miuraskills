@@ -1,0 +1,50 @@
+/* Tema de LUZ para miuraskills: portada roja y catálogo casi negro, con modo
+   claro y de alto contraste. Solo cambia las variables de LUZ que usa la web y
+   añade las suyas (--miura-*). La portada y las preguntas son rojas siempre,
+   menos en alto contraste. */
+[data-theme="miura"] {
+  --luz-font-body: "Hanken Grotesk Variable", sans-serif;
+  --luz-font-heading: var(--luz-font-body);
+  --luz-font-mono: "JetBrains Mono Variable", monospace;
+
+  --miura-red: #c01d30;
+  --miura-ink: #14060a;
+  --miura-hero: var(--miura-red);
+  --miura-panel: var(--miura-red);
+  --miura-pick: #fff;            /* el comando elegido */
+  --miura-spark: var(--miura-red); /* flechas y avance del vídeo */
+  --miura-mark: var(--miura-ink);  /* marca de las preguntas */
+  --miura-edge: transparent;
+
+  --luz-surface-page: var(--miura-ink);
+  --luz-text-primary: #fff;
+  --luz-text-secondary: #c9a4ab;
+  --luz-text-muted: #a47e86;
+  --luz-text-on-fill: #fff;
+  --luz-outline: #8d5f68;
+  --luz-focus-ring: #fff;
+  --luz-brand-primary: #fff;
+  --luz-brand-hover: #fff;
+  --luz-brand-fill: var(--miura-ink);
+}
+[data-theme="miura"][data-mode="light"] {
+  --miura-pick: var(--miura-red);
+  --luz-surface-page: #fff;
+  --luz-text-primary: var(--miura-ink);
+  --luz-text-secondary: #6b5459;
+  --luz-text-muted: #80686e;
+  --luz-outline: #8f7a80;
+}
+[data-theme="miura"][data-mode="high-contrast"] {
+  --miura-ink: #000;
+  --miura-hero: #000;
+  --miura-panel: #000;
+  --miura-pick: #ffd400;
+  --miura-spark: #ffd400;
+  --miura-mark: #ffd400;
+  --miura-edge: #fff;
+  --luz-surface-page: #000;
+  --luz-text-secondary: #fff;
+  --luz-text-muted: #d0d0d0;
+  --luz-outline: #fff;
+}

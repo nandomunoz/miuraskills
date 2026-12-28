@@ -43,6 +43,20 @@ test("the prompt lists every file, but not the example or hidden files", () => {
   assert.equal(one.example.type, "image");
 });
 
+test("the English page has its own prompt and texts, or falls back to what there is", () => {
+  const [a, b] = readSkills(
+    folder({
+      "a/SKILL.md": skill("a", "metadata:\n  summary: Hace a.\n  summary-en: Makes a.\n"),
+      "b/SKILL.md": skill("b", "metadata:\n  summary: Hace b.\n"),
+    }),
+  );
+  assert.equal(a.summary, "Hace a.");
+  assert.equal(a.en.summary, "Makes a.");
+  assert.equal(b.en.summary, "Does b.");
+  assert.match(a.prompt, /^Instálame la skill "a"/);
+  assert.match(a.en.prompt, /^Install the "a" skill[\s\S]*skills\/a\/SKILL\.md/);
+});
+
 test("a skill with many files points at files.json", () => {
   const files = Array.from({ length: 13 }, (_, i) => `f${i}.md`);
   assert.match(buildPrompt("big", files), /big\/files\.json/);

@@ -8,6 +8,9 @@ metadata:
   date: 2026-12-27
   example: example.webm
   example-alt: Un terminal donde alguien pide el mensaje de commit y el agente responde con un asunto de una línea y un cuerpo corto.
+  title-en: Commit message
+  summary-en: Reads the staged changes and writes a commit message that says what changed and why.
+  example-alt-en: "A terminal where someone asks for the commit message and the agent answers with a one-line subject and a short body."
 ---
 
 # Commit Message

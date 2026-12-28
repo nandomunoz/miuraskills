@@ -4,6 +4,7 @@ description: What the skill does and when the agent should use it. This text is 
 metadata:
   title: Mi skill
   summary: Una frase corta para la web. Este texto es para personas.
+  summary-en: The same short sentence, for the English page.
   tags: una, dos
   date: 2026-01-31
   # featured: "true"

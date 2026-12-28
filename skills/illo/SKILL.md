@@ -10,6 +10,8 @@ metadata:
   featured: "true"
   example: example.webm
   example-alt: Alguien escribe /illo con la idea de una página de reservas. El agente hace dos preguntas con opciones, la persona elige una en cada una y el agente cierra con un resumen que señala lo que sigue abierto.
+  summary-en: Questions you about your plan until nothing is left to assume, with interactive questions if your agent has them.
+  example-alt-en: "Someone types /illo with an idea for a booking page. The agent asks two questions with options, the person picks one each time, and the agent ends with a summary of what is still open."
   inspired-by: grill-me, by Matt Pocock (MIT), https://github.com/mattpocock/skills
 ---
 

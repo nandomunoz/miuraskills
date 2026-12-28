@@ -1,63 +1,68 @@
 <script setup>
+// La única página del sitio: la portada de una skill y, debajo, el catálogo.
+// Vue la reutiliza al pasar de una skill a otra, así que la búsqueda se conserva.
+import { computed } from "vue";
 import { useHead } from "@unhead/vue";
 import { skills, featuredName } from "virtual:skills";
 import { site, siteUrl } from "../../site.config.js";
-import CopyPrompt from "../components/CopyPrompt.vue";
-import SkillDirectory from "../components/SkillDirectory.vue";
-import SkillExample from "../components/SkillExample.vue";
+import { LANGS, LOCALES, localize, pathTo, useLang } from "../i18n.js";
+import FaqSection from "../components/FaqSection.vue";
+import SkillHero from "../components/SkillHero.vue";
+import SkillIndex from "../components/SkillIndex.vue";
 
-// With no name this is the home page, which shows the featured skill.
-const props = defineProps({ name: { type: String, default: "" } });
+const props = defineProps({
+  name: { type: String, default: "" }, // vacío: la portada, con la skill destacada
+  missing: Boolean,
+});
+const { lang, t } = useLang();
 
-const skill = skills.find(({ name }) => name === (props.name || featuredName));
-const others = skills.filter((other) => other !== skill);
-// The prompt and the social tags need the public address; the page itself loads
-// the example from wherever it is being served.
-const example = skill.example && { ...skill.example, src: new URL(skill.example.url).pathname };
+const all = computed(() => skills.map((skill) => localize(skill, lang.value)));
+const skill = computed(() =>
+  props.missing
+    ? { name: "404", summary: t.value.missing, example: null, prompt: "" }
+    : all.value.find(({ name }) => name === (props.name || featuredName)));
 
-const title = props.name ? `${skill.title} · ${site.name}` : `${site.name}: instala una skill con un prompt`;
-const description = props.name ? skill.summary : site.description;
-const url = siteUrl(props.name ? `${props.name}/` : "");
-const image = example?.type === "image" ? example : null;
+const urlIn = (code) => siteUrl(pathTo(code, props.name).slice(1));
 
-useHead({
-  title,
-  link: [{ rel: "canonical", href: url }],
-  meta: [
-    { name: "description", content: description },
-    { property: "og:type", content: "website" },
-    { property: "og:locale", content: "es_ES" },
-    { property: "og:site_name", content: site.name },
-    { property: "og:title", content: title },
-    { property: "og:description", content: description },
-    { property: "og:url", content: url },
-    { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
-    ...(image
-      ? [
-          { property: "og:image", content: image.url },
-          { property: "og:image:alt", content: image.alt },
-        ]
-      : []),
-  ],
+useHead(() => {
+  if (props.missing) {
+    return {
+      htmlAttrs: { lang: lang.value },
+      title: `${t.value.missingTitle} · ${site.name}`,
+      meta: [{ name: "robots", content: "noindex" }],
+    };
+  }
+  const { summary, example } = skill.value;
+  const title = props.name ? `/${props.name} · ${site.name}` : t.value.homeTitle;
+  const description = props.name ? summary : t.value.homeDescription;
+  const image = example?.type === "image" ? example : null;
+  return {
+    htmlAttrs: { lang: lang.value },
+    title,
+    link: [
+      { rel: "canonical", href: urlIn(lang.value) },
+      ...Object.keys(LANGS).map((code) => ({ rel: "alternate", hreflang: code, href: urlIn(code) })),
+      { rel: "alternate", hreflang: "x-default", href: urlIn("es") },
+    ],
+    meta: [
+      { name: "description", content: description },
+      { property: "og:type", content: "website" },
+      { property: "og:locale", content: LOCALES[lang.value] },
+      { property: "og:site_name", content: site.name },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:url", content: urlIn(lang.value) },
+      { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+      ...(image ? [{ property: "og:image", content: image.url }, { property: "og:image:alt", content: image.alt }] : []),
+    ],
+  };
 });
 </script>
 
 <template>
   <div>
-    <section class="hero" aria-labelledby="skill-title">
-      <div class="wrap">
-        <p v-if="!props.name" class="eyebrow">Skill destacada</p>
-        <h1 id="skill-title" tabindex="-1">{{ skill.title }}</h1>
-        <p class="lead">{{ skill.summary }}</p>
-        <p v-if="skill.tags.length" class="tags tags--center">
-          <span v-for="tag in skill.tags" :key="tag" class="luz-tag luz-tag--blue">{{ tag }}</span>
-        </p>
-        <div class="tool" :class="{ 'tool--split': example }">
-          <SkillExample v-if="example" :example="example" />
-          <CopyPrompt :prompt="skill.prompt" />
-        </div>
-      </div>
-    </section>
-    <SkillDirectory :skills="others" />
+    <SkillHero :skill="skill" />
+    <SkillIndex :skills="all" />
+    <FaqSection />
   </div>
 </template>

@@ -1,33 +1,26 @@
 <script setup>
-import { computed, onMounted, ref } from "vue";
-import AppIcon from "./AppIcon.vue";
+import { computed, onMounted } from "vue";
+import { useLang } from "../i18n.js";
+import { changeMode, mode, modeAfter, readMode } from "../mode.js";
 
-const KEY = "miuraskills-mode";
-const MODES = ["light", "dark", "high-contrast"];
-const NAMES = { light: "claro", dark: "oscuro", "high-contrast": "alto contraste" };
-
-// The script in index.html has already painted the right mode: read it from there.
-const mode = ref("light");
-onMounted(() => (mode.value = document.documentElement.dataset.mode));
-
-const next = computed(() => MODES[(MODES.indexOf(mode.value) + 1) % MODES.length]);
-const label = computed(() => `Modo de color: ${NAMES[mode.value]}. Cambiar a ${NAMES[next.value]}`);
-
-function change() {
-  mode.value = next.value;
-  document.documentElement.dataset.mode = mode.value;
-  try {
-    localStorage.setItem(KEY, mode.value);
-  } catch {
-    // Storage is off: the mode still applies to this visit.
-  }
-}
+const { t } = useLang();
+// Un solo botón: enseña el modo en que estás y cada pulsación pasa al siguiente.
+const label = computed(() => t.value.mode(t.value.modes[mode.value], t.value.modes[modeAfter(mode.value)]));
+onMounted(readMode);
 </script>
 
 <template>
-  <button class="icon-btn" type="button" :aria-label="label" :title="label" @click="change">
-    <AppIcon class="icon-light" name="sun" />
-    <AppIcon class="icon-dark" name="moon" />
-    <AppIcon class="icon-high-contrast" name="contrast" />
+  <button type="button" class="mode" :aria-label="label" :title="label" @click="changeMode">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path v-if="mode === 'dark'" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z" />
+      <template v-else-if="mode === 'light'">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4" />
+      </template>
+      <template v-else>
+        <circle cx="12" cy="12" r="8.5" />
+        <path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" />
+      </template>
+    </svg>
   </button>
 </template>
