@@ -29,7 +29,7 @@ Repositorio de skills para agentes de IA. Cada skill tiene su página con un pro
 | `summary-en`, `summary-ar`, `example-alt-en`, `example-alt-ar` | `metadata`, obligatorios | Lo mismo para las páginas en inglés y en árabe. `title` también se puede traducir así |
 | `tags` | `metadata` | Etiquetas separadas por comas |
 | `date` | `metadata` | `AAAA-MM-DD`. Las más nuevas van primero, detrás de la destacada |
-| `featured` | `metadata` | `"true"` la pone en la portada y la primera del catálogo. Si no hay ninguna, sale la más nueva |
+| `featured` | `metadata` | `"true"` la pone la primera del catálogo. Si no hay ninguna, va antes la más nueva |
 | `example` | `metadata` | Una imagen (webp, png, jpg, gif, avif, svg) o un vídeo (mp4, webm) de la carpeta, mejor en 16:9 |
 | `example-alt` | `metadata` | Qué se ve en el ejemplo. Obligatorio con `example` |
 

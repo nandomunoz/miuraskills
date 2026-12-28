@@ -1,6 +1,6 @@
 <script setup>
-// La portada: el toro a un lado y la skill al otro. El ejemplo sale del propio
-// toro: sus piezas forman la pantalla.
+// La portada del sitio o la de una skill: el toro a un lado y el titular al otro. El
+// ejemplo sale del propio toro: sus piezas forman la pantalla.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import { useLang } from "../i18n.js";
 import { calm, clamp, halve } from "../utils.js";
@@ -10,11 +10,12 @@ import SkillPlayer from "./SkillPlayer.vue";
 import SkillTech from "./SkillTech.vue";
 import TheBull from "./TheBull.vue";
 
+// La portada del sitio llega como una skill sin nombre y con `heading`.
 const props = defineProps({ skill: { type: Object, required: true } });
 const { t } = useLang();
 
 // El titular de una skill es lo que se escribe para usarla.
-const lines = computed(() => halve(`/${props.skill.name}`.split(/(?<=-)/)));
+const lines = computed(() => props.skill.heading?.split(/(?<= )/) ?? halve(`/${props.skill.name}`.split(/(?<=-)/)));
 const longest = computed(() => Math.max(5, ...lines.value.map((line) => line.length)));
 const isVideo = computed(() => props.skill.example?.type === "video");
 
@@ -107,7 +108,7 @@ watch(() => props.skill.name, assemble, { flush: "post" });
 </script>
 
 <template>
-  <section ref="hero" class="hero" :class="{ 'has-example': skill.example, 'is-showing': showing }" @focusin="uncover">
+  <section ref="hero" class="hero" :class="{ 'hero--home': skill.heading, 'has-example': skill.example, 'is-showing': showing }" @focusin="uncover">
     <div class="stage" @click="press">
       <TheBull ref="bull" />
       <template v-if="skill.example">
@@ -119,8 +120,9 @@ watch(() => props.skill.name, assemble, { flush: "post" });
     </div>
     <div class="intro">
       <h1 tabindex="-1" :style="{ '--n': longest }"><span v-for="line in lines" :key="line" dir="ltr">{{ line }}</span></h1>
-      <p class="summary">{{ skill.summary }}<template v-if="skill.tech">{{ " " }}<button type="button" class="tech-link" aria-haspopup="dialog" @click="tech.open()">{{ t.tech }}</button></template></p>
-      <div class="actions">
+      <p class="summary">{{ skill.summary }}<em v-if="skill.stress"> {{ skill.stress }}</em><template v-if="skill.tech">{{ " " }}<button type="button" class="tech-link" aria-haspopup="dialog" @click="tech.open()">{{ t.tech }}</button></template></p>
+      <div v-if="skill.heading" class="actions"><a class="copy go" href="#skills">{{ t.seeSkills }}</a></div>
+      <div v-else class="actions">
         <a class="more" href="#skills">{{ t.more }}</a>
         <CopyButton v-if="skill.prompt" :key="skill.name" :prompt="skill.prompt" />
       </div>

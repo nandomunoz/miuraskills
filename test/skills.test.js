@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { buildPrompt, parseFrontmatter, pickFeatured, readSkills } from "../lib/skills.js";
+import { buildPrompt, parseFrontmatter, readSkills } from "../lib/skills.js";
 import { site } from "../site.config.js";
 import { LANGS, TAGS, TEXTS } from "../src/i18n.js";
 import { filterSkills } from "../src/search.js";
@@ -149,7 +149,7 @@ test("a skill with many files points at files.json", () => {
   assert.match(buildPrompt("big", files), /big\/files\.json/);
 });
 
-test("the featured skill goes first and on the home page, then the newest", () => {
+test("the featured skill goes first, then the newest", () => {
   const skills = readSkills(
     folder({
       "old/SKILL.md": skill("old", "metadata:\n  date: 2026-01-01\n  featured: true\n"),
@@ -159,8 +159,6 @@ test("the featured skill goes first and on the home page, then the newest", () =
     }),
   );
   assert.deepEqual(skills.map(({ name }) => name), ["old", "new", "mid"]);
-  assert.equal(pickFeatured(skills).name, "old");
-  assert.equal(pickFeatured(skills.slice(1)).name, "new");
 });
 
 test("every broken skill is reported at once", () => {

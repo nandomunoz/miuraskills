@@ -22,6 +22,8 @@ export const TEXTS = {
   es: {
     home: "miuraskills, inicio", site: "Sitio", skills: "Skills", language: "Idioma", mode: (now, next) => `Modo de color: ${now}. Cambiar a ${next}`,
     modes: { dark: "oscuro", light: "claro", "high-contrast": "alto contraste" }, skip: "Saltar al contenido",
+    tagline: ["Las skills que de verdad necesitas", "sencillas, directas y eficaces."],
+    seeSkills: "Ver las skills",
     homeTitle: "miuraskills: skills para Claude Code y agentes de IA",
     homeDescription: "Skills gratis para Claude Code y otros agentes de IA. Copia un prompt, pégalo en tu agente y él la instala. Código a la vista y licencia MIT.",
     missingTitle: "Página no encontrada", missing: "Esta página no existe. Puede que la skill haya cambiado de nombre: búscala aquí abajo.",
@@ -37,7 +39,7 @@ export const TEXTS = {
     noDependencies: "Ninguna: solo necesitas tu agente.", unknown: "Sin indicar.",
     page: "Ver la ficha", copyOf: (c) => `Copiar prompt de ${c}`, pageOf: (c) => `Ver la ficha de ${c}`,
     none: "Ninguna skill coincide con esa búsqueda.", made: "Diseño con LUZ", licence: "Licencia MIT", faq: "Preguntas frecuentes",
-    about: "Quiénes somos", aboutShort: "Nosotros",
+    about: "Quiénes somos",
     aboutText: [
       "Detrás de miuraskills está Nando Muñoz, tech lead de frontend, entre Cádiz y Madrid. Son más de diez años construyendo productos para grandes marcas.",
       "Aquí están sus skills para agentes de IA, gratis y con el código a la vista, para que las uses, las leas y las cambies. La web está hecha con LUZ, su sistema de diseño.",
@@ -56,6 +58,8 @@ export const TEXTS = {
   en: {
     home: "miuraskills, home", site: "Site", skills: "Skills", language: "Language", mode: (now, next) => `Colour mode: ${now}. Switch to ${next}`,
     modes: { dark: "dark", light: "light", "high-contrast": "high contrast" }, skip: "Skip to content",
+    tagline: ["The skills you really need", "simple, direct and effective."],
+    seeSkills: "See the skills",
     homeTitle: "miuraskills: skills for Claude Code and AI agents",
     homeDescription: "Free skills for Claude Code and other AI agents. Copy a prompt, paste it into your agent and it installs the skill. Readable code, MIT licence.",
     missingTitle: "Page not found", missing: "This page does not exist. The skill may have a new name: look for it below.",
@@ -71,7 +75,7 @@ export const TEXTS = {
     noDependencies: "None: you only need your agent.", unknown: "Not stated.",
     page: "See its page", copyOf: (c) => `Copy prompt for ${c}`, pageOf: (c) => `See the page of ${c}`,
     none: "No skill matches that search.", made: "Designed with LUZ", licence: "MIT licence", faq: "Frequently asked questions",
-    about: "Who we are", aboutShort: "About",
+    about: "Who we are",
     aboutText: [
       "Behind miuraskills is Nando Muñoz, a frontend tech lead between Cádiz and Madrid, with more than ten years building products for big brands.",
       "These are Nando’s skills for AI agents, free and with the code in plain sight, for you to use, read and change. The site is made with LUZ, Nando’s design system.",
@@ -90,6 +94,8 @@ export const TEXTS = {
   ar: {
     home: "miuraskills، الصفحة الرئيسية", site: "الموقع", skills: "المهارات", language: "اللغة", mode: (now, next) => `وضع الألوان: ${now}. التبديل إلى ${next}`,
     modes: { dark: "داكن", light: "فاتح", "high-contrast": "تباين عالٍ" }, skip: "الانتقال إلى المحتوى",
+    tagline: ["المهارات التي تحتاجها حقًا", "بسيطة ومباشرة وفعّالة."],
+    seeSkills: "عرض المهارات",
     homeTitle: "miuraskills: مهارات Claude Code ووكلاء الذكاء الاصطناعي",
     homeDescription: "مهارات مجانية لـ Claude Code ووكلاء الذكاء الاصطناعي الآخرين. انسخ الموجّه وألصقه في وكيلك، فيثبّت المهارة لك. الشيفرة متاحة وبرخصة MIT.",
     missingTitle: "الصفحة غير موجودة", missing: "هذه الصفحة غير موجودة. ربما تغيّر اسم المهارة: ابحث عنها في الأسفل.",
@@ -105,7 +111,7 @@ export const TEXTS = {
     noDependencies: "لا شيء: يكفي وكيلك.", unknown: "غير محدد.",
     page: "عرض الصفحة", copyOf: (c) => `نسخ الموجّه: ${ltr(c)}`, pageOf: (c) => `عرض الصفحة: ${ltr(c)}`,
     none: "لا توجد مهارة تطابق هذا البحث.", made: "التصميم بنظام LUZ", licence: "رخصة MIT", faq: "الأسئلة الشائعة",
-    about: "من نحن", aboutShort: "من نحن",
+    about: "من نحن",
     aboutText: [
       "مشروع miuraskills من Nando Muñoz: قيادة تقنية لفرق الواجهات الأمامية، بين قادس ومدريد، وأكثر من عشر سنوات في بناء منتجات لعلامات تجارية كبرى.",
       "هنا مهارات لوكلاء الذكاء الاصطناعي، مجانية وشيفرتها متاحة للجميع، للاستخدام والقراءة والتعديل. والموقع مبني بنظام التصميم LUZ، وهو أيضًا من Nando.",

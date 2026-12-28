@@ -22,8 +22,8 @@ header { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-i
 .brand { display: flex; align-items: center; gap: 0.6rem; margin-inline-end: auto; min-block-size: 2.75rem; font-size: 1.125rem; text-decoration: none; }
 .brand svg { inline-size: 1.9rem; fill: currentColor; }
 header nav { display: flex; gap: 1.5rem; }
-/* En el móvil solo cabe un enlace, y con su nombre corto. */
-header nav .wide, .about-long { display: none; }
+/* En el móvil solo cabe el enlace a las skills. */
+@media (width < 40em) { header nav .wide { display: none; } }
 header nav a { display: flex; align-items: center; min-block-size: 2.75rem; font-size: 1rem; text-decoration: none; text-underline-offset: 0.3em; }
 header nav a:hover { text-decoration: underline; }
 header button { display: grid; place-items: center; min-block-size: 2.75rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
@@ -66,6 +66,14 @@ figure.is-in { visibility: visible; opacity: 1; }
 .actions pre { flex-basis: 100%; }
 h1 { font-size: min(calc(138vw / var(--n)), 6rem); line-height: 0.95; letter-spacing: -0.045em; }
 h1 span { display: block; }
+/* La portada del sitio: el nombre, siempre en una línea. */
+.hero--home h1 { font-size: min(15vw, 6rem); white-space: nowrap; }
+.hero--home h1 span { display: inline; }
+/* Con el toro encima, todo va centrado como él. */
+@media (width < 60em) { .hero--home .intro { justify-items: center; text-align: center; } }
+.summary em { display: block; }
+.go { display: grid; place-items: center; min-inline-size: 15rem; margin-block-start: 0.5rem; text-decoration: none; }
+[dir="rtl"] .hero--home h1 { direction: ltr; text-align: right; }
 .summary { max-inline-size: 32ch; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.35; text-wrap: pretty; }
 .copy { min-block-size: 3.25rem; padding: 0 1.5rem; border: 0; border-radius: 0.6rem; background: #fff; color: var(--miura-ink); font-family: inherit; font-size: 1.0625rem; cursor: pointer; transition: background-color 0.2s, color 0.2s; }
 .copy:hover { background: var(--miura-ink); color: #fff; }
@@ -184,9 +192,7 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
 }
 @media (width >= 60em) {
   header nav { margin-inline-end: 1.25rem; }
-  header nav .wide, .about-long { display: inline; }
   header nav a { min-block-size: 0; font-size: inherit; }
-  .about-short { display: none; }
   .about { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(3rem, 5vw, 6rem); padding-block: 7rem; }
   .lang-name { display: inline; }
   .lang-code, .foot-git { display: none; }
@@ -196,6 +202,8 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
   .glass svg { inline-size: 2.25rem; }
   .intro { gap: 1.75rem; }
   h1 { font-size: min(calc(50vw / var(--n)), 7rem); }
+  .hero--home h1 { font-size: min(8.4vw, 8.75rem); }
+  .hero--home .summary { font-size: clamp(1.5rem, 2.2vw, 2.25rem); }
 
   .cat { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 0 6rem; padding-inline: var(--pad); }
   /* Sobresale un poco: la barra de los comandos asoma por la izquierda. */
@@ -237,5 +245,5 @@ footer { flex-wrap: wrap; position: relative; z-index: 2; display: flex; justify
 :lang(ar) .index bdi { letter-spacing: -0.035em; }
 :lang(ar) :is(.faq h2, .about h2) { line-height: 1.35; }
 :lang(ar) :is(.summary, .what) { line-height: 1.6; }
-:lang(ar) .tech-link { font-style: normal; }
+:lang(ar) :is(.tech-link, em) { font-style: normal; }
 [dir="rtl"] :is(.index a, #langs a[aria-current])::after { scale: -1 1; }
