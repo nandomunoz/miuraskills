@@ -1,0 +1,22 @@
+# miuraskills
+
+> Free skills for Claude Code and other AI agents. Copy a prompt, paste it into your agent and it installs the skill. Readable code, MIT licence.
+
+A free collection of skills for AI agents, made by Nando Muñoz. Each skill has its own page with a prompt: you paste it into your agent and it installs the skill. To install a skill, follow the prompt on its page. The skills answer in Spanish unless the user asks for another language.
+
+## Skills
+
+- [/illo: the skill that questions your plan before you start](https://nandomunoz.com/miuraskills/en/illo.md): Questions you about your plan until nothing is left to assume, with interactive questions if your agent has them.
+- [/16-61: check that your project works from age 16 to 61](https://nandomunoz.com/miuraskills/en/16-61.md): Checks whether your project works for someone aged 16 and for someone aged 61, and tells you what to change so that it does.
+- [/video: make explainer videos with your AI agent](https://nandomunoz.com/miuraskills/en/video.md): Turns an idea, a text or a website into an animated video, under a minute and a half, that explains one thing.
+
+## Site
+
+- [Home page and FAQ](https://nandomunoz.com/miuraskills/en/index.md)
+- [Source code](https://github.com/nandomunoz/miuraskills): the skills and the site, MIT licence
+- [Everything in one file](https://nandomunoz.com/miuraskills/llms-full.txt)
+
+## Optional
+
+- [miuraskills: skills para Claude Code y agentes de IA](https://nandomunoz.com/miuraskills/index.md)
+- [miuraskills: مهارات Claude Code ووكلاء الذكاء الاصطناعي](https://nandomunoz.com/miuraskills/ar/index.md)

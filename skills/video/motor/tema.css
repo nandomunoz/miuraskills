@@ -1,0 +1,53 @@
+/* Tema. Para otra identidad basta con cambiar los cuatro primeros colores; los demás salen de ellos.
+   No edites este archivo para un vídeo concreto: usa «colores» en guion.json o redefine las variables en :root dentro del <style> del vídeo. */
+@font-face { font-family: "Titular"; src: url("fuentes/bricolage-grotesque-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; font-display: block; }
+@font-face { font-family: "Texto"; src: url("fuentes/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; font-display: block; }
+@font-face { font-family: "Mono"; src: url("fuentes/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); font-weight: 100 800; font-display: block; }
+
+:root {
+  --oscuro: #14060a;        /* fondo de las escenas y tinta de las claras */
+  --claro: #fbf6f4;         /* tinta de las escenas y fondo de las claras */
+  --marca: #ff5263;         /* acento sobre oscuro */
+  --marca-fuerte: #c01d30;  /* acento sobre claro */
+
+  --oscuro-2: color-mix(in oklab, var(--oscuro) 91%, var(--claro));
+  --oscuro-3: color-mix(in oklab, var(--oscuro) 82%, var(--claro));
+  --papel: #ffffff;
+  --apoyo: #f2c6a4;
+  --bien-base: #5fb878;
+  --aviso: #ffb648;
+
+  --f-titular: "Titular", system-ui, sans-serif;
+  --f-texto: "Texto", system-ui, sans-serif;
+  --f-mono: "Mono", ui-monospace, monospace;
+
+  /* Papeles: una escena .clara los invierte. */
+  --fondo: var(--oscuro);
+  --fondo-2: var(--oscuro-2);
+  --tinta: var(--claro);
+  --tinta-2: color-mix(in oklab, var(--claro) 84%, var(--oscuro));
+  --tinta-3: color-mix(in oklab, var(--claro) 70%, var(--oscuro));
+  --acento: var(--marca);
+  --sobre-acento: var(--oscuro);
+  --linea: color-mix(in oklab, var(--oscuro) 68%, var(--claro));
+  --luz-1: color-mix(in oklab, var(--marca-fuerte) 55%, transparent);
+  --luz-2: color-mix(in oklab, var(--marca-fuerte) 26%, transparent);
+  --bien: var(--bien-base);
+  --mal: var(--aviso);
+  --sombra: 0 30px 80px rgb(0 0 0 / 0.5), 0 6px 18px rgb(0 0 0 / 0.3);
+}
+.escena.clara {
+  --fondo: var(--claro);
+  --fondo-2: var(--papel);
+  --tinta: var(--oscuro);
+  --tinta-2: color-mix(in oklab, var(--oscuro) 80%, var(--claro));
+  --tinta-3: color-mix(in oklab, var(--oscuro) 66%, var(--claro));
+  --acento: var(--marca-fuerte);
+  --sobre-acento: var(--papel);
+  --linea: color-mix(in oklab, var(--claro) 84%, var(--oscuro));
+  --luz-1: color-mix(in oklab, var(--marca) 22%, transparent);
+  --luz-2: color-mix(in oklab, var(--apoyo) 40%, transparent);
+  --bien: #1f7a3d;
+  --mal: #9a5400;
+  --sombra: 0 30px 70px rgb(0 0 0 / 0.14), 0 4px 14px rgb(0 0 0 / 0.08);
+}

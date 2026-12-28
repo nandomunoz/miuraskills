@@ -1,0 +1,17 @@
+{
+  "name": "illo",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://nandomunoz.com/miuraskills/skills/illo/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/illo/SKILL.md"
+    },
+    {
+      "path": "agents/openai.yaml",
+      "url": "https://nandomunoz.com/miuraskills/skills/illo/agents/openai.yaml"
+    }
+  ]
+}

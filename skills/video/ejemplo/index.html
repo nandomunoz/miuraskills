@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Por qué flota un barco de acero</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  /* Estilos propios de este vídeo: el agua, el barco y dónde va cada texto. */
+  .dibujo { position: absolute !important; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .agua { fill: var(--marca-fuerte); fill-opacity: 0.82; }
+  .casco { fill: var(--claro); } .cabina { fill: color-mix(in oklab, var(--claro) 80%, var(--oscuro)); }
+  .hueco { fill: var(--oscuro); } .franja { fill: var(--marca); }
+  .acero { fill: var(--claro); } .aire { fill: var(--oscuro-2); }
+  .pared { fill: none; stroke: var(--tinta-3); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+  .volumen { fill: none; stroke: var(--claro); stroke-width: 6; }
+  .fuerza { fill: none; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+  .fuerza.peso { stroke: var(--apoyo); } .fuerza.empuje { stroke: var(--claro); }
+  .arriba { position: absolute !important; left: 120px; right: 120px; top: 100px; text-align: center; }
+  .etiq { position: absolute; transform: translate(-50%, -50%); font: 700 46px/1.1 var(--f-titular); white-space: nowrap; }
+  .pie { position: absolute; width: 700px; top: 930px; text-align: center; font: 600 42px/1.2 var(--f-titular); }
+  #regla .tarjeta { min-height: 480px; display: flex; flex-direction: column; gap: 30px; justify-content: center; }
+  #regla .tarjeta h3 { font-size: 80px; } #regla .tarjeta p { font-size: 44px; line-height: 1.3; }
+  #cierre .frases { display: flex; flex-direction: column; gap: 22px; }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="3.4">
+
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <!-- La línea de flotación del barco es y = 0. -->
+      <g id="barco">
+        <rect class="cabina" x="-190" y="-200" width="250" height="120" rx="12"/>
+        <rect class="cabina" x="-130" y="-276" width="140" height="90" rx="12"/>
+        <rect class="cabina" x="96" y="-236" width="66" height="160" rx="8"/><rect class="franja" x="96" y="-212" width="66" height="34"/>
+        <circle class="hueco" cx="-138" cy="-138" r="17"/><circle class="hueco" cx="-65" cy="-138" r="17"/><circle class="hueco" cx="8" cy="-138" r="17"/>
+        <path class="casco" d="M-340 -96 L350 -96 L262 104 Q254 122 234 122 L-226 122 Q-250 122 -258 102 Z"/>
+        <path class="franja" d="M-331 -74 L340 -74 L329 -48 L-320 -48 Z"/>
+      </g>
+      <!-- Más ancha que el cuadro: se desplaza una ola entera (320) y vuelve a casar. -->
+      <path id="olas" d="M-320 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 q80 -26 160 0 t160 0 V700 H-320 Z"/>
+    </defs>
+  </svg>
+
+  <!-- 1 · Gancho: una pregunta y su contradicción. -->
+  <section class="escena" id="titulo" data-dur="5.4">
+    <div class="fondo luces"></div><div class="fondo rejilla"></div>
+    <div class="centro">
+      <p class="antetitulo">Física de andar por casa</p>
+      <h1 class="titular" style="margin:36px 0 44px">¿Por qué flota un barco de <span class="resalte">acero</span>?</h1>
+      <p class="entradilla">Un tornillo se hunde. Un barco enorme, no.</p>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · Problema: el mismo material, dos finales. -->
+  <section class="escena" id="problema" data-dur="8.5" data-entrada="barrido">
+    <div class="fondo luces" style="--lx:80%;--ly:5%"></div>
+    <h2 class="titular m arriba">Los dos son de acero</h2>
+    <svg class="dibujo" viewBox="0 0 1920 1080">
+      <g class="tornillo"><path class="acero" d="M-46 -70 L46 -70 L46 -34 L20 -34 L20 66 L0 90 L-20 66 L-20 -34 L-46 -34 Z"/><path d="M-26 -8 L26 -20 M-26 20 L26 8 M-26 48 L26 36" stroke="var(--oscuro)" stroke-width="7"/></g>
+      <g class="nave"><use href="#barco"/></g>
+      <g class="mar"><use href="#olas" class="agua" y="640"/></g>
+    </svg>
+    <span class="etiq e1" style="left:450px;top:560px">Se hunde</span>
+    <span class="etiq e2" style="left:1330px;top:860px">Flota</span>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Idea: dos fuerzas, una a una. Las leyendas se relevan arriba. -->
+  <section class="escena" id="idea" data-dur="12.5" data-entrada="empuje">
+    <div class="fondo luces" style="--lx:50%;--ly:0%"></div>
+    <h2 class="titular s arriba l1">El barco <span class="acento">aparta agua</span> para hacerse sitio</h2>
+    <h2 class="titular s arriba l2">Esa agua lo <span class="acento">empuja hacia arriba</span></h2>
+    <h2 class="titular s arriba l3">Baja hasta que <span class="acento">las dos fuerzas</span> se igualan</h2>
+    <div class="mundo">
+      <svg class="dibujo" viewBox="0 0 1920 1080">
+        <g class="nave"><use href="#barco"/></g>
+        <g class="mar"><use href="#olas" class="agua" y="640"/></g>
+        <path class="volumen" d="M650 640 L698 744 Q706 764 730 764 L1194 764 Q1214 764 1222 746 L1268 640 Z"/>
+        <path class="fuerza peso" d="M1440 440 V620 M1400 580 L1440 620 L1480 580"/>
+        <path class="fuerza empuje" d="M1440 850 V670 M1400 710 L1440 670 L1480 710"/>
+      </svg>
+      <span class="etiq v" style="left:960px;top:840px">Agua que aparta</span>
+      <span class="etiq p" style="left:1600px;top:520px">Peso</span>
+      <span class="etiq q" style="left:1620px;top:780px">Empuje</span>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · Ejemplo: la misma bola de acero se convierte en cuenco. -->
+  <section class="escena" id="forma" data-dur="12" data-entrada="subida">
+    <div class="fondo luces" style="--lx:15%;--ly:80%"></div>
+    <h2 class="titular s arriba">Un kilo de acero, dos formas</h2>
+    <svg class="dibujo" viewBox="0 0 1920 1080">
+      <rect class="agua" x="183" y="560" width="654" height="317"/><rect class="agua" x="1083" y="560" width="654" height="317"/>
+      <path class="pared" d="M180 460 V860 Q180 880 200 880 H820 Q840 880 840 860 V460"/><path class="pared" d="M1080 460 V860 Q1080 880 1100 880 H1720 Q1740 880 1740 860 V460"/>
+      <circle class="acero bola" r="58"/>
+      <g class="pieza"><path class="aire" d="M-186 -28 H186 C182 78 104 124 0 124 C-104 124 -182 78 -186 -28 Z"/><path class="acero molde" d="M0 -58 C32 -58 58 -32 58 0 C58 32 32 58 0 58 C-32 58 -58 32 -58 0 C-58 -32 -32 -58 0 -58 Z"/></g>
+      <path id="cuenco" d="M-204 -28 H-184 C-180 76 -104 122 0 122 C104 122 180 76 184 -28 H204 C202 92 116 142 0 142 C-116 142 -202 92 -204 -28 Z" visibility="hidden"/>
+    </svg>
+    <p class="pie a" style="left:160px">Bola: aparta <span class="acento">0,13 litros</span></p>
+    <p class="pie b" style="left:1060px">Cuenco: aparta <span class="acento">1 litro</span></p>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 5 · Regla: cambia la luz para el plano que hay que recordar. -->
+  <section class="escena clara" id="regla" data-dur="9" data-entrada="cortina">
+    <div class="fondo luces"></div>
+    <h2 class="titular s" style="text-align:center;margin-bottom:20px">Lo que decide es el agua</h2>
+    <div class="dos">
+      <div class="tarjeta"><i data-icono="equis"></i><h3>Se hunde</h3><p>si pesa más que toda el agua que puede apartar.</p></div>
+      <div class="tarjeta si"><i data-icono="check"></i><h3>Flota</h3><p>si le basta con apartar tanta agua como pesa.</p></div>
+    </div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <!-- 6 · Cierre: una frase y nada más. -->
+  <section class="escena" id="cierre" data-dur="6" data-entrada="iris">
+    <div class="fondo luces" style="--lx:50%;--ly:30%"></div><div class="fondo rejilla"></div>
+    <div class="centro"><div class="frases titular m"><div>No basta con mirar cuánto pesa.</div><div>Mira cuánta <span class="resalte">agua aparta</span>.</div></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+// Movimiento secundario: el agua no se para nunca.
+const oleaje = (tl, mar, dur) => tl.fromTo(mar, { x: 0 }, { x: 320, duration: dur, ease: 'none' }, 0);
+const mecer = (tl, nave, dur, pos) => tl.fromTo(nave.querySelector('use'), { rotation: -1.2, y: -4 }, { rotation: 1.2, y: 5, duration: 1.6, ease: 'sine.inOut', yoyo: true, repeat: Math.floor((dur - pos) / 1.6) - 1 }, pos);
+
+Video.escena('titulo', ({ tl, $, dur }) => {
+  const t = SplitText.create($('.titular'), { type: 'words,chars' });
+  tl.from($('.antetitulo'), { y: 24, opacity: 0, duration: 1, ease: 'suave' }, 0.2)
+    .from(t.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)', stagger: 0.024, duration: 0.9, ease: 'suave' }, 0.4)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 1.5)
+    .from($('.entradilla'), { y: 30, opacity: 0, duration: 0.8, ease: 'suave' }, 1.9)
+    .to($('.centro'), { scale: 1.035, duration: dur, ease: 'none' }, 0);
+});
+
+Video.escena('problema', ({ tl, $, dur }) => {
+  const tornillo = $('.tornillo'), nave = $('.nave');
+  oleaje(tl, $('.mar'), dur);
+  tl.from($('.titular'), { y: 50, opacity: 0, duration: 0.8, ease: 'suave' }, 0.6);
+  // Cae rápido por el aire y despacio por el agua.
+  tl.fromTo(tornillo, { x: 450, y: -120, rotation: -16 }, { y: 640, rotation: 12, duration: 0.8, ease: 'power2.in' }, 1.4)
+    .to(tornillo, { y: 960, rotation: 74, duration: 1.9, ease: 'power1.out' }, 2.2)
+    .from($('.e1'), { y: 40, opacity: 0, duration: 0.6, ease: 'suave' }, 2.7);
+  tl.fromTo(nave, { x: 2350, y: 640 }, { x: 1330, duration: 2.6, ease: 'suave' }, 3.6)
+    .from($('.e2'), { y: 40, opacity: 0, duration: 0.6, ease: 'suave' }, 5.7);
+  mecer(tl, nave, dur, 3.6);
+});
+
+Video.escena('idea', ({ tl, $, dur }) => {
+  const cam = Video.camara($('.mundo'), { x: 960, y: 640, zoom: 1.14 });
+  oleaje(tl, $('.mar'), dur);
+  // Baja al agua y se queda en su línea de flotación.
+  tl.fromTo($('.nave'), { x: 960, y: 420 }, { y: 640, duration: 1.8, ease: 'back.out(1.6)' }, 0.8);
+  tl.from($('.l1'), { y: 50, opacity: 0, duration: 0.8, ease: 'suave' }, 0.6)
+    .from($('.volumen'), { drawSVG: 0, duration: 1.2, ease: 'power2.inOut' }, 2.4)
+    .from($('.v'), { y: 30, opacity: 0, duration: 0.6 }, 3.2)
+    .to($('.l1'), { y: -40, opacity: 0, duration: 0.35, ease: 'power2.in' }, 4.9);
+  cam.general(tl, 1.4, 4.7);
+  tl.from($('.l2'), { y: 50, opacity: 0, duration: 0.7, ease: 'suave' }, 5.3)
+    .from($('.empuje'), { drawSVG: 0, opacity: 0, duration: 0.8, ease: 'power2.out' }, 5.9)
+    .from($('.q'), { x: -30, opacity: 0, duration: 0.5 }, 6.3)
+    .to($('.l2'), { y: -40, opacity: 0, duration: 0.35, ease: 'power2.in' }, 8.1)
+    .from($('.l3'), { y: 50, opacity: 0, duration: 0.7, ease: 'suave' }, 8.5)
+    .from($('.peso'), { drawSVG: 0, opacity: 0, duration: 0.8, ease: 'power2.out' }, 8.9)
+    .from($('.p'), { x: -30, opacity: 0, duration: 0.5 }, 9.3)
+    .to([$('.peso'), $('.empuje')], { scale: 1.12, transformOrigin: '50% 50%', duration: 0.3, yoyo: true, repeat: 1 }, 10.4);
+});
+
+Video.escena('forma', ({ tl, $ }) => {
+  const bola = $('.bola'), pieza = $('.pieza'), molde = $('.molde');
+  tl.from($('.titular'), { y: 50, opacity: 0, duration: 0.8, ease: 'suave' }, 0.6)
+    .from($('.dibujo'), { y: 80, opacity: 0, duration: 0.8, ease: 'suave' }, 0.7);
+  tl.fromTo(bola, { x: 510, y: 380, scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'tension' }, 1.5)
+    .to(bola, { y: 819, duration: 1.1, ease: 'power2.in' }, 2.2)
+    .from($('.a'), { y: 40, opacity: 0, duration: 0.6, ease: 'suave' }, 3.3);
+  gsap.set($('.aire'), { opacity: 0 });
+  tl.fromTo(pieza, { x: 1410, y: 380, scale: 0, transformOrigin: '50% 50%' }, { scale: 1, duration: 0.5, ease: 'tension' }, 4.8)
+    .to(molde, { morphSVG: '#cuenco', duration: 1.2, ease: 'power3.inOut' }, 5.6)
+    .to($('.aire'), { opacity: 1, duration: 0.3 }, 6.6)
+    .to(pieza, { y: 560, duration: 1.5, ease: 'back.out(1.8)' }, 7.1)
+    .from($('.b'), { y: 40, opacity: 0, duration: 0.6, ease: 'suave' }, 8.4)
+    .to(pieza, { rotation: 1.5, duration: 1.1, ease: 'sine.inOut', yoyo: true, repeat: 1 }, 8.8);
+});
+
+Video.escena('regla', ({ tl, $, $$ }) => {
+  const [no, si] = $$('.tarjeta');
+  tl.from($('.titular'), { y: 50, opacity: 0, duration: 0.8, ease: 'suave' }, 0.6)
+    .from(no, { x: -120, opacity: 0, duration: 0.9, ease: 'suave' }, 1.4)
+    .from(si, { x: 120, opacity: 0, duration: 0.9, ease: 'suave' }, 4)
+    .to(si, { scale: 1.04, duration: 0.8, ease: 'suave' }, 6.8)
+    .to(no, { opacity: 0.6, duration: 0.8 }, 6.8);
+});
+
+Video.escena('cierre', ({ tl, $, $$, dur }) => {
+  tl.from($$('.frases > div'), { y: 70, opacity: 0, filter: 'blur(10px)', stagger: 1, duration: 0.9, ease: 'suave' }, 0.7)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 2.6)
+    .to($('.frases'), { scale: 1.04, duration: dur, ease: 'none' }, 0)
+    .to($('.centro'), { opacity: 0, duration: 0.5, ease: 'power2.in' }, dur - 0.5);
+});
+</script>
+</body>
+</html>

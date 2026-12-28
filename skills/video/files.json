@@ -1,0 +1,121 @@
+{
+  "name": "video",
+  "files": [
+    {
+      "path": "LICENSE",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/LICENSE"
+    },
+    {
+      "path": "SKILL.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/SKILL.md"
+    },
+    {
+      "path": "direccion.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/direccion.md"
+    },
+    {
+      "path": "ejemplo/index.html",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/ejemplo/index.html"
+    },
+    {
+      "path": "guion.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/guion.md"
+    },
+    {
+      "path": "motor/TERCEROS.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/TERCEROS.md"
+    },
+    {
+      "path": "motor/arranca.js",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/arranca.js"
+    },
+    {
+      "path": "motor/fuentes/LICENSE-bricolage-grotesque",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/LICENSE-bricolage-grotesque"
+    },
+    {
+      "path": "motor/fuentes/LICENSE-inter",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/LICENSE-inter"
+    },
+    {
+      "path": "motor/fuentes/LICENSE-jetbrains-mono",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/LICENSE-jetbrains-mono"
+    },
+    {
+      "path": "motor/fuentes/bricolage-grotesque-latin-wght-normal.woff2",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/bricolage-grotesque-latin-wght-normal.woff2"
+    },
+    {
+      "path": "motor/fuentes/inter-latin-wght-normal.woff2",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/inter-latin-wght-normal.woff2"
+    },
+    {
+      "path": "motor/fuentes/jetbrains-mono-latin-wght-normal.woff2",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/fuentes/jetbrains-mono-latin-wght-normal.woff2"
+    },
+    {
+      "path": "motor/kit.js",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/kit.js"
+    },
+    {
+      "path": "motor/planos.css",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/planos.css"
+    },
+    {
+      "path": "motor/planos.js",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/planos.js"
+    },
+    {
+      "path": "motor/tema.css",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/tema.css"
+    },
+    {
+      "path": "motor/video.css",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/video.css"
+    },
+    {
+      "path": "motor/video.js",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/motor/video.js"
+    },
+    {
+      "path": "package.json",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/package.json"
+    },
+    {
+      "path": "piezas.md",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/piezas.md"
+    },
+    {
+      "path": "plantilla/index.html",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/plantilla/index.html"
+    },
+    {
+      "path": "scripts/gsap.mjs",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/gsap.mjs"
+    },
+    {
+      "path": "scripts/guion.mjs",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/guion.mjs"
+    },
+    {
+      "path": "scripts/nuevo.mjs",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/nuevo.mjs"
+    },
+    {
+      "path": "scripts/pronunciacion.json",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/pronunciacion.json"
+    },
+    {
+      "path": "scripts/render.mjs",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/render.mjs"
+    },
+    {
+      "path": "scripts/voz.mjs",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/voz.mjs"
+    },
+    {
+      "path": "scripts/voz.py",
+      "url": "https://nandomunoz.com/miuraskills/skills/video/scripts/voz.py"
+    }
+  ]
+}

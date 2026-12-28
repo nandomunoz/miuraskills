@@ -1,0 +1,118 @@
+/* Lienzo, tipografía y piezas. Medidas en px sobre un cuadro de 1920×1080. */
+@import url("tema.css");
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: #080607; }
+html.visor body { display: grid; place-items: start center; overflow: hidden; }
+#video { position: relative; overflow: hidden; background: var(--fondo); color: var(--tinta); font-family: var(--f-texto); font-size: 36px; line-height: 1.35; transform-origin: 0 0;
+  -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; font-kerning: normal; }
+/* Una transición de CSS depende del reloj de pared: prohibidas. Se anima con GSAP o con @keyframes. */
+#video, #video * { transition: none !important; }
+:where(#video) :where(h1, h2, h3, p, ul, ol, figure, pre) { margin: 0; padding: 0; }
+#video li { list-style: none; }
+
+.escena { position: absolute; inset: 0; overflow: hidden; background: var(--fondo); color: var(--tinta); padding: 96px 120px; display: flex; flex-direction: column; }
+.escena > * { position: relative; }
+.barrido { position: absolute; inset: 0; background: var(--marca); pointer-events: none; }
+.render-etiqueta { position: absolute; left: 0; top: 0; z-index: 9999; font: 600 40px/1 var(--f-mono); padding: 14px 20px; background: #000c; color: #fff; }
+.video-error { position: fixed; z-index: 99999; inset: 0 0 auto 0; margin: 0; padding: 24px; background: #7a1010; color: #fff; font: 20px/1.4 monospace; white-space: pre-wrap; }
+
+/* ----- Reproductor ----- */
+.visor-marco { overflow: hidden; }
+.visor-barra { position: fixed; left: 0; right: 0; bottom: 0; height: 56px; display: flex; gap: 14px; align-items: center; padding: 0 16px; background: #1a1416; color: #e9dfe1; font: 14px/1 ui-monospace, monospace; }
+.visor-barra input { min-width: 0; flex: 1; accent-color: var(--marca); }
+.visor-barra button { width: 40px; height: 34px; border: 0; border-radius: 6px; background: var(--marca); color: var(--oscuro); font-size: 15px; cursor: pointer; }
+
+.visor-e { display: none; }
+@media (max-width: 700px) { html.visor .fondo.grano { display: none; } .visor-t { display: none; } }
+
+/* ----- Fondos ----- */
+.fondo { position: absolute !important; inset: 0; pointer-events: none; }
+/* Luces: dos focos de color muy difuminados. Mueve --lx/--ly con GSAP para que respire. */
+.fondo.luces { --lx: 22%; --ly: 18%; background:
+  radial-gradient(60% 70% at var(--lx) var(--ly), var(--luz-1), transparent 70%),
+  radial-gradient(50% 60% at 88% 92%, var(--luz-2), transparent 70%); }
+.fondo.rejilla { background-image: linear-gradient(color-mix(in oklab, var(--tinta) 7%, transparent) 2px, transparent 2px), linear-gradient(90deg, color-mix(in oklab, var(--tinta) 7%, transparent) 2px, transparent 2px); background-size: 96px 96px; -webkit-mask-image: radial-gradient(75% 75% at 50% 50%, #000, transparent); mask-image: radial-gradient(75% 75% at 50% 50%, #000, transparent); }
+.fondo.puntos { background-image: radial-gradient(color-mix(in oklab, var(--tinta) 16%, transparent) 2.5px, transparent 3px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(80% 80% at 50% 50%, #000, transparent); mask-image: radial-gradient(80% 80% at 50% 50%, #000, transparent); }
+/* Viñeta y grano: rompen el degradado plano y evitan el bandeado al comprimir. Van al final de la escena. */
+.fondo.vineta { background: radial-gradient(120% 120% at 50% 45%, transparent 55%, rgb(0 0 0 / 0.5)); z-index: 50; }
+.escena.clara .fondo.vineta { background: radial-gradient(120% 120% at 50% 45%, transparent 60%, rgb(0 0 0 / 0.07)); }
+.fondo.grano { z-index: 51; opacity: 0.09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+
+/* ----- Composición ----- */
+.centro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.fila { display: flex; align-items: center; gap: 48px; }
+.col { display: flex; flex-direction: column; gap: 32px; }
+.dos { flex: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.crece { flex: 1; min-width: 0; min-height: 0; }
+.abs { position: absolute !important; }
+.mundo { position: absolute !important; left: 0; top: 0; width: 1920px; height: 1080px; will-change: auto; }
+svg.conectores { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.conector { fill: none; stroke: var(--tinta-3); stroke-width: 5; stroke-linecap: round; }
+.conector.acento { stroke: var(--acento); }
+.conector.fino { stroke-width: 3; stroke-dasharray: 2 14; }
+
+/* ----- Tipografía ----- */
+.titular { font-family: var(--f-titular); font-weight: 700; font-size: 150px; line-height: 0.98; letter-spacing: -0.035em; text-wrap: balance; }
+.titular.m { font-size: 96px; line-height: 1.02; }
+.titular.s { font-size: 76px; line-height: 1.08; letter-spacing: -0.025em; }
+.entradilla { font-size: 46px; line-height: 1.3; color: var(--tinta-2); text-wrap: balance; max-width: 26em; }
+.antetitulo { font: 600 30px/1 var(--f-mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--acento); }
+.nota { font-size: 30px; color: var(--tinta-3); }
+.mono { font-family: var(--f-mono); }
+.acento { color: var(--acento); }
+.tenue { color: var(--tinta-3); }
+/* Subrayado de rotulador: anima --r de 0 a 1. */
+.resalte { --r: 1; background: linear-gradient(var(--acento), var(--acento)) no-repeat 0 88% / calc(var(--r) * 100%) 0.22em; padding: 0 0.04em; }
+.resalte.lleno { background-position: 0 50%; background-size: calc(var(--r) * 100%) 1.05em; color: var(--sobre-acento); border-radius: 0.12em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+/* SplitText con mask:"lines" crea estas cajas; el margen evita que se corten las jotas y las tildes. */
+.titular [class*="-mask"], .entradilla [class*="-mask"] { padding: 0.12em 0.06em 0.16em; margin: -0.12em -0.06em -0.16em; }
+
+/* ----- Piezas ----- */
+.pildora { white-space: nowrap; display: inline-flex; align-items: center; gap: 14px; padding: 12px 26px; border-radius: 999px; font: 600 28px/1 var(--f-mono); letter-spacing: 0.04em; background: color-mix(in oklab, var(--acento) 16%, transparent); color: var(--acento); border: 2px solid color-mix(in oklab, var(--acento) 45%, transparent); }
+.pildora.llena { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+.pildora.l { font-size: 38px; padding: 18px 34px; gap: 18px; }
+.pildora.bien { --acento: var(--bien); } .pildora.mal { --acento: var(--mal); }
+.tarjeta { background: var(--fondo-2); border: 2px solid var(--linea); border-radius: 28px; padding: 44px 48px; box-shadow: var(--sombra); }
+.tarjeta h3 { font: 700 54px/1.1 var(--f-titular); letter-spacing: -0.02em; margin-bottom: 14px; }
+.tarjeta p { font-size: 36px; color: var(--tinta-2); }
+.nodo { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; width: 300px; height: 220px; border-radius: 32px; background: var(--fondo-2); border: 3px solid var(--linea); box-shadow: var(--sombra); font: 700 36px/1.1 var(--f-titular); text-align: center; }
+.nodo.acento { background: var(--acento); color: var(--sobre-acento); border-color: transparent; }
+.nodo small { font: 500 24px/1.2 var(--f-mono); color: var(--tinta-3); }
+.nodo.acento small { color: inherit; opacity: 0.7; }
+.icono { width: 72px; height: 72px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.icono.s { width: 44px; height: 44px; } .icono.l { width: 120px; height: 120px; stroke-width: 1.6; }
+
+/* Ventana de editor o de terminal */
+.ventana { background: color-mix(in oklab, var(--oscuro) 95%, var(--claro)); border: 2px solid color-mix(in oklab, var(--oscuro) 72%, var(--claro)); border-radius: 24px; box-shadow: var(--sombra); overflow: hidden; color: var(--claro); }
+.ventana > header { display: flex; align-items: center; gap: 12px; height: 68px; padding: 0 26px; background: color-mix(in oklab, var(--oscuro) 86%, var(--claro)); border-bottom: 2px solid color-mix(in oklab, var(--oscuro) 72%, var(--claro)); font: 500 26px/1 var(--f-mono); color: color-mix(in oklab, var(--claro) 74%, var(--oscuro)); }
+.ventana > header::before { content: ""; width: 16px; height: 16px; border-radius: 50%; background: #ff6b5e; box-shadow: 28px 0 #f6c351, 56px 0 #57c25a; margin-right: 68px; }
+.ventana pre { font: 500 32px/1.55 var(--f-mono); padding: 34px 40px; white-space: pre; tab-size: 2; }
+.ventana pre.s { font-size: 28px; }
+.tk-k { color: #ff9d8a; } .tk-s { color: #b9e87c; } .tk-n { color: #f6c351; } .tk-c { color: color-mix(in oklab, var(--claro) 58%, var(--oscuro)); font-style: italic; } .tk-f { color: var(--apoyo); } .tk-p { color: var(--marca); }
+.linea-marcada { display: inline-block; width: 100%; background: color-mix(in oklab, var(--marca) 16%, transparent); box-shadow: -40px 0 0 color-mix(in oklab, var(--marca) 16%, transparent), 40px 0 0 color-mix(in oklab, var(--marca) 16%, transparent), inset 6px 0 0 -40px var(--marca); }
+.indicador { color: var(--bien-base); user-select: none; }
+.tecleo .ch.cursor::after, .tecleo.vacio::before { content: ""; display: inline-block; width: 0.55em; height: 1.1em; margin: 0 -0.55em -0.2em 0; background: var(--marca); vertical-align: baseline; }
+.tecleo.vacio::before { margin-right: 0; }
+
+/* Bocadillo de diálogo */
+.bocadillo { position: relative; max-width: 760px; padding: 30px 38px; border-radius: 30px; background: var(--papel); color: var(--oscuro); font: 500 36px/1.3 var(--f-texto); box-shadow: var(--sombra); transform-origin: 12% 100%; }
+.bocadillo::after { content: ""; position: absolute; left: 64px; bottom: -22px; width: 44px; height: 44px; background: inherit; border-radius: 0 0 12px 0; transform: rotate(45deg) skew(12deg, 12deg); }
+.bocadillo.der { transform-origin: 88% 100%; } .bocadillo.der::after { left: auto; right: 64px; }
+.bocadillo.ia { background: var(--oscuro-3); color: var(--claro); border: 2px solid var(--linea); }
+.bocadillo.ia::after { border: solid var(--linea); border-width: 0 2px 2px 0; }
+
+/* Rótulo inferior (tercio) y barra de progreso global */
+.rotulo { position: absolute !important; left: 120px; bottom: 96px; display: flex; align-items: stretch; gap: 0; font: 600 32px/1 var(--f-texto); }
+.rotulo b { background: var(--acento); color: var(--sobre-acento); padding: 18px 24px; font-family: var(--f-mono); }
+.rotulo span { background: var(--fondo-2); padding: 18px 28px; border: 2px solid var(--linea); border-left: 0; }
+.progreso { position: absolute; left: 0; bottom: 0; height: 8px; width: 100%; background: var(--marca); transform-origin: 0 50%; z-index: 900; }
+.marca { position: absolute; right: 64px; top: 56px; z-index: 900; display: flex; align-items: center; gap: 14px; font: 600 26px/1 var(--f-mono); color: var(--tinta-3); letter-spacing: 0.04em; }
+
+/* Lista de puntos que entran de uno en uno */
+.puntos-lista { display: flex; flex-direction: column; gap: 30px; }
+.puntos-lista li { display: flex; align-items: flex-start; gap: 26px; font-size: 42px; line-height: 1.25; }
+.puntos-lista li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 16px; border-radius: 6px; background: var(--acento); transform: rotate(45deg); }
+
+/* Personajes del kit */
+.personaje { display: block; overflow: visible; filter: drop-shadow(0 24px 30px rgb(0 8 20 / 0.45)); }

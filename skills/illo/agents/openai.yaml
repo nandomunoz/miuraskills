@@ -1,0 +1,5 @@
+interface:
+  display_name: "Illo"
+  short_description: "Te interroga sobre tu plan hasta cerrarlo"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,171 @@
+# miuraskills: skills for Claude Code and AI agents
+
+Free skills for Claude Code and other AI agents. Copy a prompt, paste it into your agent and it installs the skill. Readable code, MIT licence.
+
+## All the skills
+
+- [/illo](https://nandomunoz.com/miuraskills/en/illo.md): Questions you about your plan until nothing is left to assume, with interactive questions if your agent has them.
+- [/16-61](https://nandomunoz.com/miuraskills/en/16-61.md): Checks whether your project works for someone aged 16 and for someone aged 61, and tells you what to change so that it does.
+- [/video](https://nandomunoz.com/miuraskills/en/video.md): Turns an idea, a text or a website into an animated video, under a minute and a half, that explains one thing.
+
+## Frequently asked questions
+
+### What is miuraskills?
+
+A free collection of skills for AI agents, made by Nando Muñoz. Each skill has its own page with a prompt: you paste it into your agent and it installs the skill.
+
+### What is a skill?
+
+A folder of instructions that your AI agent reads when it needs them. It teaches the agent to do one task, the same way every time.
+
+### How do I install one?
+
+Press “Copy prompt”, paste it into your agent and send it. The agent downloads the files, saves them in its skills folder and tells you how to use the skill. If the skill needs other programs, you will find them under “More info”.
+
+### Which agents does it work with?
+
+Those that use skills folders and can save files on your computer, such as Claude Code. A chat that only answers with text cannot install them.
+
+### Which language do they answer in?
+
+Spanish, unless you ask for another one. The instructions inside are written in English.
+
+### Can I see what it does before I install it?
+
+Yes. The prompt says which files it will download, or links to the list if there are many, and you can read them all on GitHub. If you already have a skill with that name, the agent asks before replacing it.
+
+### How do I remove one?
+
+Delete its folder. In Claude Code it is in `~/.claude/skills/`, under the name of the skill.
+
+### How much does it cost?
+
+Nothing: the skills are free, under the MIT licence. If one uses other people’s work, “More info” says under which licence. Your agent may have its own price.
+
+## Who we are
+
+Behind miuraskills is Nando Muñoz, a frontend tech lead between Cádiz and Madrid, with more than ten years building products for big brands.
+
+These are Nando’s skills for AI agents, free and with the code in plain sight, for you to use, read and change. The site is made with LUZ, Nando’s design system.
+
+---
+
+# /illo: the skill that questions your plan before you start
+
+Questions you about your plan until nothing is left to assume, with interactive questions if your agent has them.
+
+## How to use it
+
+/illo asks you questions about your plan before you start, until everything is clear. Type /illo and what you want to do, for example “/illo I want a booking website”. Answer its questions and confirm the plan at the end.
+
+## Example video
+
+[A video asks whether your agent knows what you want. Someone asks for a booking website and the agent assumes what is missing. With /illo it asks questions with options, each answer opens another question, and it sums up the plan before starting.](https://nandomunoz.com/miuraskills/skills/illo/example-en.mp4)
+
+Does your agent know what you want, or is it guessing? You ask for a website to book a place in your workshop. What you don't say, it assumes: payment, waiting list, accounts. This skill asks before it starts. Each option tells you what you gain and what you lose. You choose. A plan is a tree of decisions. Every answer opens another question. And it goes on until nothing is left open. At the end, it sums up the plan: what is decided, what is assumed, and what is left out. Until you say yes, it doesn't start. First, settle the plan. Then, get started.
+
+## Prompt to install it
+
+````text
+Install the "illo" skill for me.
+
+1. Create a folder called illo inside your skills folder. In Claude Code it is ~/.claude/skills/illo/; in another agent, use its equivalent. If it already exists, ask me before replacing it.
+2. Download these files into that folder, with the same paths:
+   - LICENSE: https://nandomunoz.com/miuraskills/skills/illo/LICENSE
+   - SKILL.md: https://nandomunoz.com/miuraskills/skills/illo/SKILL.md
+   - agents/openai.yaml: https://nandomunoz.com/miuraskills/skills/illo/agents/openai.yaml
+   Save them exactly as they are (with curl, for example): do not summarise, translate or rewrite them.
+3. Read SKILL.md and tell me in one or two sentences, in English, what the skill does and how to use it. The skill answers in Spanish unless I ask for another language: tell me how to ask for English.
+````
+
+## Licences
+
+- [This skill](https://github.com/nandomunoz/miuraskills/blob/main/skills/illo/LICENSE): MIT. Part of miuraskills.
+- [grill-me and grilling, by Matt Pocock](https://github.com/mattpocock/skills): MIT. The skill is based on their ideas.
+
+## Dependencies
+
+None: you only need your agent.
+
+miuraskills: https://nandomunoz.com/miuraskills/en/
+
+---
+
+# /16-61: check that your project works from age 16 to 61
+
+Checks whether your project works for someone aged 16 and for someone aged 61, and tells you what to change so that it does.
+
+## How to use it
+
+/16-61 checks whether a 16-year-old and a 61-year-old can both understand and use your project. Type /16-61 and what you want to review: a folder, a web address, a document or an idea. If you add nothing, it reviews the project you are in. It changes nothing without asking you.
+
+## Example video
+
+[A video asks whether something is as clear at 16 as it is at 61. Four people aged 16, 30, 45 and 61 look at the website of a workshop and each one says what stops them. Then each problem is pointed out and fixed, and the three possible verdicts appear.](https://nandomunoz.com/miuraskills/skills/16-61/example-en.mp4)
+
+Is it just as clear at sixteen as it is at sixty-one? Your website looks clear to you. But you already know it. This skill looks at it through four ages. One person doesn't know a word. Another can't see the button. And two can't read the price. It tells you what's wrong. The price is too small: make it bigger. Booking is just an icon: add the word. And nobody explains the standing wheel: one sentence is enough. And it gives you a verdict: yes, yes with changes, or no. It is a review. It doesn't replace testing with people. The faults are in the website, not in the people.
+
+## Prompt to install it
+
+````text
+Install the "16-61" skill for me.
+
+1. Create a folder called 16-61 inside your skills folder. In Claude Code it is ~/.claude/skills/16-61/; in another agent, use its equivalent. If it already exists, ask me before replacing it.
+2. Download these files into that folder, with the same paths:
+   - LICENSE: https://nandomunoz.com/miuraskills/skills/16-61/LICENSE
+   - SKILL.md: https://nandomunoz.com/miuraskills/skills/16-61/SKILL.md
+   Save them exactly as they are (with curl, for example): do not summarise, translate or rewrite them.
+3. Read SKILL.md and tell me in one or two sentences, in English, what the skill does and how to use it. The skill answers in Spanish unless I ask for another language: tell me how to ask for English.
+````
+
+## Licences
+
+- [This skill](https://github.com/nandomunoz/miuraskills/blob/main/skills/16-61/LICENSE): MIT. Part of miuraskills.
+
+## Dependencies
+
+None: you only need your agent.
+
+miuraskills: https://nandomunoz.com/miuraskills/en/
+
+---
+
+# /video: make explainer videos with your AI agent
+
+Turns an idea, a text or a website into an animated video, under a minute and a half, that explains one thing.
+
+## How to use it
+
+/video makes a short animated video that explains one thing. Type /video and the subject, for example “/video why a steel ship floats”. You can also give it a text, a file or a web address. When it finishes, it tells you where the video is.
+
+## Example video
+
+[A video asks why a steel ship floats. A screw sinks and a ship does not; the ship pushes water away and that water pushes it up. A kilo of steel sinks as a ball and floats as a bowl.](https://nandomunoz.com/miuraskills/skills/video/example-en.mp4)
+
+Why does a steel ship float, when a screw sinks? Both are made of steel. The screw goes to the bottom. The ship doesn't. The ship pushes water aside to make room. That water pushes it up. And it goes down until the two forces are equal. A kilo of steel shaped like a ball moves very little water, and it sinks. Shaped like a bowl, it moves one litre, and it floats. If it weighs more than the water it can move, it sinks. If it only has to move as much water as it weighs, it floats. Don't just look at how much it weighs. Look at how much water it moves.
+
+## Prompt to install it
+
+````text
+Install the "video" skill for me.
+
+1. Create a folder called video inside your skills folder. In Claude Code it is ~/.claude/skills/video/; in another agent, use its equivalent. If it already exists, ask me before replacing it.
+2. Read https://nandomunoz.com/miuraskills/skills/video/files.json and download into that folder the 29 files it lists, each one at its "path".
+   Save them exactly as they are (with curl, for example): do not summarise, translate or rewrite them.
+3. Read SKILL.md and tell me in one or two sentences, in English, what the skill does and how to use it. The skill answers in Spanish unless I ask for another language: tell me how to ask for English.
+````
+
+## Licences
+
+- [This skill](https://github.com/nandomunoz/miuraskills/blob/main/skills/video/LICENSE): MIT. Part of miuraskills.
+- [Inter, Bricolage Grotesque and JetBrains Mono](https://openfontlicense.org/): OFL-1.1. The fonts of the videos. They are included in the folder.
+
+## Dependencies
+
+- [Node.js 22 or later](https://nodejs.org/): MIT
+- [Chrome or Chromium](https://www.chromium.org/): Its own (Chrome) or BSD-3-Clause (Chromium)
+- [FFmpeg](https://ffmpeg.org/): LGPL or GPL, depending on the build you install
+- [GSAP 3.15.1](https://gsap.com/standard-license): Its own, free of charge. It downloads itself from npm the first time.
+- [Piper, with Python 3](https://github.com/OHF-Voice/piper1-gpl) (optional): GPL-3.0. Only if you want a voice. The agent asks you before installing it.
+
+miuraskills: https://nandomunoz.com/miuraskills/en/
