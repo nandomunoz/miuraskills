@@ -62,7 +62,7 @@ const TEXTS = {
 
 // Las etiquetas se escriben en español en cada skill. Si falta una aquí, sale tal cual.
 const TAGS = {
-  en: { animación: "animation", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", muestra: "sample", planificación: "planning", vídeo: "video" },
+  en: { animación: "animation", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", planificación: "planning", vídeo: "video" },
 };
 
 export const localize = (skill, lang) =>
