@@ -1,5 +1,7 @@
 # miuraskills: skills for Claude Code and AI agents
 
+The skills you really need: simple, direct and effective.
+
 Free skills for Claude Code and other AI agents. Copy a prompt, paste it into your agent and it installs the skill. Readable code, MIT licence.
 
 ## All the skills

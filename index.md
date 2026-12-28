@@ -1,5 +1,7 @@
 # miuraskills: skills para Claude Code y agentes de IA
 
+Las skills que de verdad necesitas: sencillas, directas y eficaces.
+
 Skills gratis para Claude Code y otros agentes de IA. Copia un prompt, pégalo en tu agente y él la instala. Código a la vista y licencia MIT.
 
 ## Todas las skills
