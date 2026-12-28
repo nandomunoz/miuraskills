@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="azul" data-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d1a40" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#12265c" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      // Before first paint: the stored colour mode, or else the system's.
+      (function () {
+        var mode;
+        try { mode = localStorage.getItem("miuraskills-mode"); } catch (error) {}
+        if (["light", "dark", "high-contrast"].indexOf(mode) < 0) {
+          mode = matchMedia("(prefers-contrast: more)").matches ? "high-contrast"
+            : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        }
+        document.documentElement.dataset.mode = mode;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
