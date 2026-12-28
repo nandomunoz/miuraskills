@@ -56,7 +56,7 @@ Each shot can have a `voz` field: one or two sentences (220 characters at most) 
 Ask the user before installing it: it downloads a program and a voice model. Once only (Piper is GPL-3.0; the `davefx` voice is CC0):
 
 ```sh
-D=~/.local/share/explica; mkdir -p $D/voces && python3 -m venv $D/venv && $D/venv/bin/pip install piper-tts
+D=~/.local/share/miuraskills-video; mkdir -p $D/voces && python3 -m venv $D/venv && $D/venv/bin/pip install piper-tts
 B=https://huggingface.co/rhasspy/piper-voices/resolve/main/es/es_ES/davefx/medium
 curl -sfLo $D/voces/es_ES-davefx-medium.onnx $B/es_ES-davefx-medium.onnx
 curl -sfLo $D/voces/es_ES-davefx-medium.onnx.json $B/es_ES-davefx-medium.onnx.json

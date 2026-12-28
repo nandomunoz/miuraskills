@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 
 const AQUI = dirname(fileURLToPath(import.meta.url));
 const Planos = createRequire(import.meta.url)('../motor/planos.js');
-const TTS = process.env.VIDEO_TTS || join(homedir(), '.local/share/explica');
+const TTS = process.env.VIDEO_TTS || join(homedir(), '.local/share/miuraskills-video');
 const fallo = (m) => { console.error('✗ ' + m); process.exit(1); };
 
 const args = process.argv.slice(2), op = {};

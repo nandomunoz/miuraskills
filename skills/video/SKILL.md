@@ -1,8 +1,8 @@
 ---
-name: explica
-description: Makes short explanatory videos (30 to 90 seconds) about any subject from an idea, a text or a website. It plans the shots, builds them in HTML, CSS and JavaScript with GSAP and exports MP4 and WebM with headless Chrome and FFmpeg, with an optional local voice. Use it when the user types /explica or asks for an explanatory video, an animated explainer or motion graphics about a concept, a product or a process, or wants to change a video made with it. Not for editing recorded footage.
+name: video
+description: Makes short explanatory videos (30 to 90 seconds) about any subject from an idea, a text or a website. It plans the shots, builds them in HTML, CSS and JavaScript with GSAP and exports MP4 and WebM with headless Chrome and FFmpeg, with an optional local voice. Use it when the user types /video or asks for an explanatory video, an animated explainer or motion graphics about a concept, a product or a process, or wants to change a video made with it. Not for editing recorded footage.
 metadata:
-  title: /explica
+  title: /video
   summary: Convierte una idea, un texto o una web en un vídeo animado de menos de minuto y medio que explica una sola cosa.
   tags: vídeo, animación, explicar
   date: 2026-12-28
@@ -12,9 +12,9 @@ metadata:
   example-alt-en: "A video asks why a steel ship floats. A screw sinks and a ship does not; the ship pushes water away and that water pushes it up. A kilo of steel sinks as a ball and floats as a bowl."
 ---
 
-# /explica
+# /video
 
-Make a short video that explains one thing. The subject is what the user wrote after `/explica`: an idea, a text, a file or a web address. If there is nothing, ask what they want to explain.
+Make a short video that explains one thing. The subject is what the user wrote after `/video`: an idea, a text, a file or a web address. If there is nothing, ask what they want to explain.
 
 Speak Spanish with the user and write the on-screen text and the voice in Spanish, unless they ask for another language. The file names, classes and messages of the engine are in Spanish; use them as they are.
 
