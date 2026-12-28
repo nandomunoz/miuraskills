@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, writeFileSync } from "node:fs";
+import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { buildPrompt, pickFeatured, readSkills } from "../lib/skills.js";
+import { buildPrompt, parseFrontmatter, pickFeatured, readSkills } from "../lib/skills.js";
 import { filterSkills } from "../src/search.js";
 
 function folder(files) {
@@ -18,6 +18,14 @@ const skill = (name, extra = "") => `---\nname: ${name}\ndescription: Does ${nam
 
 test("the skills of the repository are valid", () => {
   assert.ok(readSkills(resolve("skills")).length > 0);
+});
+
+test("every skill of the repository carries its licence", () => {
+  for (const { name, files } of readSkills(resolve("skills"))) {
+    assert.ok(files.includes("LICENSE"), `skills/${name} has no LICENSE`);
+    const front = parseFrontmatter(readFileSync(resolve("skills", name, "SKILL.md"), "utf8"));
+    assert.ok(front.license, `skills/${name} does not say its license`);
+  }
 });
 
 test("a skill with only a name and a description works", () => {
@@ -62,17 +70,18 @@ test("a skill with many files points at files.json", () => {
   assert.match(buildPrompt("big", files), /big\/files\.json/);
 });
 
-test("newest first, and the featured one goes on the home page", () => {
+test("the featured skill goes first and on the home page, then the newest", () => {
   const skills = readSkills(
     folder({
       "old/SKILL.md": skill("old", "metadata:\n  date: 2026-01-01\n  featured: true\n"),
       "new/SKILL.md": skill("new", "metadata:\n  date: 2026-02-01\n"),
+      "mid/SKILL.md": skill("mid", "metadata:\n  date: 2026-01-15\n"),
       "_draft/SKILL.md": "not ready",
     }),
   );
-  assert.deepEqual(skills.map(({ name }) => name), ["new", "old"]);
+  assert.deepEqual(skills.map(({ name }) => name), ["old", "new", "mid"]);
   assert.equal(pickFeatured(skills).name, "old");
-  assert.equal(pickFeatured(skills.slice(0, 1)).name, "new");
+  assert.equal(pickFeatured(skills.slice(1)).name, "new");
 });
 
 test("every broken skill is reported at once", () => {

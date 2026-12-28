@@ -19,12 +19,13 @@ Repositorio de skills para agentes de IA. Cada skill tiene su página con un pro
 | --- | --- | --- |
 | `name` | raíz, obligatorio | Igual que la carpeta: minúsculas y guiones |
 | `description` | raíz, obligatorio | Dice al agente qué hace la skill y cuándo usarla |
+| `license` | raíz | `MIT`, y lo que lleve otra licencia |
 | `title` | `metadata` | Un nombre para la ficha del catálogo. El titular de la página es siempre el comando, `/nombre` |
 | `summary` | `metadata` | La descripción corta de la página. Si falta, `description` |
 | `title-en`, `summary-en`, `example-alt-en` | `metadata` | Lo mismo para la página en inglés. Si falta `summary-en`, sale `description` |
 | `tags` | `metadata` | Etiquetas separadas por comas |
-| `date` | `metadata` | `AAAA-MM-DD`. Las más nuevas van primero |
-| `featured` | `metadata` | `"true"` la pone en la portada. Si no hay ninguna, sale la más nueva |
+| `date` | `metadata` | `AAAA-MM-DD`. Las más nuevas van primero, detrás de la destacada |
+| `featured` | `metadata` | `"true"` la pone en la portada y la primera del catálogo. Si no hay ninguna, sale la más nueva |
 | `example` | `metadata` | Una imagen (webp, png, jpg, gif, avif, svg) o un vídeo (mp4, webm) de la carpeta, mejor en 16:9 |
 | `example-alt` | `metadata` | Qué se ve en el ejemplo. Obligatorio con `example` |
 
@@ -46,4 +47,9 @@ La dirección del sitio está en `site.config.js`. Mientras el repositorio sea p
 
 ## Licencia
 
-MIT
+[MIT](LICENSE), para la web y las skills. Cada skill lleva su `LICENSE` en la carpeta, porque se instala sola. Si usas algo de otros:
+
+- Copia su aviso de licencia en ese `LICENSE`, también si solo te has basado en su skill.
+- No incluyas nada con licencia no comercial, sin licencia o que no deje claro si se puede redistribuir.
+
+Las licencias de lo que lleva la web compilada se publican en `/licencias.txt` (`lib/licences.js`): si añades una dependencia, ponla ahí

@@ -131,6 +131,7 @@ input::-webkit-search-cancel-button { filter: grayscale(1) brightness(3); }
 .faq h2 { margin-block-end: 1.5rem; font-size: clamp(2rem, 3.6vw, 3.5rem); line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
 .faq details { padding: 0; border: 0; border-radius: 0; background: none; border-block-end: 1px solid rgb(255 255 255 / 0.4); }
 .faq summary { display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.1rem 0; font-size: 1.25rem; font-weight: 550; line-height: 1.3; cursor: pointer; list-style: none; }
+.faq summary:hover, .faq summary:active, .faq [open] summary { background: none; color: inherit; }
 .faq summary::-webkit-details-marker { display: none; }
 /* La marca es una pieza del toro que se da la vuelta al abrir. */
 .faq summary::after { content: ""; flex: none; inline-size: 0.9rem; block-size: 0.7rem; background: var(--miura-mark); clip-path: polygon(0 0, 100% 0, 50% 100%); transition: rotate 0.25s, background-color 0.2s; }

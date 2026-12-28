@@ -1,6 +1,7 @@
 ---
 name: video
 description: Makes short explanatory videos (30 to 90 seconds) about any subject from an idea, a text or a website. It plans the shots, builds them in HTML, CSS and JavaScript with GSAP and exports MP4 and WebM with headless Chrome and FFmpeg, with an optional local voice. Use it when the user types /video or asks for an explanatory video, an animated explainer or motion graphics about a concept, a product or a process, or wants to change a video made with it. Not for editing recorded footage.
+license: MIT, except the fonts (OFL-1.1). See LICENSE
 metadata:
   title: /video
   summary: Convierte una idea, un texto o una web en un vídeo animado de menos de minuto y medio que explica una sola cosa.

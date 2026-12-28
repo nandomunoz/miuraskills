@@ -22,7 +22,7 @@ const TEXTS = {
     seconds: (a, b) => `${a} de ${b} segundos`,
     all: "Todas las skills", search: "Buscar", searchLabel: "Buscar skills", filter: "Filtrar por etiqueta", every: "Todas", chosen: "Skill elegida",
     page: "Ver la ficha", copyOf: (c) => `Copiar prompt de ${c}`, pageOf: (c) => `Ver la ficha de ${c}`,
-    none: "Ninguna skill coincide con esa búsqueda.", made: "Diseño con LUZ", faq: "Preguntas frecuentes",
+    none: "Ninguna skill coincide con esa búsqueda.", made: "Diseño con LUZ", licence: "Licencia MIT", faq: "Preguntas frecuentes",
     questions: [
       ["¿Qué es una skill?", "Una carpeta con instrucciones que tu agente de IA lee cuando las necesita. Le enseña a hacer una tarea concreta, siempre de la misma manera."],
       ["¿Cómo la instalo?", "Pulsa «Copiar prompt», pégalo en tu agente y envíalo. Él descarga los archivos, los guarda en su carpeta de skills y te explica cómo se usa."],
@@ -47,7 +47,7 @@ const TEXTS = {
     seconds: (a, b) => `${a} of ${b} seconds`,
     all: "All the skills", search: "Search", searchLabel: "Search skills", filter: "Filter by tag", every: "All", chosen: "Chosen skill",
     page: "See its page", copyOf: (c) => `Copy prompt for ${c}`, pageOf: (c) => `See the page of ${c}`,
-    none: "No skill matches that search.", made: "Designed with LUZ", faq: "Frequently asked questions",
+    none: "No skill matches that search.", made: "Designed with LUZ", licence: "MIT licence", faq: "Frequently asked questions",
     questions: [
       ["What is a skill?", "A folder of instructions that your AI agent reads when it needs them. It teaches the agent to do one task, the same way every time."],
       ["How do I install one?", "Press “Copy prompt”, paste it into your agent and send it. The agent downloads the files, saves them in its skills folder and tells you how to use the skill."],
@@ -62,7 +62,7 @@ const TEXTS = {
 
 // Las etiquetas se escriben en español en cada skill. Si falta una aquí, sale tal cual.
 const TAGS = {
-  en: { animación: "animation", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", planificación: "planning", vídeo: "video" },
+  en: { animación: "animation", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", planificación: "planning", público: "audience", revisión: "review", vídeo: "video" },
 };
 
 export const localize = (skill, lang) =>

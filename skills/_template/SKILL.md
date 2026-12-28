@@ -1,6 +1,7 @@
 ---
 name: my-skill
 description: What the skill does and when the agent should use it. This text is for the agent.
+license: MIT
 metadata:
   title: Mi skill
   summary: Una frase corta para la web. Este texto es para personas.

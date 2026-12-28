@@ -2,6 +2,7 @@
 name: illo
 description: Interviews the user about a plan, a design or an idea until nothing important is left to assume, asking through the interactive question dialog of the harness when it has one. Use it when the user types /illo or asks to be questioned about a plan before the work starts.
 disable-model-invocation: true
+license: MIT
 metadata:
   title: /illo
   summary: Te interroga sobre tu plan hasta que no queda nada por suponer, con preguntas interactivas si tu agente las tiene.
