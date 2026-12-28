@@ -1,0 +1,69 @@
+/* Estilos de los planos del catálogo (planos.js). */
+.escena > .ventana, .escena > .filas, .escena > .cadena, .escena > .montones, .escena > .dos, .escena > .notas { margin-top: 44px; }
+.escena > .titular.s { margin-top: 20px; }
+.papel { background: var(--claro); color: var(--oscuro); border-radius: 20px; box-shadow: var(--sombra); font-family: var(--f-mono); }
+.escena > .pie-nota { margin-top: 40px; font: 600 46px/1.2 var(--f-titular); text-align: center; }
+
+.plano-dialogo .actor { position: absolute; bottom: -30px; }
+.plano-dialogo .actor.izq { left: 150px; } .plano-dialogo .actor.der { right: 150px; }
+.plano-dialogo .personaje { width: 500px; }
+.plano-dialogo .bocadillo { position: absolute; bottom: 575px; width: max-content; max-width: 640px; font-size: 40px; }
+.plano-dialogo .izq .bocadillo { left: 150px; } .plano-dialogo .der .bocadillo { right: 150px; }
+.plano-dialogo .giro { position: absolute; left: 160px; right: 160px; top: 105px; text-align: center; font-size: 64px; }
+
+.plano-papel .cabeza { text-align: center; margin-top: 20px; font-size: 76px; }
+.plano-papel .cuerpo { flex: 1; display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; }
+.plano-papel .actor { margin: 0 0 -126px 20px; display: flex; flex-direction: column; align-items: center; }
+.plano-papel .personaje { width: 500px; }
+.plano-papel .bocadillo { margin-bottom: 36px; width: max-content; max-width: 700px; font-size: 40px; }
+.plano-papel .col { align-items: center; gap: 44px; margin-right: 40px; padding-bottom: 40px; }
+.plano-papel .papel { width: 860px; padding: 44px 52px; }
+.plano-papel .papel p { font-size: 40px; line-height: 1.7; white-space: nowrap; }
+.plano-papel .papel .cab { font-weight: 700; padding-bottom: 14px; margin-bottom: 14px; border-bottom: 4px dashed #cbbfbc; }
+
+.plano-viaje .nodo { position: absolute; top: 200px; width: 400px; height: 280px; font-size: 44px; }
+.plano-viaje .nodo small { font-size: 28px; }
+.plano-viaje .viaje { position: absolute; left: 0; top: 0; padding: 18px 26px; font-size: 28px; line-height: 1.35; white-space: nowrap; }
+.plano-viaje .viaje b { display: block; }
+.plano-viaje .historial { position: absolute; left: 230px; top: 640px; width: 1460px; display: flex; justify-content: center; gap: 35px; }
+.plano-viaje .msj { width: 440px; height: 80px; display: grid; place-items: center; border-radius: 18px; background: var(--fondo-2); border: 2px solid var(--linea); font: 600 30px/1 var(--f-mono); }
+.plano-viaje .leyendas { position: absolute; left: 0; right: 0; bottom: 110px; height: 80px; }
+.plano-viaje .leyendas p { position: absolute; inset: 0; text-align: center; font: 600 52px/1.15 var(--f-titular); letter-spacing: -0.02em; }
+
+.plano-codigo pre { position: relative; font-size: 34px; line-height: 58px; padding: 30px 44px; font-variant-ligatures: none; }
+.plano-codigo .foco { position: absolute; left: 0; top: 30px; width: 100%; height: 58px; background: color-mix(in oklab, var(--marca) 18%, transparent); border-left: 10px solid var(--marca); }
+.plano-codigo .texto { position: relative; }
+.notas { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.notas .v { padding: 24px 40px; border-radius: 24px; background: var(--fondo-2); border: 2px solid var(--linea); }
+.notas .n { font-size: 30px; color: var(--tinta-3); }
+.notas .q { font: 700 48px/1.15 var(--f-titular); }
+
+.plano-terminal pre { font-size: 40px; line-height: 1.75; }
+
+.filas { display: flex; flex-direction: column; gap: 24px; }
+.filas .f { display: grid; grid-template-columns: 600px 70px 1fr; gap: 36px; align-items: center; min-height: 142px; padding: 12px 48px; border-radius: 26px; background: var(--fondo-2); border: 3px solid var(--linea); }
+.filas code { font: 700 40px/1.15 var(--f-mono); }
+.filas p { font: 600 42px/1.15 var(--f-titular); }
+.filas .icono { color: var(--tinta-3); }
+.filas .clave { --linea: var(--mal); } .filas .clave code, .filas .clave .icono { color: var(--mal); }
+
+.plano-lados .dos { align-items: stretch; margin-bottom: 20px; }
+.plano-lados .tarjeta { display: flex; flex-direction: column; gap: 30px; }
+.plano-lados ul { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.plano-lados li { font: 500 32px/1.2 var(--f-mono); padding: 16px 22px; border-radius: 14px; background: color-mix(in oklab, var(--tinta) 7%, transparent); }
+.plano-lados .veredicto { margin-top: auto; font: 700 58px/1.1 var(--f-titular); color: var(--tinta); }
+.plano-lados .fuerte { border-color: var(--bien); }
+
+.cadena { flex: 1; display: grid; grid-template-columns: repeat(3, 540px); gap: 30px; align-content: center; justify-content: center; }
+.cadena.n4 { grid-template-columns: repeat(2, 600px); }
+.eslabon { display: flex; align-items: center; gap: 28px; min-height: 180px; padding: 24px 32px; border-radius: 28px; background: var(--fondo-2); border: 4px solid var(--linea); box-shadow: var(--sombra); }
+.eslabon b { font: 700 56px/1 var(--f-mono); color: var(--acento); }
+.eslabon span { min-width: 0; overflow-wrap: anywhere; font: 700 36px/1.15 var(--f-titular); }
+
+.montones { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.monton { display: flex; flex-direction: column; justify-content: flex-end; gap: 20px; padding: 30px; border-radius: 28px; border: 3px dashed var(--linea); }
+.monton h3 { order: 1; text-align: center; font: 700 44px/1.1 var(--f-titular); color: var(--acento); }
+.monton .pieza { padding: 24px 26px; border-radius: 18px; background: var(--claro); color: var(--oscuro); font: 500 34px/1.3 var(--f-texto); }
+
+.plano-titulo .titular { margin: 36px 0 40px; }
+.plano-cierre .frases { display: flex; flex-direction: column; gap: 14px; }
