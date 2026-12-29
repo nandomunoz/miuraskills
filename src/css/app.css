@@ -22,8 +22,8 @@ header { position: absolute; z-index: 5; inset: 0 0 auto; display: flex; align-i
 .brand { display: flex; align-items: center; gap: 0.6rem; margin-inline-end: auto; min-block-size: 2.75rem; font-size: 1.125rem; text-decoration: none; }
 .brand svg { inline-size: 1.9rem; fill: currentColor; }
 header nav { display: flex; gap: 1.5rem; }
-/* En el móvil solo cabe el enlace a las skills. */
-@media (width < 40em) { header nav .wide { display: none; } }
+/* En el móvil solo cabe el enlace a las skills; el de GitHub está en el pie. */
+@media (width < 40em) { header .wide { display: none; } }
 header nav a { display: flex; align-items: center; min-block-size: 2.75rem; font-size: 1rem; text-decoration: none; text-underline-offset: 0.3em; }
 header nav a:hover { text-decoration: underline; }
 header button { display: grid; place-items: center; min-block-size: 2.75rem; padding: 0; border: 0; border-radius: 0.6rem; background: none; color: #fff; font: inherit; font-size: 1rem; cursor: pointer; }
@@ -33,6 +33,10 @@ header button:hover { background: rgb(255 255 255 / 0.16); }
 .lang-name { display: none; }
 .mode { inline-size: 2.75rem; }
 .mode svg { inline-size: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+/* El margen negativo deja el dibujo, y no su zona de toque, en el borde del contenido. */
+.git { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; margin-inline-end: -0.675rem; border-radius: 0.6rem; }
+.git:hover { background: rgb(255 255 255 / 0.16); }
+.git svg { inline-size: 1.4rem; fill: currentColor; }
 #langs { position: absolute; inset-block: 3.75rem auto; inset-inline: auto var(--pad); inline-size: 11rem; margin: 0; padding: 0.4rem; border: 2px solid var(--miura-edge); border-radius: 0.75rem; background: #fff; color: #14060a; box-shadow: 0 0.75rem 2rem rgb(20 6 10 / 0.35); }
 #langs a { display: grid; align-items: center; min-block-size: 2.75rem; padding-inline: 0.8rem; border-radius: 0.6rem; color: inherit; font-size: 1rem; text-decoration: none; }
 #langs a:hover { background: #f1e6e8; }
