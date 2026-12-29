@@ -38,7 +38,7 @@ export const TEXTS = {
     licences: "Licencias", thisSkill: "Esta skill", partOf: (c) => `Forma parte de ${c}.`, dependencies: "Dependencias", optional: "opcional",
     noDependencies: "Ninguna: solo necesitas tu agente.", unknown: "Sin indicar.",
     page: "Ver la ficha", copyOf: (c) => `Copiar prompt de ${c}`, pageOf: (c) => `Ver la ficha de ${c}`,
-    none: "Ninguna skill coincide con esa búsqueda.", made: "Diseño con LUZ", licence: "Licencia MIT", faq: "Preguntas frecuentes",
+    none: "Ninguna skill coincide con esa búsqueda.", made: "Diseño con LUZ", licence: "Licencia MIT", privacy: "Privacidad", privacyUrl: "https://nandomunoz.com/privacidad/", faq: "Preguntas frecuentes",
     about: "Quiénes somos",
     aboutText: [
       "Detrás de miuraskills está Nando Muñoz, tech lead de frontend, entre Cádiz y Madrid. Son más de diez años construyendo productos para grandes marcas.",
@@ -74,7 +74,7 @@ export const TEXTS = {
     licences: "Licences", thisSkill: "This skill", partOf: (c) => `Part of ${c}.`, dependencies: "Dependencies", optional: "optional",
     noDependencies: "None: you only need your agent.", unknown: "Not stated.",
     page: "See its page", copyOf: (c) => `Copy prompt for ${c}`, pageOf: (c) => `See the page of ${c}`,
-    none: "No skill matches that search.", made: "Designed with LUZ", licence: "MIT licence", faq: "Frequently asked questions",
+    none: "No skill matches that search.", made: "Designed with LUZ", licence: "MIT licence", privacy: "Privacy", privacyUrl: "https://nandomunoz.com/en/privacy/", faq: "Frequently asked questions",
     about: "Who we are",
     aboutText: [
       "Behind miuraskills is Nando Muñoz, a frontend tech lead between Cádiz and Madrid, with more than ten years building products for big brands.",
@@ -110,7 +110,7 @@ export const TEXTS = {
     licences: "الرخص", thisSkill: "هذه المهارة", partOf: (c) => `جزء من ${c}.`, dependencies: "المتطلبات", optional: "اختياري",
     noDependencies: "لا شيء: يكفي وكيلك.", unknown: "غير محدد.",
     page: "عرض الصفحة", copyOf: (c) => `نسخ الموجّه: ${ltr(c)}`, pageOf: (c) => `عرض الصفحة: ${ltr(c)}`,
-    none: "لا توجد مهارة تطابق هذا البحث.", made: "التصميم بنظام LUZ", licence: "رخصة MIT", faq: "الأسئلة الشائعة",
+    none: "لا توجد مهارة تطابق هذا البحث.", made: "التصميم بنظام LUZ", licence: "رخصة MIT", privacy: "الخصوصية", privacyUrl: "https://nandomunoz.com/ar/privacy/", faq: "الأسئلة الشائعة",
     about: "من نحن",
     aboutText: [
       "مشروع miuraskills من Nando Muñoz: قيادة تقنية لفرق الواجهات الأمامية، بين قادس ومدريد، وأكثر من عشر سنوات في بناء منتجات لعلامات تجارية كبرى.",

@@ -9,6 +9,8 @@ export const site = {
   // El primero es el de partida y va sin prefijo. Sus textos están en src/i18n.js.
   langs: ["es", "en", "ar"],
   repo: "https://github.com/nandomunoz/miuraskills",
+  // Token de Cloudflare Web Analytics: es público, va en el HTML. Vacío, no se mide nada.
+  analytics: "55fcee8c36a04be1a109143abdf4fd49",
 };
 
 export const siteUrl = (path = "") => new URL(path, site.origin + site.base).href;
