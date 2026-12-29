@@ -13,6 +13,9 @@ import App from "./App.vue";
 import SkillPage from "./pages/SkillPage.vue";
 import { LANGS, pathTo } from "./i18n.js";
 
+// Solo en la web publicada: en desarrollo, la caché estorba.
+if (import.meta.env.PROD && !import.meta.env.SSR) navigator.serviceWorker?.register(`${import.meta.env.BASE_URL}sw.js`);
+
 // Una ruta de verdad por skill e idioma: cada una acaba en su propio HTML.
 const page = (lang, name) => ({ path: pathTo(lang, name), component: SkillPage, props: { name }, meta: { lang, name } });
 const missing = { component: SkillPage, props: { missing: true }, meta: { lang: "es", name: "" } };
