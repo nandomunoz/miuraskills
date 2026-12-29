@@ -1,0 +1,30 @@
+{
+  "id": "./",
+  "name": "miuraskills",
+  "short_name": "miuraskills",
+  "description": "Skills para agentes de IA. Copia un prompt, pégalo en tu LLM y él te instala la skill.",
+  "lang": "es",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#c01d30",
+  "theme_color": "#c01d30",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
