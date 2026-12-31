@@ -1,0 +1,52 @@
+{
+  "golpes": [
+    ["gancho",3.3],
+    ["suelta",0.6],
+    ["suelta",0.97],
+    ["pide",0.27],
+    ["elige",0.72],
+    ["elige",7.25],
+    ["elige",7.85],
+    ["instala",0.27],
+    ["nueva",0.27],
+    ["nueva",2.32],
+    ["cierre",0.6],
+    ["cierre",0.92]
+  ],
+  "es": [
+    ["gancho",0.2,"¿Todavía buscas skills a mano?"],
+    ["suelta",1,"Suelta al miura."],
+    ["pide",0.5,"Dile, en una frase, qué quieres hacer."],
+    ["elige",0.6,"Mira el catálogo entero, y te dice cuáles te sirven."],
+    ["elige",4.3,"Si ya tienes alguna, ni la toca."],
+    ["elige",7,"Tú eliges."],
+    ["instala",0.3,"Y te las instala."],
+    ["nueva",0.3,"¿Que mañana sale otra?"],
+    ["nueva",2.4,"También la ve."],
+    ["cierre",1.1,"Tú pides. El toro embiste."]
+  ],
+  "en": [
+    ["gancho",0.2,"Still looking for skills by hand?"],
+    ["suelta",1,"Release the bull."],
+    ["pide",0.5,"Tell it, in one sentence, what you want to do."],
+    ["elige",0.6,"It reads the whole catalogue, and tells you which ones help."],
+    ["elige",4.4,"If you already have one, it leaves it alone."],
+    ["elige",7.2,"You choose."],
+    ["instala",0.3,"And it installs them."],
+    ["nueva",0.3,"A new one tomorrow?"],
+    ["nueva",2.4,"It sees that too."],
+    ["cierre",1.1,"You ask. The bull charges."]
+  ],
+  "ar": [
+    ["gancho",0.2,"أما زلت تبحث عن المهارات يدويًا؟"],
+    ["suelta",1,"أطلق الثور."],
+    ["pide",0.5,"قل في جملة واحدة ما تريد فعله."],
+    ["elige",0.6,"تقرأ الفهرس كله، وتخبرك بما يفيدك."],
+    ["elige",4.4,"وإذا كانت لديك مهارة منها، فلن تمسها."],
+    ["elige",8,"أنت تختار."],
+    ["instala",0.3,"ثم تثبّتها لك."],
+    ["nueva",0.3,"مهارة جديدة غدًا؟"],
+    ["nueva",2.4,"ستراها أيضًا."],
+    ["cierre",1.1,"أنت تطلب، والثور ينطلق."]
+  ]
+}

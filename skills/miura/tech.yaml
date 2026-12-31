@@ -1,0 +1,10 @@
+use: "/miura encuentra e instala las skills de miuraskills que te sirven. Solo busca en este catálogo, no en otros sitios. Escribe /miura y lo que quieres hacer, por ejemplo «/miura quiero lanzar mi web y enseñarla en un vídeo». Te propone las que te convienen, marcas las que quieras y te las instala."
+use-en: "/miura finds and installs the miuraskills that suit you. It only searches this catalogue, not other sites. Type /miura and what you want to do, for example “/miura I want to launch my website and show it in a video”. It suggests the ones that help, you tick the ones you want and it installs them."
+use-ar: "تجد /miura ما يفيدك من مهارات miuraskills وتثبّته. تبحث في هذا الفهرس فقط، لا في مواقع أخرى. اكتب /miura ثم ما تريد فعله، مثل: «/miura أريد إطلاق موقعي وعرضه في فيديو». تقترح ما يناسبك، وتختار ما تريد، ثم تثبّته لك."
+licences: []
+dependencies:
+  - name: Node.js 18 o posterior
+    name-en: Node.js 18 or later
+    name-ar: Node.js 18 أو أحدث
+    licence: MIT
+    url: https://nodejs.org/
