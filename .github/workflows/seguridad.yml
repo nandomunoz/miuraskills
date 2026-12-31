@@ -1,11 +1,13 @@
 name: Prompt injection
 
 # Looks for instructions hidden for an AI in everything that is about to reach main.
-# pull_request_target uses this file and the script as they are in main, so a pull request
-# cannot weaken its own check. The code of the pull request is only read, never run:
-# do not add npm ci, npm test or anything else that runs it to this workflow.
+# The script and the approved list are read from main, not from the pull request. This file does
+# come from the pull request, which could edit it: any change here has to be read before merging,
+# and deploy.yml checks everything again before publishing. (GitHub blocks pull_request_target,
+# which would not have that gap, on public repositories unless an Actions policy allows it.)
+# The code of the pull request is only read, never run: do not add npm ci or npm test here.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, synchronize, reopened, edited, ready_for_review]
 
