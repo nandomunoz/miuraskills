@@ -1,0 +1,9 @@
+{
+  "name": "html-minifier-terser",
+  "version": "7.2.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.js",
+  "license": "MIT",
+  "description": "Ocupa el sitio de html-minifier-terser, que tiene vulnerabilidades sin arreglar y aquí no se usa."
+}
