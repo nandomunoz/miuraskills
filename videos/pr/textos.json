@@ -1,0 +1,100 @@
+{
+  "textos": [
+    [
+      "<title>/pr: de tu rama a la principal",
+      "<title>/pr: from your branch to main",
+      "<title>/pr: من فرعك إلى الفرع الرئيسي"
+    ],
+    [
+      "0.04em\">/pr<",
+      "0.04em\">/pr<",
+      "0.04em\"><bdi dir=\"ltr\">/pr</bdi><"
+    ],
+    [
+      "¿Cuánto lleva <span class=\"resalte\">esperando</span> tu pull request?",
+      "How long has your pull request been <span class=\"resalte\">waiting</span>?",
+      "منذ متى <span class=\"resalte\">ينتظر</span> طلب السحب؟"
+    ],
+    [
+      "Se abre, se arregla y se fusiona solo.",
+      "It opens, fixes and merges itself.",
+      "يُفتح ويُصلَح ويُدمج وحده."
+    ],
+    [
+      "Abre el <span class=\"acento\">pull request</span>",
+      "It opens the <span class=\"acento\">pull request</span>",
+      "تفتح <span class=\"acento\">طلب السحب</span>"
+    ],
+    [
+      "tu rama",
+      "your branch",
+      "فرعك"
+    ],
+    [
+      "Comprobaciones",
+      "Checks",
+      "الفحوص"
+    ],
+    [
+      "Formato<",
+      "Format<",
+      "التنسيق<"
+    ],
+    [
+      "Pruebas<",
+      "Tests<",
+      "الاختبارات<"
+    ],
+    [
+      "Compilación<",
+      "Build<",
+      "البناء<"
+    ],
+    [
+      "Si está en rojo, <span class=\"acento\">lo arregla</span>",
+      "If it is red, <span class=\"acento\">it fixes it</span>",
+      "إذا فشل شيء، <span class=\"acento\">تصلحه</span>"
+    ],
+    [
+      "Sin borrar pruebas ni saltarse reglas",
+      "No deleted tests, no skipped rules",
+      "دون حذف اختبارات أو تجاوز قواعد"
+    ],
+    [
+      "Busca <span class=\"acento\">órdenes escondidas</span>",
+      "It looks for <span class=\"acento\">hidden orders</span>",
+      "تبحث عن <span class=\"acento\">أوامر مخفية</span>"
+    ],
+    [
+      "Una orden para tu IA",
+      "An order for your AI",
+      "أمر موجّه إلى ذكائك الاصطناعي"
+    ],
+    [
+      "Se para y te avisa",
+      "It stops and tells you",
+      "تتوقف وتخبرك"
+    ],
+    [
+      "Todo en verde: <span class=\"acento\">se fusiona</span>",
+      "All green: <span class=\"acento\">it merges</span>",
+      "نجح كل شيء: <span class=\"acento\">يتم الدمج</span>"
+    ],
+    [
+      "Tú escribes el código.",
+      "You write the code.",
+      "أنت تكتب البرنامج."
+    ],
+    [
+      "Del resto, <span class=\"resalte\">se encarga /pr</span>.",
+      "<span class=\"resalte\">/pr does</span> the rest.",
+      "و<span class=\"resalte\">المهارة</span> تتولى الباقي."
+    ]
+  ],
+  "ar": [
+    [
+      "transformOrigin: '0% 50%', stagger",
+      "transformOrigin: '100% 50%', stagger"
+    ]
+  ]
+}

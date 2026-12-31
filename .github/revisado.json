@@ -1,0 +1,20 @@
+[
+  {
+    "archivo": "skills/pr/scripts/revisa.mjs",
+    "regla": "orden",
+    "huella": "f70a737ff9bc137f",
+    "motivo": "Es el patrón que busca la propia comprobación"
+  },
+  {
+    "archivo": "skills/pr/scripts/revisa.mjs",
+    "regla": "revision",
+    "huella": "b030f8bc16031a15",
+    "motivo": "Es el patrón que busca la propia comprobación"
+  },
+  {
+    "archivo": "skills/pr/scripts/revisa.mjs",
+    "regla": "descarga",
+    "huella": "688a5b51f0439fbe",
+    "motivo": "Es el patrón que busca la propia comprobación"
+  }
+]

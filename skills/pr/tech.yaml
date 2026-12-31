@@ -1,0 +1,22 @@
+use: "/pr crea el pull request de tu rama y lo fusiona cuando está en verde. Escribe /pr en la rama en la que estés, o «/pr nombre-de-la-rama» para otra. Si algo falla, lo arregla y vuelve a probar. Antes de fusionar mira que nadie haya escondido instrucciones para una IA en los cambios."
+use-en: "/pr opens the pull request of your branch and merges it when it is green. Type /pr on the branch you are on, or “/pr branch-name” for another one. If something fails, it fixes it and tries again. Before merging, it checks that nobody has hidden instructions for an AI in the changes."
+use-ar: "تفتح /pr طلب السحب لفرعك وتدمجه عندما تنجح الفحوص. اكتب /pr وأنت في الفرع، أو «/pr اسم-الفرع» لفرع آخر. إذا فشل شيء تصلحه وتعيد المحاولة. وقبل الدمج تتحقق من أن أحدًا لم يُخفِ تعليمات للذكاء الاصطناعي في التغييرات."
+licences: []
+dependencies:
+  - name: GitHub CLI
+    licence: MIT
+    url: https://cli.github.com/
+    note: Con tu sesión iniciada.
+    note-en: Signed in to your account.
+    note-ar: مع تسجيل الدخول إلى حسابك.
+  - name: Git
+    licence: GPL-2.0
+    url: https://git-scm.com/
+  - name: Node.js 18 o posterior
+    name-en: Node.js 18 or later
+    name-ar: Node.js 18 أو أحدث
+    licence: MIT
+    url: https://nodejs.org/
+    note: Para la comprobación de seguridad.
+    note-en: For the security check.
+    note-ar: لفحص الأمان.

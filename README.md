@@ -54,6 +54,16 @@ Cada página lleva su título, su descripción, sus enlaces entre idiomas y dato
 
 El `robots.txt` que cuenta es el de la raíz de nandomunoz.com, que está en otro repositorio: añade ahí `Sitemap: https://nandomunoz.com/miuraskills/sitemap.xml`.
 
+## Seguridad antes de publicar
+
+Las skills son texto que una IA obedece, así que todo lo que va a `main` pasa por `skills/pr/scripts/revisa.mjs`, que busca inyección de instrucciones: caracteres invisibles, órdenes para una IA, texto escondido y comandos que descargan y ejecutan algo o mandan secretos fuera. Se aplica tres veces:
+
+- **En cada pull request a `main`** (`.github/workflows/seguridad.yml`), con la versión de la comprobación que ya está en `main`: un pull request no puede cambiar la suya. Para que no se pueda fusionar sin ella, marca `prompt-injection` como obligatoria en Settings → Rules.
+- **Antes de publicar** (`deploy.yml`), sobre todo el repositorio. Si encuentra algo, no se publica.
+- **Al fusionar con `/pr`**, donde además el agente lee los cambios.
+
+En tu ordenador: `node skills/pr/scripts/revisa.mjs --base origin/main`, o `--todo` para el repositorio entero. Si un hallazgo es inofensivo, añade su huella a `.github/revisado.json` con el motivo; en un pull request cuenta la lista de `main`, así que esa aprobación va antes y aparte. Reconoce trucos conocidos: no sustituye a leer los cambios.
+
 ## Diseño y dirección
 
 El tema de color está en `src/css/theme-miura.css`, sobre las variables de LUZ, y el toro de triángulos en `src/facets.js`.

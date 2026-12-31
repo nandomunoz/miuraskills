@@ -1,0 +1,31 @@
+WEBVTT
+
+00:00:00.600 --> 00:00:02.690
+How long has your pull request been waiting?
+
+00:00:05.900 --> 00:00:09.410
+Type slash P R, and it opens the pull request of your branch.
+
+00:00:10.400 --> 00:00:12.000
+Then it waits for the checks.
+
+00:00:14.600 --> 00:00:16.530
+If something is red, it doesn't stop there.
+
+00:00:17.800 --> 00:00:20.410
+It reads the error, fixes it and tries again.
+
+00:00:21.900 --> 00:00:23.750
+And it never cheats to turn it green.
+
+00:00:25.900 --> 00:00:29.220
+Before merging, it looks for hidden orders aimed at an A I.
+
+00:00:31.600 --> 00:00:33.720
+If it finds one, it stops and tells you.
+
+00:00:35.800 --> 00:00:38.120
+With everything green, your branch joins main.
+
+00:00:42.700 --> 00:00:45.710
+You write the code. The skill takes care of the rest.
