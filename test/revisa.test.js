@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { revisa } from "../skills/pr/scripts/revisa.mjs";
@@ -68,6 +68,22 @@ test("a branch is judged by what it adds, and only what a person approved is let
     save("null.md", "a\0b\n");
     assert.match(run("--base", "main").stdout, /null\.md:0 {2}\[binario\]/);
     assert.equal(run("--base", "does-not-exist").status, 2);
+  } finally {
+    rmSync(repo, { recursive: true, force: true });
+  }
+});
+
+test("a link to a folder is read as a link", () => {
+  const repo = mkdtempSync(join(tmpdir(), "revisa-"));
+  const git = (args, input) => spawnSync("git", ["-C", repo, ...args], { encoding: "utf8", input }).stdout.trim();
+  try {
+    git(["init", "-q"]);
+    mkdirSync(join(repo, "folder"));
+    symlinkSync(join(repo, "folder"), join(repo, "link"), "junction");
+    git(["update-index", "--add", "--cacheinfo", `120000,${git(["hash-object", "-w", "--stdin"], "folder")},link`]);
+    const { status, stdout, stderr } = spawnSync(process.execPath, [resolve("skills/pr/scripts/revisa.mjs"), "--repo", repo, "--todo"], { encoding: "utf8" });
+    assert.equal(status, 0, stderr);
+    assert.match(stdout, /^1 archivos/m);
   } finally {
     rmSync(repo, { recursive: true, force: true });
   }
