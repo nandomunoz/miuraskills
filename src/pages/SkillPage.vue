@@ -4,7 +4,7 @@
 import { computed } from "vue";
 import { useHead } from "@unhead/vue";
 import { skills } from "virtual:skills";
-import { site } from "../../site.config.js";
+import { site, siteUrl } from "../../site.config.js";
 import { LANGS, LOCALES, dirOf, localize, useLang } from "../i18n.js";
 import { cardUrl, markdownUrl, structuredData, urlIn } from "../seo.js";
 import AboutSection from "../components/AboutSection.vue";
@@ -22,7 +22,7 @@ const all = computed(() => skills.map((skill) => localize(skill, lang.value)));
 const skill = computed(() =>
   props.missing
     ? { name: "404", summary: t.value.missing, example: null, prompt: "" }
-    : all.value.find(({ name }) => name === props.name) ?? { name: "", heading: "Miura skills", summary: t.value.tagline[0], stress: t.value.tagline[1], example: null, prompt: "" });
+    : all.value.find(({ name }) => name === props.name) ?? { name: "", heading: "Miura skills", summary: t.value.tagline[0], stress: t.value.tagline[1], example: null, film: siteUrl(`portada/${lang.value}`), prompt: "" });
 
 useHead(() => {
   if (props.missing) {

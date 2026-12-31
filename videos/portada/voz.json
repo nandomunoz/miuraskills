@@ -1,0 +1,69 @@
+{
+  "ritmo": [4.2,100],
+  "mugidos": [
+    ["mansa",2.8,"manso"],
+    ["embiste",0,"bravo"],
+    ["cierre",0,"bravo"]
+  ],
+  "golpes": [
+    ["mansa",3.6],
+    ["mansa",3.9],
+    ["embiste",0.3],
+    ["embiste",0.6],
+    ["aprende",0.6],
+    ["aprende",1.2],
+    ["aprende",1.8],
+    ["aprende",2.4],
+    ["illo",0.2],
+    ["video-s",0.2],
+    ["video-s",0.62],
+    ["voz",0.2],
+    ["dieciseis",0.2],
+    ["pr",0.2],
+    ["pr",0.5],
+    ["manada",0.35],
+    ["manada",0.7],
+    ["cierre",0.3],
+    ["cierre",1.2],
+    ["cierre",2.4]
+  ],
+  "es": [
+    ["mansa",0.1,"Tu IA, ahora mismo."],
+    ["mansa",1.7,"Hazme un vídeo.","es-ES","F1"],
+    ["embiste",0.55,"¡Miura skills!"],
+    ["aprende",0.3,"Cada skill le enseña un truco."],
+    ["illo",0.15,"Pregunta."],
+    ["video-s",0.15,"Hace vídeos."],
+    ["voz",0.15,"Habla."],
+    ["dieciseis",0.15,"Se entiende."],
+    ["pr",0.15,"Arregla."],
+    ["manada",0.15,"¡Y vienen más!"],
+    ["cierre",1,"Gratis. Copia, pega, y listo."]
+  ],
+  "en": [
+    ["mansa",0.1,"Your AI, right now."],
+    ["mansa",1.7,"Make me a video.","en-US","F1"],
+    ["embiste",0.55,"Miura skills!"],
+    ["aprende",0.3,"Each skill teaches it a trick."],
+    ["illo",0.15,"It asks."],
+    ["video-s",0.15,"It films."],
+    ["voz",0.15,"It talks."],
+    ["dieciseis",0.15,"It's clear."],
+    ["pr",0.15,"It fixes."],
+    ["manada",0.15,"More are coming!"],
+    ["cierre",1,"Free. Copy, paste, done."]
+  ],
+  "ar": [
+    ["mansa",0.1,"ذكاؤك الاصطناعي الآن."],
+    ["mansa",1.85,"اصنع لي فيديو.","ar","F1"],
+    ["embiste",0.55,"ميورا سكيلز!"],
+    ["aprende",0.3,"كل مهارة تعلّمه حيلة."],
+    ["illo",0.15,"يسأل."],
+    ["video-s",0.15,"يصوّر."],
+    ["voz",0.15,"يتكلم."],
+    ["dieciseis",0.15,"يوضّح."],
+    ["pr",0.15,"يصلح."],
+    ["manada",0.05,"والمزيد قادم!"],
+    ["cierre",1,"مجانًا. انسخ، وألصق، وانتهى."]
+  ]
+}
