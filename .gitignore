@@ -3,3 +3,4 @@ dist/
 .vite-ssg-temp/
 .DS_Store
 videos/*/salida/
+__pycache__/

@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>/voz: el mismo texto, en cualquier idioma</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  .arriba { position: absolute !important; left: 120px; right: 120px; top: 100px; text-align: center; }
+  .quien { position: absolute !important; bottom: -20px; width: 460px; }
+  .bocadillo.b { position: absolute; bottom: 510px; font-size: 44px; max-width: 700px; }
+  .lista { position: absolute !important; left: 660px; width: 600px; top: 585px; display: flex; flex-direction: column; gap: 10px; }
+  .lista div { display: flex; align-items: center; justify-content: space-between; height: 70px; padding: 8px 30px; border: 3px solid var(--linea); border-radius: 20px; background: var(--fondo-2); font: 700 42px/1.2 var(--f-titular); }
+  .lista svg { color: var(--acento); }
+  .filas { position: absolute !important; left: 160px; right: 160px; top: 262px; display: flex; flex-direction: column; gap: 18px; }
+  .fila-v { position: relative; height: 124px; display: grid; grid-template-columns: 270px 1fr 470px; align-items: center; gap: 24px; padding: 0 40px; border-radius: 26px; background: var(--fondo-2); }
+  .luz { position: absolute; inset: 0; border-radius: 26px; border: 4px solid var(--acento); }
+  .fila-v b { font: 700 42px/1.1 var(--f-titular); color: var(--tinta-2); }
+  .fila-v p { margin: 0; font-size: 46px; line-height: 1.2; white-space: nowrap; }
+  .onda { display: flex; align-items: center; justify-content: space-between; height: 92px; direction: ltr; }
+  .onda span { position: relative; width: 6px; border-radius: 3px; background: var(--tinta-3); }
+  .onda span i { position: absolute; inset: 0; border-radius: 3px; background: var(--acento); }
+  .voces { position: absolute !important; left: 160px; right: 160px; top: 300px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 44px; }
+  .voces .tarjeta { position: relative; height: 480px; padding: 48px 44px; }
+  .voces .tarjeta h3 { margin: 0 0 12px; font-size: 64px; }
+  .voces .tarjeta p { margin: 0 0 70px; font-size: 42px; }
+  .voces .luz { inset: -4px; }
+  .voces .onda { height: 150px; }
+  .elegida { position: absolute !important; left: 0; right: 0; bottom: 110px; text-align: center; }
+  .compara { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin: 150px 0 90px; }
+  .compara .tarjeta { min-height: 280px; padding: 48px; }
+  .compara h3 { margin: 0 0 30px; font-size: 46px; color: var(--tinta-2); }
+  .compara p { margin: 0; font-size: 54px; line-height: 1.25; color: var(--tinta); }
+  .nota-v { align-self: center; }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="3.4">
+  <section class="escena" id="titulo" data-dur="5.4">
+    <div class="fondo luces"></div><div class="fondo rejilla"></div>
+    <div class="centro">
+      <p class="antetitulo" style="text-transform:none;font-size:44px;letter-spacing:0.04em">/voz</p>
+      <h1 class="titular" style="margin:36px 0 44px">¿En qué <span class="resalte">idiomas</span> quieres que hable?</h1>
+      <p class="entradilla">Voces naturales, hechas en tu ordenador.</p>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · Lo pides y pregunta los idiomas. -->
+  <section class="escena" id="pide" data-dur="10" data-entrada="barrido">
+    <div class="fondo luces" style="--lx:20%;--ly:10%"></div>
+    <h2 class="titular m arriba">Te <span class="acento">pregunta</span> en qué idiomas</h2>
+    <div class="quien p" data-kit="persona" data-pelo="melena" data-piel="#e0ac82" data-color-pelo="#3a2418" data-ropa="var(--apoyo)" style="left:120px"></div>
+    <div class="quien g" data-kit="agente" style="right:120px"></div>
+    <div class="bocadillo b b1" style="left:240px">/voz el saludo de mi web</div>
+    <div class="bocadillo ia der b b2" style="right:240px">¿En qué idiomas lo quieres?</div>
+    <div class="lista"><div>Español<i data-icono="check" class="s"></i></div><div>Inglés<i data-icono="check" class="s"></i></div><div>Francés<i data-icono="check" class="s"></i></div><div>Árabe<i data-icono="check" class="s"></i></div><div>Japonés<i data-icono="check" class="s"></i></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Idea: el mismo saludo se oye en cinco idiomas. Las barras son el volumen real de cada audio. -->
+  <section class="escena" id="idiomas" data-dur="17.6" data-entrada="empuje">
+    <div class="fondo luces" style="--lx:35%;--ly:0%"></div>
+    <h2 class="titular m arriba">Un saludo, <span class="acento">cinco idiomas</span></h2>
+    <div class="filas">
+      <div class="fila-v"><div class="luz"></div><b>Español</b><p><bdi>Hola, me alegro de verte.</bdi></p><div class="onda"></div></div>
+      <div class="fila-v"><div class="luz"></div><b>Inglés</b><p><bdi>Hi, it's good to see you.</bdi></p><div class="onda"></div></div>
+      <div class="fila-v"><div class="luz"></div><b>Francés</b><p><bdi>Bonjour, ravi de te voir.</bdi></p><div class="onda"></div></div>
+      <div class="fila-v"><div class="luz"></div><b>Árabe</b><p><bdi>مرحبا، سعيد برؤيتك.</bdi></p><div class="onda"></div></div>
+      <div class="fila-v"><div class="luz"></div><b>Japonés</b><p><bdi>こんにちは、会えてうれしいです。</bdi></p><div class="onda"></div></div>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · Se eligen de oído: suenan tres y se queda la segunda. -->
+  <section class="escena" id="elige" data-dur="11.6" data-entrada="subida">
+    <div class="fondo luces" style="--lx:60%;--ly:0%"></div>
+    <h2 class="titular m arriba">La voz la eliges <span class="acento">de oído</span></h2>
+    <div class="voces">
+      <div class="tarjeta"><div class="luz"></div><h3>Voz 1</h3><p>Mujer</p><div class="onda"></div></div>
+      <div class="tarjeta"><div class="luz"></div><h3>Voz 2</h3><p>Hombre</p><div class="onda"></div></div>
+      <div class="tarjeta"><div class="luz"></div><h3>Voz 3</h3><p>Otra mujer</p><div class="onda"></div></div>
+    </div>
+    <div class="elegida"><span class="pildora llena l">Me quedo con la 2</span></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 5 · Whisper escucha y compara. -->
+  <section class="escena clara" id="revisa" data-dur="9.5" data-entrada="cortina">
+    <div class="fondo luces"></div>
+    <h2 class="titular m" style="text-align:center">Comprueba que <span class="acento">se entiende</span></h2>
+    <div class="compara">
+      <div class="tarjeta"><h3>Tu texto</h3><p class="t1">Hola, me alegro de verte.</p></div>
+      <div class="tarjeta"><h3>Lo que se oye</h3><p class="t2">Hola, me alegro de verte.</p></div>
+    </div>
+    <div class="pildora llena l nota-v">Si no coincide, lo repite</div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <section class="escena" id="cierre" data-dur="6.6" data-entrada="iris">
+    <div class="fondo luces" style="--lx:50%;--ly:30%"></div><div class="fondo rejilla"></div>
+    <div class="centro"><div class="frases titular m"><div>Más de 60 idiomas.</div><div>Todo <span class="resalte">en tu ordenador</span>.</div></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+// Lo escribe voces.py: [segundo en que suena, duración, volumen de cada barra (0 a 100)…], los cinco saludos y las tres muestras.
+const ONDAS = [[3.6, 1.37, 0, 1, 1, 1, 1, 31, 98, 100, 86, 87, 87, 61, 27, 25, 45, 62, 49, 57, 77, 63, 28, 48, 50, 77, 60, 63, 75, 49, 52, 74, 75, 26, 15, 1, 1, 20, 22, 14, 5, 1, 1, 1, 0, 0], [6.2, 1.66, 0, 2, 10, 38, 88, 89, 87, 82, 71, 57, 38, 9, 1, 0, 0, 38, 96, 17, 22, 22, 2, 12, 100, 99, 28, 13, 51, 46, 31, 26, 37, 70, 60, 39, 32, 31, 24, 19, 17, 16, 2, 0, 0, 0], [8.8, 1.27, 0, 6, 53, 87, 95, 84, 59, 35, 23, 56, 95, 100, 94, 46, 10, 38, 94, 94, 32, 12, 40, 42, 26, 17, 64, 23, 1, 6, 63, 48, 14, 14, 38, 75, 61, 38, 18, 3, 4, 2, 0, 0, 0, 0], [11.4, 1.44, 0, 39, 100, 79, 69, 33, 40, 51, 91, 60, 59, 69, 48, 26, 57, 58, 71, 40, 74, 98, 58, 42, 36, 43, 82, 53, 50, 30, 78, 91, 99, 61, 8, 44, 52, 25, 1, 5, 16, 3, 1, 0, 0, 0], [14.0, 1.89, 1, 19, 60, 83, 100, 93, 80, 18, 10, 13, 49, 61, 80, 84, 56, 1, 25, 97, 90, 66, 38, 2, 57, 72, 70, 54, 72, 67, 14, 10, 25, 71, 64, 24, 45, 38, 16, 16, 15, 12, 8, 1, 0, 0], [3.4, 1.38, 0, 1, 1, 1, 1, 1, 27, 75, 80, 57, 89, 66, 61, 63, 83, 89, 46, 48, 66, 64, 57, 53, 48, 100, 48, 56, 55, 51, 44, 47, 33, 15, 4, 1, 1, 0, 1, 1, 1, 3, 1, 0, 0, 0], [5.6, 1.21, 0, 0, 26, 94, 96, 58, 52, 94, 94, 98, 88, 47, 47, 100, 92, 74, 14, 38, 66, 56, 44, 53, 46, 29, 86, 81, 62, 59, 83, 92, 80, 79, 43, 38, 41, 27, 6, 5, 6, 1, 0, 0, 0, 0], [7.8, 1.63, 0, 1, 2, 2, 2, 10, 83, 95, 80, 28, 72, 80, 81, 95, 84, 68, 66, 79, 74, 41, 45, 77, 78, 74, 94, 97, 51, 71, 76, 96, 100, 90, 100, 92, 37, 36, 50, 45, 34, 29, 12, 1, 1, 0]];
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+const entra = (tl, el, pos) => tl.from(el, { y: 50, opacity: 0, duration: 0.7, ease: 'suave' }, pos);
+const luz = (tl, $, dur) => tl.to($('.luces'), { '--lx': '65%', duration: dur, ease: 'none' }, 0);
+// Las barras se encienden al ritmo del audio.
+const suena = (tl, caja, [pos, dura, ...barras]) => {
+  const onda = caja.querySelector('.onda');
+  onda.innerHTML = barras.map((v) => `<span style="height:${Math.max(8, v)}%"><i></i></span>`).join('');
+  const paso = dura / barras.length;
+  tl.from(onda.children, { scaleY: 0.12, stagger: paso, duration: 0.22, ease: 'power2.out' }, pos)
+    .from(onda.querySelectorAll('i'), { opacity: 0, stagger: paso, duration: 0.12 }, pos)
+    .fromTo(caja.querySelector('.luz'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, pos - 0.15);
+  return pos + dura;
+};
+const apaga = (tl, caja, pos) => tl.to(caja.querySelector('.luz'), { opacity: 0, duration: 0.25 }, pos);
+
+Video.escena('titulo', ({ tl, $, dur }) => {
+  const t = SplitText.create($('.titular'), { type: 'words,chars' });
+  tl.from($('.antetitulo'), { y: 24, opacity: 0, duration: 1, ease: 'suave' }, 0.2)
+    .from(t.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)', stagger: 0.024, duration: 0.9, ease: 'suave' }, 0.4)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 1.5)
+    .from($('.entradilla'), { y: 30, opacity: 0, duration: 0.8, ease: 'suave' }, 1.9)
+    .to($('.centro'), { scale: 1.035, duration: dur, ease: 'none' }, 0);
+});
+
+Video.escena('pide', ({ tl, $, $$, dur }) => {
+  const p = $('.p'), g = $('.g');
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from(p, { y: 560, duration: 0.9, ease: 'suave' }, 0.7).from(g, { y: 560, duration: 0.9, ease: 'suave' }, 0.9);
+  Kit.respirar(tl, p, dur - 1.8, 1.8); Kit.respirar(tl, g, dur - 2, 2);
+  tl.from($('.b1'), { scale: 0, opacity: 0, duration: 0.5, ease: 'tension' }, 1.6);
+  Kit.hablar(tl, p, 1.2, 1.7); Kit.gesto(tl, g, 'pensando', 2.6);
+  tl.from($('.b2'), { scale: 0, opacity: 0, duration: 0.5, ease: 'tension' }, 3.6);
+  Kit.gesto(tl, g, 'contento', 3.5); Kit.hablar(tl, g, 1, 3.7);
+  tl.from($$('.lista div'), { y: 60, opacity: 0, stagger: 0.12, duration: 0.5, ease: 'suave' }, 4.5)
+    .from($$('.lista svg'), { scale: 0, opacity: 0, stagger: 0.5, duration: 0.35, ease: 'tension' }, 5.9)
+    .to($$('.lista div'), { borderColor: 'var(--acento)', stagger: 0.5, duration: 0.25 }, 5.9);
+  Kit.gesto(tl, p, 'contento', 6); Kit.parpadeo(tl, g, 7.2);
+});
+
+Video.escena('idiomas', ({ tl, $, $$, dur }) => {
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from($$('.fila-v'), { x: 120, opacity: 0, stagger: 0.14, duration: 0.7, ease: 'suave' }, 1.2);
+  $$('.fila-v').forEach((fila, i, todas) => { const fin = suena(tl, fila, ONDAS[i]); if (i < todas.length - 1) apaga(tl, fila, fin + 0.1); });
+});
+
+Video.escena('elige', ({ tl, $, $$, dur }) => {
+  const c = $$('.voces .tarjeta');
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from(c, { y: 120, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'suave' }, 1.3);
+  c.forEach((t, i) => apaga(tl, t, suena(tl, t, ONDAS[5 + i]) + 0.1));
+  tl.to([c[0], c[2]], { opacity: 0.35, duration: 0.4 }, 9.7)
+    .to(c[1].querySelector('.luz'), { opacity: 1, duration: 0.3 }, 9.7)
+    .to(c[1], { scale: 1.05, duration: 0.5, ease: 'tension' }, 9.7)
+    .from($('.elegida'), { scale: 0.5, opacity: 0, duration: 0.5, ease: 'tension' }, 9.9);
+});
+
+Video.escena('revisa', ({ tl, $, $$, dur }) => {
+  entra(tl, $('.titular'), 0.6);
+  const oido = SplitText.create($('.t2'), { type: 'words' });
+  tl.from($$('.tarjeta'), { y: 100, opacity: 0, stagger: 0.5, duration: 0.8, ease: 'suave' }, 1.2)
+    .from(oido.words, { opacity: 0, y: 18, stagger: 0.4, duration: 0.35, ease: 'suave' }, 2.6)
+    .from($('.nota-v'), { scale: 0.5, opacity: 0, duration: 0.6, ease: 'tension' }, 5.3)
+    .to($('.nota-v'), { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1 }, 7.2)
+    .to($('.compara'), { scale: 1.02, duration: dur - 2, ease: 'none' }, 2);
+});
+
+Video.escena('cierre', ({ tl, $, $$, dur }) => {
+  tl.from($$('.frases > div'), { y: 70, opacity: 0, filter: 'blur(10px)', stagger: 1.3, duration: 0.9, ease: 'suave' }, 0.7)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 2.9)
+    .to($('.frases'), { scale: 1.04, duration: dur, ease: 'none' }, 0)
+    .to($('.centro'), { opacity: 0, duration: 0.5, ease: 'power2.in' }, dur - 0.5);
+});
+</script>
+</body>
+</html>
