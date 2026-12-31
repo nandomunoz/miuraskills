@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>/miura: suelta al toro</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  .capa { position: absolute !important; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .monton span { position: absolute; width: 300px; height: 170px; border-radius: 24px; background: var(--oscuro-3); border: 2px solid var(--linea); opacity: 0.55; }
+  .monton span::before, .monton span::after { content: ""; position: absolute; left: 32px; right: 90px; top: 44px; height: 24px; border-radius: 12px; background: var(--linea); }
+  .monton span::after { top: 92px; right: 32px; height: 16px; }
+  .toro { position: absolute !important; overflow: visible; }
+  .toro polygon { stroke-width: 0.15; stroke-linejoin: round; }
+  #cierre .toro polygon:nth-last-child(-n+5) { fill: var(--marca); stroke: var(--marca); }
+  .grito { position: absolute !important; left: 0; right: 0; text-align: center; }
+  .grito .titular { font-size: 190px; }
+  .rojo { background: var(--marca-fuerte); }
+  .caja { position: absolute !important; left: 160px; right: 160px; top: 360px; height: 330px; padding: 60px 70px; border-radius: 32px; background: var(--oscuro-2); border: 3px solid var(--linea); font: 600 66px/1.5 var(--f-texto); }
+  .caja .cmd { font-family: var(--f-mono); color: var(--acento); }
+  .arriba { position: absolute !important; left: 120px; right: 120px; top: 90px; text-align: center; }
+  .filas { position: absolute !important; left: 200px; right: 200px; top: 290px; }
+  .fila-s { position: relative; display: flex; align-items: center; gap: 44px; height: 136px; margin-bottom: 22px; padding: 0 48px; border-radius: 28px; background: var(--fondo-2); border: 3px solid var(--linea); font-size: 46px; }
+  .fila-s bdi { width: 270px; font: 700 54px/1 var(--f-mono); }
+  .fila-s .que { flex: 1; color: var(--tinta-2); }
+  .casilla { position: relative; width: 66px; height: 66px; flex: none; border-radius: 16px; border: 6px solid var(--tinta-3); }
+  .casilla b { position: absolute; inset: -6px; border-radius: 16px; display: grid; place-items: center; background: var(--bien); color: var(--papel); font: 800 46px/1 var(--f-texto); }
+  .tienes { border-style: dashed; }
+  .tienes .casilla { border-color: transparent; }
+  .hechas { display: flex; gap: 40px; justify-content: center; margin-top: 60px; }
+  .hechas .pildora { background: var(--papel); border-color: transparent; color: var(--marca-fuerte); font: 700 60px/1.2 var(--f-mono); }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="5.6">
+  <!-- 1 · El gancho: un montón de skills y tú buscando. -->
+  <section class="escena" id="gancho" data-dur="3.6">
+    <div class="fondo monton"></div>
+    <div class="fondo vineta"></div>
+    <div class="centro"><h1 class="titular" style="font-size:176px">¿Todavía buscas skills <span class="acento">a mano</span>?</h1></div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · El toro se arma de golpe. -->
+  <section class="escena rojo" id="suelta" data-dur="3.4" data-entrada="corte">
+    <div class="capa golpe"><svg class="toro" viewBox="-2.85 2 69.7 52" style="left:510px;top:60px;width:900px;height:671px"></svg>
+      <div class="grito" style="top:770px"><div class="titular">Suelta al miura.</div></div></div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Lo pides en una frase. -->
+  <section class="escena" id="pide" data-dur="5" data-entrada="corte">
+    <div class="fondo luces"></div>
+    <h2 class="titular m arriba" style="top:150px">Di qué quieres hacer</h2>
+    <div class="caja"><bdi dir="ltr" class="cmd">/miura</bdi> <span class="frase">quiero enseñar mi web en un vídeo que entienda todo el mundo</span></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · Te propone, te avisa de la que ya tienes y marcas. -->
+  <section class="escena clara" id="elige" data-dur="9.6" data-entrada="barrido">
+    <h2 class="titular m arriba">Estas <span class="acento">te sirven</span></h2>
+    <div class="filas">
+      <div class="fila-s"><span class="casilla"><b>✓</b></span><bdi dir="ltr">/video</bdi><span class="que">Tu web, en un vídeo</span></div>
+      <div class="fila-s"><span class="casilla"><b>✓</b></span><bdi dir="ltr">/16-61</bdi><span class="que">Que la entienda cualquiera</span></div>
+      <div class="fila-s"><span class="casilla"></span><bdi dir="ltr">/voz</bdi><span class="que">Con una voz que suena real</span></div>
+      <div class="fila-s tienes"><span class="casilla"></span><bdi dir="ltr">/illo</bdi><span class="que">Tu plan, sin huecos</span><span class="pildora llena l">Ya la tienes</span></div>
+    </div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <section class="escena rojo" id="instala" data-dur="3" data-entrada="corte">
+    <div class="centro golpe"><div class="titular" style="font-size:230px">Instaladas.</div>
+      <div class="hechas"><span class="pildora l"><bdi dir="ltr">/video</bdi> ✓</span><span class="pildora l"><bdi dir="ltr">/16-61</bdi> ✓</span></div></div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <section class="escena" id="nueva" data-dur="4.6" data-entrada="corte">
+    <div class="fondo luces" style="--lx:70%"></div><div class="fondo rejilla"></div>
+    <div class="centro"><div class="frases titular"><div>¿Mañana sale otra?</div><div><span class="acento">También la ve.</span></div></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <section class="escena" id="cierre" data-dur="5" data-entrada="corte">
+    <div class="fondo luces" style="--lx:50%;--ly:30%"></div>
+    <div class="capa golpe"><svg class="toro" viewBox="-2.85 2 69.7 52" style="left:690px;top:70px;width:540px;height:403px"></svg>
+      <div class="grito" style="top:490px"><div class="titular"><bdi dir="ltr">/miura</bdi></div></div>
+      <div class="grito lema titular m" style="top:760px">Tú pides. <span class="resalte">El toro embiste.</span></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+// El toro del logo: los triángulos de src/facets.js con la luz ya puesta.
+const TORO = '<polygon points="32,16.8 25.4,15.7 32,28" fill="#ffffff" stroke="#ffffff"/><polygon points="32,16.8 38.6,15.7 32,28" fill="#bcb0b5" stroke="#bcb0b5"/><polygon points="25.4,15.7 22.2,23.6 32,28" fill="#fcfbfb" stroke="#fcfbfb"/><polygon points="38.6,15.7 41.8,23.6 32,28" fill="#efedee" stroke="#efedee"/><polygon points="22.2,23.6 20.4,26 21.7,30.2" fill="#ddd7d9" stroke="#ddd7d9"/><polygon points="41.8,23.6 43.6,26 42.3,30.2" fill="#e7e3e4" stroke="#e7e3e4"/><polygon points="22.2,23.6 21.7,30.2 32,28" fill="#edeaec" stroke="#edeaec"/><polygon points="41.8,23.6 42.3,30.2 32,28" fill="#bfb4b8" stroke="#bfb4b8"/><polygon points="21.7,30.2 31.1,36 32,28" fill="#e7e3e5" stroke="#e7e3e5"/><polygon points="42.3,30.2 32.9,36 32,28" fill="#e9e5e6" stroke="#e9e5e6"/><polygon points="32,28 31.1,36 32,36" fill="#c6bdc0" stroke="#c6bdc0"/><polygon points="32,28 32.9,36 32,36" fill="#c8bec2" stroke="#c8bec2"/><polygon points="20.4,26 20,31.4 21.7,30.2" fill="#f1efef" stroke="#f1efef"/><polygon points="43.6,26 44,31.4 42.3,30.2" fill="#afa2a7" stroke="#afa2a7"/><polygon points="20,31.4 21.7,30.2 25.5,36" fill="#c5bbbe" stroke="#c5bbbe"/><polygon points="44,31.4 42.3,30.2 38.5,36" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="20,31.4 25.5,36 22.6,39.6" fill="#c7bec1" stroke="#c7bec1"/><polygon points="44,31.4 38.5,36 41.4,39.6" fill="#aea0a5" stroke="#aea0a5"/><polygon points="25.5,36 31.1,36 22.6,39.6" fill="#ccc3c6" stroke="#ccc3c6"/><polygon points="38.5,36 32.9,36 41.4,39.6" fill="#b8adb1" stroke="#b8adb1"/><polygon points="31.1,36 32,36 32,42" fill="#c3b9bd" stroke="#c3b9bd"/><polygon points="32.9,36 32,36 32,42" fill="#dfd9db" stroke="#dfd9db"/><polygon points="31.1,36 32,42 22.6,39.6" fill="#bdb1b5" stroke="#bdb1b5"/><polygon points="32.9,36 32,42 41.4,39.6" fill="#c1b6ba" stroke="#c1b6ba"/><polygon points="22.6,39.6 20,44 23.6,43.6" fill="#c9c0c3" stroke="#c9c0c3"/><polygon points="41.4,39.6 44,44 40.4,43.6" fill="#aea0a5" stroke="#aea0a5"/><polygon points="22.6,39.6 23.6,43.6 32,42" fill="#d1c9cc" stroke="#d1c9cc"/><polygon points="41.4,39.6 40.4,43.6 32,42" fill="#ccc3c6" stroke="#ccc3c6"/><polygon points="23.6,43.6 28.6,46.1 32,42" fill="#ad9fa4" stroke="#ad9fa4"/><polygon points="40.4,43.6 35.4,46.1 32,42" fill="#b8acb0" stroke="#b8acb0"/><polygon points="20,44 23.6,43.6 23.6,51" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="44,44 40.4,43.6 40.4,51" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="23.6,43.6 26,47.6 23.6,51" fill="#ad9fa4" stroke="#ad9fa4"/><polygon points="40.4,43.6 38,47.6 40.4,51" fill="#bfb4b8" stroke="#bfb4b8"/><polygon points="26,47.6 23.6,51 28,53" fill="#afa2a6" stroke="#afa2a6"/><polygon points="38,47.6 40.4,51 36,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="26,47.6 28.6,46.1 28,53" fill="#b0a3a8" stroke="#b0a3a8"/><polygon points="38,47.6 35.4,46.1 36,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="28.6,46.1 32,42 32,53" fill="#afa1a6" stroke="#afa1a6"/><polygon points="35.4,46.1 32,42 32,53" fill="#aea0a5" stroke="#aea0a5"/><polygon points="28.6,46.1 28,53 32,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="35.4,46.1 36,53 32,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="8.6,28.6 20.4,26 20,31.4" fill="#f4f2f3" stroke="#f4f2f3"/><polygon points="55.4,28.6 43.6,26 44,31.4" fill="#b4a7ab" stroke="#b4a7ab"/><polygon points="8.6,28.6 20,31.4 13,32.6" fill="#e7e3e4" stroke="#e7e3e4"/><polygon points="55.4,28.6 44,31.4 51,32.6" fill="#b0a3a8" stroke="#b0a3a8"/><polygon points="25.4,15.7 22.2,23.6 15.4,15.7" fill="#efedee" stroke="#efedee"/><polygon points="15.4,15.7 22.2,23.6 9,23.6" fill="#f3f1f2" stroke="#f3f1f2"/><polygon points="10,12.4 15.4,15.7 9,23.6" fill="#eeebec" stroke="#eeebec"/><polygon points="2.6,14 10,12.4 9,23.6" fill="#ece9ea" stroke="#ece9ea"/><polygon points="6.4,3 10,12.4 2.6,14" fill="#eeebec" stroke="#eeebec"/><polygon points="40.3,15.7 43.5,23.6 50.3,15.7" fill="#1a060c" stroke="#1a060c"/><polygon points="50.3,15.7 43.5,23.6 56.7,23.6" fill="#23080f" stroke="#23080f"/><polygon points="55.7,12.4 50.3,15.7 56.7,23.6" fill="#1b070c" stroke="#1b070c"/><polygon points="63.1,14 55.7,12.4 56.7,23.6" fill="#17060b" stroke="#17060b"/><polygon points="59.3,3 55.7,12.4 63.1,14" fill="#19060b" stroke="#19060b"/>';
+document.querySelectorAll('.toro').forEach((s) => { s.innerHTML = TORO; });
+document.querySelector('.monton').innerHTML = Array.from({ length: 49 }, (_, i) => `<span style="left:${(i % 7) * 320 - 120}px;top:${Math.floor(i / 7) * 215 - 20}px"></span>`).join('');
+
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+const azar = (i) => Math.abs(Math.sin(i * 91.7) * 43758.5) % 1;
+const salta = (tl, el, pos) => tl.from(el, { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.35, ease: 'tension' }, pos);
+// Cae desde delante y todo tiembla.
+const cae = (tl, el, pos) => tl.from(el, { scale: 2.6, opacity: 0, duration: 0.22, ease: 'power3.in' }, pos);
+const tiembla = (tl, el, pos) => [[-22, 14], [18, -12], [-10, 8], [6, -4], [0, 0]].forEach(([x, y], i) => tl.to(el, { x, y, duration: 0.05, ease: 'none' }, pos + i * 0.05));
+const arma = (tl, el, pos) => [...el.children].forEach((p, i) => {
+  const { x, y, width, height } = p.getBBox();
+  tl.from(p, { x: (x + width / 2 - 33) * (2 + azar(i) * 2), y: (y + height / 2 - 28) * (2 + azar(i + 9) * 2), rotation: (azar(i + 3) - 0.5) * 500, opacity: 0, transformOrigin: '50% 50%', duration: 0.55, ease: 'power4.in' }, pos);
+});
+
+Video.escena('gancho', ({ tl, $, $$, dur }) => {
+  const t = SplitText.create($('.titular'), { type: 'words,chars' });
+  tl.from(t.chars, { yPercent: 70, opacity: 0, stagger: 0.024, duration: 0.35, ease: 'suave' }, 0.05)
+    .to($('.monton'), { y: -190, duration: dur, ease: 'none' }, 0)
+    .to($('.titular'), { scale: 1.06, duration: dur - 0.4, ease: 'none' }, 0);
+  $$('.monton span').forEach((s, i) => tl.to(s, { x: (azar(i) - 0.5) * 2600, y: (azar(i + 5) - 0.5) * 1800, rotation: (azar(i + 2) - 0.5) * 400, opacity: 0, duration: 0.4, ease: 'power3.in' }, dur - 0.45));
+  tl.to($('.titular'), { scale: 0.2, opacity: 0, duration: 0.3, ease: 'power3.in' }, dur - 0.3);
+});
+
+Video.escena('suelta', ({ tl, $, dur }) => {
+  arma(tl, $('.toro'), 0.05);
+  tiembla(tl, $('.golpe'), 0.6);
+  cae(tl, $('.titular'), 0.75); tiembla(tl, $('.golpe'), 0.97);
+  tl.to($('.toro'), { scale: 1.08, transformOrigin: '50% 60%', duration: dur - 1.6, ease: 'none' }, 1.2)
+    .to($('.toro'), { scale: 7, duration: 0.35, ease: 'power3.in' }, dur - 0.35);
+});
+
+Video.escena('pide', ({ tl, $, dur }) => {
+  const p = SplitText.create($('.frase'), { type: 'words' });
+  cae(tl, $('.arriba'), 0.05);
+  tl.from($('.caja'), { y: 200, opacity: 0, duration: 0.4, ease: 'tension' }, 0.2);
+  salta(tl, $('.cmd'), 0.8);
+  tl.from(p.words, { opacity: 0, y: 16, stagger: 0.17, duration: 0.12, ease: 'none' }, 1.5)
+    .to($('.caja'), { scale: 1.03, duration: dur - 1, ease: 'none' }, 1);
+});
+
+Video.escena('elige', ({ tl, $, $$ }) => {
+  cae(tl, $('.arriba'), 0.5);
+  const filas = $$('.fila-s'), marcas = $$('.casilla b');
+  filas.forEach((f, i) => tl.from(f, { x: i % 2 ? 1500 : -1500, duration: 0.45, ease: 'suave' }, 0.9 + i * 0.35));
+  salta(tl, $('.tienes .pildora'), 4.3);
+  tl.to(filas[3], { opacity: 0.6, duration: 0.3 }, 5.6);
+  marcas.forEach((m, i) => {
+    salta(tl, m, 7.2 + i * 0.6);
+    tl.to(filas[i], { scale: 1.04, duration: 0.12, yoyo: true, repeat: 1 }, 7.2 + i * 0.6);
+  });
+});
+
+Video.escena('instala', ({ tl, $, $$, dur }) => {
+  cae(tl, $('.titular'), 0.05); tiembla(tl, $('.golpe'), 0.27);
+  $$('.hechas .pildora').forEach((p, i) => salta(tl, p, 0.7 + i * 0.25));
+  tl.to($('.titular'), { scale: 1.05, duration: dur - 0.6, ease: 'none' }, 0.5);
+});
+
+Video.escena('nueva', ({ tl, $, $$, dur }) => {
+  $$('.frases > div').forEach((f, i) => cae(tl, f, [0.05, 2.1][i]));
+  tl.to($('.centro'), { scale: 1.05, duration: dur, ease: 'none' }, 0);
+});
+
+Video.escena('cierre', ({ tl, $, dur }) => {
+  arma(tl, $('.toro'), 0.05); tiembla(tl, $('.golpe'), 0.6);
+  cae(tl, $('.grito .titular'), 0.7);
+  tl.from($('.lema'), { y: 60, opacity: 0, duration: 0.4, ease: 'suave' }, 1.3)
+    .from($('.resalte'), { '--r': 0, duration: 0.5, ease: 'expo.inOut' }, 2.3)
+    .to($('.toro'), { scale: 1.06, transformOrigin: '50% 50%', duration: dur - 1, ease: 'none' }, 1);
+});
+</script>
+</body>
+</html>

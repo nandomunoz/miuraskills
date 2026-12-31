@@ -30,7 +30,7 @@ export const TEXTS = {
     count: (n) => `${n} ${n === 1 ? "skill" : "skills"}`,
     more: "Ver más skills", copy: "Copiar prompt", copied: "Copiado", notCopied: "No se ha podido",
     copiedSay: "Prompt copiado. Pégalo en tu LLM.", notCopiedSay: "No se ha podido copiar. Selecciona el texto que ha aparecido.",
-    playVideo: "Ver el ejemplo en vídeo", showImage: "Ver el ejemplo", closeExample: "Cerrar el ejemplo y volver al toro",
+    playVideo: "Ver el ejemplo en vídeo", playFilm: "Ver el vídeo de miuraskills", closeFilm: "Cerrar el vídeo", filmAlt: "Un toro con ojos de despiste y una margarita en la boca es tu agente de IA: le piden un vídeo y contesta «muuu». Llega miuraskills, se vuelve bravo y embiste contra la pantalla. Se come las skills y hace un truco con cada una: /illo, /video, /voz, /16-61 y /pr. Aparece una estampida, «y vienen más», y el toro acaba con gafas de sol: gratis; copia, pega y listo.", showImage: "Ver el ejemplo", closeExample: "Cerrar el ejemplo y volver al toro",
     progress: "Avance del vídeo", enlarge: "Ampliar el vídeo", play: "Reproducir el vídeo", pause: "Pausar el vídeo", mute: "Quitar el sonido y ver los subtítulos", unmute: "Activar el sonido", captions: "Subtítulos", example: "Vídeo de ejemplo",
     seconds: (a, b) => `${a} de ${b} segundos`,
     all: "Todas las skills", search: "Buscar", searchLabel: "Buscar skills", filter: "Filtrar por etiqueta", every: "Todas", chosen: "Skill elegida",
@@ -48,6 +48,7 @@ export const TEXTS = {
       ["¿Qué es miuraskills?", "Una colección gratuita de skills para agentes de IA, hecha por Nando Muñoz. Cada skill tiene su página con un prompt: lo pegas en tu agente y él la instala."],
       ["¿Qué es una skill?", "Una carpeta con instrucciones que tu agente de IA lee cuando las necesita. Le enseña a hacer una tarea concreta, siempre de la misma manera."],
       ["¿Cómo la instalo?", "Pulsa «Copiar prompt», pégalo en tu agente y envíalo. Él descarga los archivos, los guarda en su carpeta de skills y te explica cómo se usa. Si la skill necesita otros programas, los verás en «Más info»."],
+      ["¿Qué es /miura y cómo se usa?", "Es la skill que te ayuda a elegir entre las de miuraskills. Solo busca en este catálogo: no propone ni instala skills de otros sitios. Instálala una vez, como cualquier otra, y luego escribe en tu agente <code>/miura</code> y lo que quieres hacer; por ejemplo, <code>/miura quiero enseñar mi web en un vídeo</code>. Primero lee el catálogo del momento, así que también ve las skills que han salido después. Luego mira cuáles tienes ya: te lo dice y no las vuelve a descargar ni las sobrescribe sin preguntarte. Al final te propone las que te convienen y por qué, marcas las que quieras y te las instala. Si ninguna te sirve, también te lo dice."],
       ["¿Con qué agentes funciona?", "Con los que usan carpetas de skills y pueden guardar archivos en tu ordenador, como Claude Code. Un chat que solo contesta con texto no puede instalarlas."],
       ["¿En qué idioma responden?", "En español, salvo que pidas otro. Las instrucciones de dentro están escritas en inglés."],
       ["¿Puedo ver qué hace antes de instalarla?", "Sí. El prompt dice qué archivos se van a descargar, o enlaza la lista si son muchos, y puedes leerlos todos en GitHub. Si ya tienes una skill con ese nombre, el agente te pregunta antes de reemplazarla."],
@@ -66,7 +67,7 @@ export const TEXTS = {
     count: (n) => `${n} ${n === 1 ? "skill" : "skills"}`,
     more: "See more skills", copy: "Copy prompt", copied: "Copied", notCopied: "Could not copy",
     copiedSay: "Prompt copied. Paste it into your LLM.", notCopiedSay: "Could not copy. Select the text that has appeared.",
-    playVideo: "Watch the example", showImage: "See the example", closeExample: "Close the example and go back to the bull",
+    playVideo: "Watch the example", playFilm: "Watch the miuraskills video", closeFilm: "Close the video", filmAlt: "A bull with dopey eyes and a daisy in its mouth is your AI agent: asked for a video, it answers “moo”. miuraskills arrives, it turns wild and charges at the screen. It eats the skills and does a trick with each one: /illo, /video, /voz, /16-61 and /pr. A stampede appears, “more are coming”, and the bull ends up in sunglasses: free; copy, paste, done.", showImage: "See the example", closeExample: "Close the example and go back to the bull",
     progress: "Video progress", enlarge: "Enlarge the video", play: "Play the video", pause: "Pause the video", mute: "Turn the sound off and show captions", unmute: "Turn the sound on", captions: "Captions", example: "Example video",
     seconds: (a, b) => `${a} of ${b} seconds`,
     all: "All the skills", search: "Search", searchLabel: "Search skills", filter: "Filter by tag", every: "All", chosen: "Chosen skill",
@@ -84,6 +85,7 @@ export const TEXTS = {
       ["What is miuraskills?", "A free collection of skills for AI agents, made by Nando Muñoz. Each skill has its own page with a prompt: you paste it into your agent and it installs the skill."],
       ["What is a skill?", "A folder of instructions that your AI agent reads when it needs them. It teaches the agent to do one task, the same way every time."],
       ["How do I install one?", "Press “Copy prompt”, paste it into your agent and send it. The agent downloads the files, saves them in its skills folder and tells you how to use the skill. If the skill needs other programs, you will find them under “More info”."],
+      ["What is /miura and how do I use it?", "It is the skill that helps you choose among those of miuraskills. It only searches this catalogue: it does not suggest or install skills from anywhere else. Install it once, like any other, and then type <code>/miura</code> in your agent followed by what you want to do; for example, <code>/miura I want to show my website in a video</code>. First it reads the catalogue as it is at that moment, so it also sees the skills that came out later. Then it checks which ones you already have: it tells you, and it does not download them again or overwrite them without asking. Finally it suggests the ones that suit you and why, you tick the ones you want and it installs them. If none of them helps, it tells you that too."],
       ["Which agents does it work with?", "Those that use skills folders and can save files on your computer, such as Claude Code. A chat that only answers with text cannot install them."],
       ["Which language do they answer in?", "Spanish, unless you ask for another one. The instructions inside are written in English."],
       ["Can I see what it does before I install it?", "Yes. The prompt says which files it will download, or links to the list if there are many, and you can read them all on GitHub. If you already have a skill with that name, the agent asks before replacing it."],
@@ -102,7 +104,7 @@ export const TEXTS = {
     count: skillsInArabic,
     more: "المزيد من المهارات", copy: "نسخ الموجّه", copied: "تم النسخ", notCopied: "تعذّر النسخ",
     copiedSay: "تم نسخ الموجّه. ألصقه في نموذجك اللغوي.", notCopiedSay: "تعذّر النسخ. حدّد النص الذي ظهر وانسخه.",
-    playVideo: "مشاهدة المثال بالفيديو", showImage: "عرض المثال", closeExample: "إغلاق المثال والعودة إلى الثور",
+    playVideo: "مشاهدة المثال بالفيديو", playFilm: "مشاهدة فيديو miuraskills", closeFilm: "إغلاق الفيديو", filmAlt: "ثور بعينين شاردتين وفي فمه زهرة أقحوان يمثّل وكيلك الذكي: يُطلب منه فيديو فيجيب «مووو». تصل miuraskills فيصبح جامحًا وينطلق نحو الشاشة. يأكل المهارات ويؤدي حيلة بكل واحدة: illo وvideo وvoz و16-61 وpr. ثم يظهر قطيع مندفع، «والمزيد قادم»، وينتهي الثور بنظارة شمسية: مجانًا، انسخ وألصق وانتهى.", showImage: "عرض المثال", closeExample: "إغلاق المثال والعودة إلى الثور",
     progress: "تقدّم الفيديو", enlarge: "تكبير الفيديو", play: "تشغيل الفيديو", pause: "إيقاف الفيديو مؤقتًا", mute: "كتم الصوت وعرض الترجمة النصية", unmute: "تشغيل الصوت", captions: "الترجمة النصية", example: "فيديو توضيحي",
     seconds: (a, b) => `الثانية ${a} من ${b}`,
     all: "كل المهارات", search: "بحث", searchLabel: "البحث في المهارات", filter: "التصفية حسب الوسم", every: "الكل", chosen: "المهارة المختارة",
@@ -120,6 +122,7 @@ export const TEXTS = {
       ["ما هو miuraskills؟", "مجموعة مجانية من المهارات لوكلاء الذكاء الاصطناعي، من صنع Nando Muñoz. لكل مهارة صفحة فيها موجّه: ألصقه في وكيلك فيثبّتها."],
       ["ما هي المهارة (skill)؟", "مجلد فيه تعليمات يقرؤها وكيل الذكاء الاصطناعي عندما يحتاج إليها. تعلّمه كيف ينجز مهمة محددة بالطريقة نفسها في كل مرة."],
       ["كيف أثبّتها؟", "اضغط «نسخ الموجّه»، وألصقه في وكيلك ثم أرسله. ينزّل الوكيل الملفات ويحفظها في مجلد المهارات ويشرح لك طريقة الاستخدام. وإذا كانت المهارة تحتاج إلى برامج أخرى، فستجدها في «مزيد من المعلومات»."],
+      ["ما هي /miura وكيف أستخدمها؟", 'هي المهارة التي تساعدك على الاختيار من مهارات miuraskills. تبحث في هذا الفهرس فقط، ولا تقترح مهارات من مواقع أخرى ولا تثبّتها. ثبّتها مرة واحدة كأي مهارة أخرى، ثم اكتب في وكيلك <code dir="ltr">/miura</code> وبعدها ما تريد فعله، مثل: «أريد عرض موقعي في فيديو». تقرأ أولًا الفهرس كما هو في تلك اللحظة، فترى أيضًا المهارات التي صدرت لاحقًا. ثم تتحقق من المهارات الموجودة لديك: تخبرك بها، ولا تنزّلها من جديد ولا تستبدلها دون أن تسألك. وفي النهاية تقترح ما يناسبك مع ذكر السبب، فتختار ما تريد وتثبّته لك. وإذا لم تكن أي مهارة مفيدة لك، فستخبرك بذلك أيضًا.'],
       ["مع أي وكلاء تعمل؟", "مع الوكلاء الذين يستخدمون مجلدات المهارات ويمكنهم حفظ ملفات على جهازك، مثل Claude Code. أما المحادثة التي تجيب بالنص فقط فلا يمكنها تثبيت المهارات."],
       ["بأي لغة تجيب؟", "بالإسبانية، ما لم تطلب لغة أخرى. والتعليمات في داخلها مكتوبة بالإنجليزية."],
       ["هل يمكنني معرفة ما تفعله قبل تثبيتها؟", "نعم. يذكر الموجّه الملفات التي ستُنزَّل، أو يضع رابطًا لقائمتها إذا كانت كثيرة، ويمكنك قراءتها كلها على GitHub. وإذا كانت لديك مهارة بالاسم نفسه، يسألك الوكيل قبل استبدالها."],
@@ -131,8 +134,8 @@ export const TEXTS = {
 
 // Las etiquetas se escriben en español en cada skill. Si falta una aquí, sale tal cual.
 export const TAGS = {
-  en: { animación: "animation", audio: "audio", automatización: "automation", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", git: "git", github: "github", idiomas: "languages", planificación: "planning", público: "audience", revisión: "review", vídeo: "video", voz: "voice" },
-  ar: { animación: "تحريك", audio: "صوتيات", automatización: "أتمتة", código: "برمجة", entrevista: "مقابلة", escritura: "كتابة", explicar: "شرح", git: "git", github: "github", idiomas: "لغات", planificación: "تخطيط", público: "جمهور", revisión: "مراجعة", vídeo: "فيديو", voz: "صوت" },
+  en: { animación: "animation", audio: "audio", automatización: "automation", catálogo: "catalogue", código: "code", entrevista: "interview", escritura: "writing", explicar: "explaining", git: "git", github: "github", idiomas: "languages", instalar: "installing", planificación: "planning", público: "audience", revisión: "review", vídeo: "video", voz: "voice" },
+  ar: { animación: "تحريك", audio: "صوتيات", automatización: "أتمتة", catálogo: "فهرس", código: "برمجة", entrevista: "مقابلة", escritura: "كتابة", explicar: "شرح", git: "git", github: "github", idiomas: "لغات", instalar: "تثبيت", planificación: "تخطيط", público: "جمهور", revisión: "مراجعة", vídeo: "فيديو", voz: "صوت" },
 };
 
 export const localize = (skill, lang) =>

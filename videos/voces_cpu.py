@@ -5,6 +5,9 @@
 Lee videos/<skill>/voz.json: [escena, segundo dentro de la escena, frase] y, si no la dice el narrador, su idioma y su voz.
 Deja en salida/ la pista (voz-es.wav) y los subtítulos (voz-es.vtt). Si el vídeo dibuja ONDAS, las escribe en
 index.html y en textos.json: el volumen de los saludos y de las muestras, que es lo que dibujan las barras del vídeo.
+Con "golpes" en voz.json ([escena, segundo]), suena un golpe grave, hecho aquí, en cada uno.
+Con "ritmo" ([segundo en que entra, pulsos por minuto]), una base de bombo, palmas y bajo, también hecha aquí.
+Con "mugidos" ([escena, segundo, manso o bravo]), muge el toro: armónicos filtrados, sin grabar a nadie.
 """
 import hashlib, json, re, subprocess, sys
 from pathlib import Path
@@ -32,9 +35,44 @@ def reloj(t):
     return "%02d:%02d:%06.3f" % (t // 3600, t % 3600 // 60, t % 60)
 
 
+def golpe():
+    t = np.arange(int(.45 * SR)) / SR
+    return (.5 * np.exp(-t * 11) * np.sin(2 * np.pi * (48 * t + 6 * (1 - np.exp(-t * 28))))).astype("f4")
+
+
+def mugido(bravo):
+    dura, tono = (.9, 62) if bravo else (.95, 118)
+    t = np.arange(int(dura * SR)) / SR
+    x = t / dura
+    f0 = tono * (1 + .35 * np.sin(np.pi * np.minimum(1, x * 1.25)) - .15 * x) * (1 + (.03 if bravo else .008) * np.sin(2 * np.pi * (27 if bravo else 6) * t))
+    fase, abre = 2 * np.pi * np.cumsum(f0) / SR, np.sin(np.pi * np.clip(x * 1.1 - .05, 0, 1))
+    onda = sum(np.sin(n * fase) / n ** .6 * (np.exp(-((n * f0 - 260 - 260 * abre) / 150) ** 2) + .4 * np.exp(-((n * f0 - 800 - 300 * abre) / 220) ** 2)) for n in range(1, 24))
+    onda = np.tanh((3 if bravo else 1.2) * onda) * np.minimum(1, t * 14) * np.minimum(1, (dura - t) * 6)
+    return ((.3 if bravo else .38) * onda / np.abs(onda).max()).astype("f4")
+
+
+def base(total, entra, ppm):
+    """Bombo a negras, palmas a contratiempo y un bajo en cadencia andaluza (la, sol, fa, mi)."""
+    pista, pulso, azar = np.zeros(int(total * SR) + SR, "f4"), 60 / ppm, np.random.default_rng(7)
+    t = np.arange(int(.3 * SR)) / SR
+    bombo = .3 * np.exp(-t * 16) * np.sin(2 * np.pi * (45 * t + 5 * (1 - np.exp(-t * 35))))
+    ruido = np.diff(azar.normal(size=len(t) + 1)) * .5
+    palma = .09 * ruido * (np.exp(-t * 60) + .8 * np.exp(-np.maximum(t - .012, 0) * 45) * (t > .012))
+    for n in range(int((total - entra) / pulso)):
+        nota = (110, 98, 87.31, 82.41)[n // 2 % 4]
+        d = np.arange(int(pulso * .45 * SR)) / SR
+        bajo = .1 * np.tanh(2.5 * np.sin(2 * np.pi * nota * d)) * np.exp(-d * 5) * np.minimum(1, (d[-1] - d) * 200)
+        for cuando, sonido in ((0, bombo), (0, bajo), (.5, bajo), (.5, palma), *(((.75, palma),) if n % 2 else ())):
+            a = int((entra + (n + cuando) * pulso) * SR)
+            pista[a:a + len(sonido)] += sonido[:len(pista) - a]
+    return pista[:int(total * SR)]
+
+
 def main(carpeta):
     salida, pistas = carpeta / "salida", {}
-    for lang, frases in json.loads((carpeta / "voz.json").read_text("utf-8")).items():
+    guion = json.loads((carpeta / "voz.json").read_text("utf-8"))
+    golpes, ritmo, mugidos = guion.pop("golpes", []), guion.pop("ritmo", None), guion.pop("mugidos", [])
+    for lang, frases in guion.items():
         pistas[lang] = []
         for escena, segundo, texto, *quien in frases:
             idioma, voz = quien or NARRADOR[lang]
@@ -63,6 +101,15 @@ def main(carpeta):
             if escena in ("idiomas", "elige") and (idioma, voz) != NARRADOR[lang]:
                 fuerza = np.array([np.sqrt(np.mean(t ** 2)) for t in np.array_split(audio, BARRAS)])
                 ondas.setdefault(lang, []).append([segundo, round(dura, 2), *(int(x) for x in np.round(100 * fuerza / fuerza.max()))])
+        for escena, segundo in golpes:
+            a, bum = int((cuando[escena][0] + segundo) * SR), golpe()
+            pista[a:a + len(bum)] += bum[:len(pista) - a]
+        for escena, segundo, como in mugidos:
+            a, muu = int((cuando[escena][0] + segundo) * SR), mugido(como == "bravo")
+            pista[a:a + len(muu)] += muu[:len(pista) - a]
+        if ritmo:
+            pista += base(total, *ritmo)
+        pista = np.clip(pista, -.98, .98)
         sf.write(salida / f"voz-{lang}.wav", pista, SR)
         (salida / f"voz-{lang}.vtt").write_text("\n".join(vtt), "utf-8", newline="\n")
         print(f"{carpeta.name} {lang}: {total:.1f} s")

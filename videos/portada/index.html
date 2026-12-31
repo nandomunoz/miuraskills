@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>miuraskills: tu IA, de mansa a brava</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  /* Dos composiciones: 1920×1080 y, con .v en #video, 1080×1920. El toro sale en todos los planos. */
+  .capa { position: absolute !important; inset: 0; }
+  .capa > * { position: absolute !important; }
+  .grito { left: 40px; right: 40px; text-align: center; }
+  .toro { overflow: visible; display: block; }
+  .toro polygon { stroke-width: 0.15; stroke-linejoin: round; }
+  :is(.oscura, #video-s, #pr) .toro polygon:nth-last-of-type(-n+5) { fill: var(--marca); stroke: var(--marca); }
+  .rojo { background: var(--marca-fuerte); }
+  .bocadillo { max-width: none; font-size: 64px; font-weight: 600; line-height: 1.2; padding: 38px 48px; }
+  .ficha { padding: 24px 34px; border-radius: 22px; background: var(--papel); color: var(--marca-fuerte); font: 800 62px/1 var(--f-mono); box-shadow: var(--sombra); }
+  .url { font: 600 44px/1 var(--f-mono); color: var(--tinta-2); }
+
+  #mansa { background: #86c5e6; } #mansa .titular { color: var(--oscuro); }
+  .prado { left: -80px; right: -80px; bottom: -120px; height: 400px; background: #3f8a4f; border-radius: 50% 50% 0 0 / 24% 24% 0 0; }
+  .furia { inset: -80px; background: var(--marca-fuerte); }
+  #mansa .t { top: 50px; } #mansa .toro { left: 560px; top: 330px; width: 800px; height: 597px; } #mansa .pide { left: 40px; top: 225px; font-size: 58px; white-space: nowrap; } #mansa .muu { left: 1330px; top: 330px; }
+  .v #mansa .t { top: 190px; } .v #mansa .t .titular { font-size: 108px; } .v #mansa .toro { left: 90px; top: 960px; width: 900px; height: 671px; } .v #mansa .pide { left: 80px; top: 450px; font-size: 72px; } .v #mansa .muu { left: 640px; top: 730px; } .v .prado { height: 560px; }
+
+  #embiste .toro { left: 510px; top: 30px; width: 900px; height: 671px; } #embiste .n { top: 700px; } #embiste .n .titular { font-size: 230px; } #embiste .s { top: 945px; font: 700 66px/1.2 var(--f-titular); }
+  .v #embiste .toro { left: 60px; top: 400px; width: 960px; height: 716px; } .v #embiste .n { top: 1190px; } .v #embiste .n .titular { font-size: 172px; } .v #embiste .s { top: 1410px; font-size: 72px; }
+
+  #aprende .t { top: 60px; } #aprende .toro { left: 610px; top: 390px; width: 700px; height: 522px; } #aprende .ficha { left: 795px; top: 760px; width: 330px; text-align: center; }
+  .v #aprende .t { top: 170px; } .v #aprende .toro { left: 140px; top: 740px; width: 800px; height: 597px; } .v #aprende .ficha { left: 375px; top: 1170px; }
+
+  /* La ráfaga: el toro hace cada truco; debajo, el nombre y dos palabras. */
+  .truco .centro { gap: 0; }
+  .gag { position: relative; width: 1000px; height: 480px; display: grid; place-items: center; }
+  .gag > * { grid-area: 1 / 1; }
+  .gag > .toro { width: 610px; height: 455px; }
+  .nombre { font: 800 240px/1.1 var(--f-mono); letter-spacing: -0.06em; direction: ltr; white-space: nowrap; }
+  .hace { font: 700 84px/1.3 var(--f-titular); text-wrap: balance; }
+  .v .gag { height: 700px; scale: 1.2; } .v .hace { font-size: 92px; }
+  .duda { font: 800 260px/1 var(--f-titular); z-index: 1; } .duda.a { translate: -390px -60px; rotate: -18deg; } .duda.b { translate: 390px -60px; rotate: 18deg; } .duda.c { translate: 0 -210px; font-size: 180px; }
+  .v .duda.a { translate: -330px -230px; } .v .duda.b { translate: 330px -230px; } .v .duda.c { translate: 0 -290px; }
+  .cine { width: 720px; height: 405px; border-radius: 36px; background: var(--oscuro); box-shadow: 0 0 0 14px var(--papel), var(--sombra); }
+  .ondas { display: flex; align-items: center; gap: 18px; height: 380px; direction: ltr; } .ondas i { width: 30px; border-radius: 15px; background: currentColor; }
+  .ondas.a { translate: -420px 40px; } .ondas.b { translate: 420px 40px; } .v .ondas.a { translate: -300px 190px; } .v .ondas.b { translate: 300px 190px; }
+  .jinetes { direction: ltr; display: flex; translate: 6px -165px; } .jinetes > div { width: 170px; margin: 0 -14px; }
+  #dieciseis .toro { translate: 0 45px; }
+  .sello { width: 190px; height: 190px; border-radius: 50%; display: grid; place-items: center; font: 800 130px/1 var(--f-texto); color: var(--papel); box-shadow: var(--sombra); translate: 0 -120px; }
+  #illo { background: #ffb648; color: var(--oscuro); } #video-s { background: var(--marca-fuerte); } #voz { background: #1f6f8b; }
+  #dieciseis { background: #86c5e6; color: var(--oscuro); } #pr { background: #14361f; }
+  #manada { background: linear-gradient(#ff8a3d, #c01d30 45%, #5d0d19); } #manada .noche { inset: auto -80px -80px; height: 760px; background: linear-gradient(transparent, rgb(20 6 10 / 0.92) 62%); } .v #manada .noche { height: 1200px; } #manada .n { bottom: 60px; } #manada .titular { font-size: 210px; text-shadow: 0 10px 50px rgb(20 6 10 / 0.8); }
+  .v #manada .n { bottom: 200px; } .v #manada .titular { font-size: 190px; }
+
+  #cierre .toro { left: 70px; top: 180px; width: 960px; height: 716px; } #cierre .n, #cierre .g, #cierre .s, #cierre .url { left: 1060px; right: 60px; }
+  #cierre .n { top: 150px; } #cierre .n .titular { font-size: 140px; } #cierre .g { top: 330px; } #cierre .g .titular { font-size: 240px; } #cierre .s { top: 610px; } #cierre .s .titular { font-size: 82px; } #cierre .url { top: 780px; font-size: 40px; }
+  .v #cierre .toro { left: 60px; top: 390px; width: 960px; height: 716px; } .v #cierre :is(.n, .g, .s, .url) { left: 40px; right: 40px; }
+  .v #cierre .n { top: 150px; } .v #cierre .n .titular { font-size: 172px; } .v #cierre .g { top: 1150px; } .v #cierre .g .titular { font-size: 270px; } .v #cierre .s { top: 1475px; } .v #cierre .s .titular { font-size: 100px; } .v #cierre .url { top: 1660px; font-size: 48px; }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="5.4">
+  <!-- 1 · Tu IA, mansa: ojos de despiste, una margarita y un mugido por respuesta. -->
+  <section class="escena" id="mansa" data-dur="4.2">
+    <div class="capa golpe">
+      <div class="furia"></div><div class="prado"></div>
+      <div class="grito t"><h1 class="titular">Tu IA, ahora mismo</h1></div>
+      <svg class="toro" viewBox="-2.85 2 69.7 52"></svg>
+      <div class="bocadillo der pide">Hazme un vídeo</div>
+      <div class="bocadillo muu">Muuu.</div>
+    </div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · Embiste. -->
+  <section class="escena rojo" id="embiste" data-dur="1.8" data-entrada="corte">
+    <div class="capa golpe"><svg class="toro" viewBox="-2.85 2 69.7 52"></svg><div class="grito n"><div class="titular"><bdi dir="ltr">miuraskills</bdi></div></div><div class="grito s">Skills para tu agente de IA</div></div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Se come las skills y crece con cada una. -->
+  <section class="escena oscura" id="aprende" data-dur="3" data-entrada="corte">
+    <div class="fondo luces" style="--lx:50%;--ly:55%"></div>
+    <div class="capa golpe">
+      <div class="grito t"><div class="titular m">Cada skill, un truco nuevo</div></div>
+      <svg class="toro" viewBox="-2.85 2 69.7 52"></svg>
+      <div class="ficha" dir="ltr">/illo</div><div class="ficha" dir="ltr">/video</div><div class="ficha" dir="ltr">/voz</div><div class="ficha" dir="ltr">/pr</div>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · La ráfaga: dos pulsos de compás cada una. -->
+  <section class="escena truco" id="illo" data-dur="1.2" data-entrada="corte"><div class="centro golpe"><div class="gag"><svg class="toro" viewBox="-2.85 2 69.7 52"></svg><span class="duda a">?</span><span class="duda b">?</span><span class="duda c">?</span></div><div class="nombre">/illo</div><div class="hace">Pregunta antes de liarla</div></div></section>
+  <section class="escena truco" id="video-s" data-dur="1.2" data-entrada="corte"><div class="centro golpe"><div class="gag"><div class="cine"></div><svg class="toro" viewBox="-2.85 2 69.7 52"></svg></div><div class="nombre">/video</div><div class="hace">Ahora sí: un vídeo</div></div></section>
+  <section class="escena truco" id="voz" data-dur="1.2" data-entrada="corte"><div class="centro golpe"><div class="gag"><div class="ondas a"></div><div class="ondas b"></div><svg class="toro" viewBox="-2.85 2 69.7 52"></svg></div><div class="nombre">/voz</div><div class="hace">Voces que parecen de verdad</div></div></section>
+  <section class="escena truco" id="dieciseis" data-dur="1.2" data-entrada="corte"><div class="centro golpe"><div class="gag"><div class="jinetes"><div data-kit="persona" data-pelo="melena" data-ropa="var(--marca-fuerte)" data-color-pelo="#2b1d3a"></div><div data-kit="persona" data-pelo="corto" data-ropa="#1f6f8b" data-color-pelo="#d9d9de"></div></div><svg class="toro" viewBox="-2.85 2 69.7 52"></svg></div><div class="nombre">/16-61</div><div class="hace">Que lo pille todo el mundo</div></div></section>
+  <section class="escena truco" id="pr" data-dur="1.2" data-entrada="corte"><div class="centro golpe"><div class="gag"><svg class="toro" viewBox="-2.85 2 69.7 52"></svg><b class="sello no" style="background:var(--marca)">✕</b><b class="sello si" style="background:var(--bien-base)">✓</b></div><div class="nombre">/pr</div><div class="hace">De rojo a verde</div></div></section>
+  <section class="escena" id="manada" data-dur="1.2" data-entrada="corte"><div class="capa golpe"><div class="tropa" style="inset:0"></div><div class="noche"></div><div class="grito n"><div class="titular">Y vienen más</div></div></div></section>
+
+  <!-- 5 · Brava, y con gafas de sol. -->
+  <section class="escena oscura" id="cierre" data-dur="4.2" data-entrada="corte">
+    <div class="fondo luces" style="--lx:30%;--ly:50%"></div>
+    <div class="capa golpe">
+      <svg class="toro" viewBox="-2.85 2 69.7 52"></svg>
+      <div class="grito n"><div class="titular"><bdi dir="ltr">miuraskills</bdi></div></div>
+      <div class="grito g"><div class="titular"><span class="acento">Gratis.</span></div></div>
+      <div class="grito s"><div class="titular">Copia, pega y listo</div></div>
+      <div class="grito url" dir="ltr">nandomunoz.com/miuraskills</div>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+// El toro del logo: los triángulos de src/facets.js con la luz ya puesta.
+const TORO = '<polygon points="32,16.8 25.4,15.7 32,28" fill="#ffffff" stroke="#ffffff"/><polygon points="32,16.8 38.6,15.7 32,28" fill="#bcb0b5" stroke="#bcb0b5"/><polygon points="25.4,15.7 22.2,23.6 32,28" fill="#fcfbfb" stroke="#fcfbfb"/><polygon points="38.6,15.7 41.8,23.6 32,28" fill="#efedee" stroke="#efedee"/><polygon points="22.2,23.6 20.4,26 21.7,30.2" fill="#ddd7d9" stroke="#ddd7d9"/><polygon points="41.8,23.6 43.6,26 42.3,30.2" fill="#e7e3e4" stroke="#e7e3e4"/><polygon points="22.2,23.6 21.7,30.2 32,28" fill="#edeaec" stroke="#edeaec"/><polygon points="41.8,23.6 42.3,30.2 32,28" fill="#bfb4b8" stroke="#bfb4b8"/><polygon points="21.7,30.2 31.1,36 32,28" fill="#e7e3e5" stroke="#e7e3e5"/><polygon points="42.3,30.2 32.9,36 32,28" fill="#e9e5e6" stroke="#e9e5e6"/><polygon points="32,28 31.1,36 32,36" fill="#c6bdc0" stroke="#c6bdc0"/><polygon points="32,28 32.9,36 32,36" fill="#c8bec2" stroke="#c8bec2"/><polygon points="20.4,26 20,31.4 21.7,30.2" fill="#f1efef" stroke="#f1efef"/><polygon points="43.6,26 44,31.4 42.3,30.2" fill="#afa2a7" stroke="#afa2a7"/><polygon points="20,31.4 21.7,30.2 25.5,36" fill="#c5bbbe" stroke="#c5bbbe"/><polygon points="44,31.4 42.3,30.2 38.5,36" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="20,31.4 25.5,36 22.6,39.6" fill="#c7bec1" stroke="#c7bec1"/><polygon points="44,31.4 38.5,36 41.4,39.6" fill="#aea0a5" stroke="#aea0a5"/><polygon points="25.5,36 31.1,36 22.6,39.6" fill="#ccc3c6" stroke="#ccc3c6"/><polygon points="38.5,36 32.9,36 41.4,39.6" fill="#b8adb1" stroke="#b8adb1"/><polygon points="31.1,36 32,36 32,42" fill="#c3b9bd" stroke="#c3b9bd"/><polygon points="32.9,36 32,36 32,42" fill="#dfd9db" stroke="#dfd9db"/><polygon points="31.1,36 32,42 22.6,39.6" fill="#bdb1b5" stroke="#bdb1b5"/><polygon points="32.9,36 32,42 41.4,39.6" fill="#c1b6ba" stroke="#c1b6ba"/><polygon points="22.6,39.6 20,44 23.6,43.6" fill="#c9c0c3" stroke="#c9c0c3"/><polygon points="41.4,39.6 44,44 40.4,43.6" fill="#aea0a5" stroke="#aea0a5"/><polygon points="22.6,39.6 23.6,43.6 32,42" fill="#d1c9cc" stroke="#d1c9cc"/><polygon points="41.4,39.6 40.4,43.6 32,42" fill="#ccc3c6" stroke="#ccc3c6"/><polygon points="23.6,43.6 28.6,46.1 32,42" fill="#ad9fa4" stroke="#ad9fa4"/><polygon points="40.4,43.6 35.4,46.1 32,42" fill="#b8acb0" stroke="#b8acb0"/><polygon points="20,44 23.6,43.6 23.6,51" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="44,44 40.4,43.6 40.4,51" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="23.6,43.6 26,47.6 23.6,51" fill="#ad9fa4" stroke="#ad9fa4"/><polygon points="40.4,43.6 38,47.6 40.4,51" fill="#bfb4b8" stroke="#bfb4b8"/><polygon points="26,47.6 23.6,51 28,53" fill="#afa2a6" stroke="#afa2a6"/><polygon points="38,47.6 40.4,51 36,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="26,47.6 28.6,46.1 28,53" fill="#b0a3a8" stroke="#b0a3a8"/><polygon points="38,47.6 35.4,46.1 36,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="28.6,46.1 32,42 32,53" fill="#afa1a6" stroke="#afa1a6"/><polygon points="35.4,46.1 32,42 32,53" fill="#aea0a5" stroke="#aea0a5"/><polygon points="28.6,46.1 28,53 32,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="35.4,46.1 36,53 32,53" fill="#ac9ea3" stroke="#ac9ea3"/><polygon points="8.6,28.6 20.4,26 20,31.4" fill="#f4f2f3" stroke="#f4f2f3"/><polygon points="55.4,28.6 43.6,26 44,31.4" fill="#b4a7ab" stroke="#b4a7ab"/><polygon points="8.6,28.6 20,31.4 13,32.6" fill="#e7e3e4" stroke="#e7e3e4"/><polygon points="55.4,28.6 44,31.4 51,32.6" fill="#b0a3a8" stroke="#b0a3a8"/><polygon points="25.4,15.7 22.2,23.6 15.4,15.7" fill="#efedee" stroke="#efedee"/><polygon points="15.4,15.7 22.2,23.6 9,23.6" fill="#f3f1f2" stroke="#f3f1f2"/><polygon points="10,12.4 15.4,15.7 9,23.6" fill="#eeebec" stroke="#eeebec"/><polygon points="2.6,14 10,12.4 9,23.6" fill="#ece9ea" stroke="#ece9ea"/><polygon points="6.4,3 10,12.4 2.6,14" fill="#eeebec" stroke="#eeebec"/><polygon points="40.3,15.7 43.5,23.6 50.3,15.7" fill="#1a060c" stroke="#1a060c"/><polygon points="50.3,15.7 43.5,23.6 56.7,23.6" fill="#23080f" stroke="#23080f"/><polygon points="55.7,12.4 50.3,15.7 56.7,23.6" fill="#1b070c" stroke="#1b070c"/><polygon points="63.1,14 55.7,12.4 56.7,23.6" fill="#17060b" stroke="#17060b"/><polygon points="59.3,3 55.7,12.4 63.1,14" fill="#19060b" stroke="#19060b"/>';
+const VERTICAL = document.querySelector('#video').classList.contains('v');
+const azar = (i) => Math.abs(Math.sin(i * 91.7) * 43758.5) % 1;
+// La manada: los de atrás, pequeños y arriba; los de delante, enormes.
+const FILAS = VERTICAL ? [[5, 230, 620], [4, 330, 760], [3, 480, 930], [2, 680, 1130]] : [[9, 230, 250], [7, 330, 330], [5, 480, 430], [3, 760, 520]];
+document.querySelector('.tropa').innerHTML = FILAS.flatMap(([n, w, y], f) => Array.from({ length: n }, (_, i) => `<svg class="toro" viewBox="-2.85 2 69.7 52" style="position:absolute;width:${w}px;height:${w * 0.746}px;left:${((i + 0.5) / n) * (VERTICAL ? 1080 : 1920) - w / 2 + (f % 2 ? 40 : -40)}px;top:${y}px;filter:brightness(${0.55 + f * 0.15})"></svg>`)).join('');
+document.querySelectorAll('.toro').forEach((s) => { s.innerHTML = TORO; });
+document.querySelectorAll('.ondas').forEach((o, k) => { o.innerHTML = Array.from({ length: 5 }, (_, i) => `<i style="height:${120 + 55 * (k ? i : 4 - i)}px"></i>`).join(''); });
+document.querySelector('#mansa .toro').insertAdjacentHTML('beforeend', '<g class="flor"><path d="M37 48 Q46 51 53 45" fill="none" stroke="#2f6b3c" stroke-width="1"/><g fill="#fff"><circle cx="53" cy="42" r="2.1"/><circle cx="56" cy="44.4" r="2.1"/><circle cx="55" cy="48" r="2.1"/><circle cx="51" cy="48" r="2.1"/><circle cx="50" cy="44.4" r="2.1"/></g><circle cx="53" cy="45.4" r="2" fill="#ffb648"/></g>' +
+  '<g class="ojos"><circle cx="25.6" cy="32.4" r="4.6" fill="#fff" stroke="#14060a" stroke-width=".5"/><circle cx="38.4" cy="32.4" r="5.2" fill="#fff" stroke="#14060a" stroke-width=".5"/><g class="pupilas" fill="#14060a"><circle cx="27.6" cy="34" r="1.9"/><circle cx="36.4" cy="31" r="1.9"/></g></g>');
+document.querySelector('#cierre .toro').insertAdjacentHTML('beforeend', '<g class="gafas"><path d="M15.5 28.6 H48.5 V32 H46.6 C46.2 41.4 34.6 41.4 33.8 32.4 H30.2 C29.4 41.4 17.8 41.4 17.4 32 H15.5 Z" fill="#14060a" stroke="#fff" stroke-width=".7" stroke-linejoin="round"/><path d="M20 31 H23.4 L20.8 35.6 Z M36.6 31 H40 L37.4 35.6 Z" fill="#fff" opacity=".75"/></g>');
+
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+const C = '50% 50%';
+const salta = (tl, el, pos) => tl.from(el, { scale: 0, opacity: 0, transformOrigin: C, duration: 0.3, ease: 'tension' }, pos);
+const cae = (tl, el, pos) => tl.from(el, { scale: 2.6, opacity: 0, duration: 0.2, ease: 'power3.in' }, pos);
+const tiembla = (tl, el, pos, f = 1) => [[-22, 14], [18, -12], [-10, 8], [6, -4], [0, 0]].forEach(([x, y], i) => tl.to(el, { x: x * f, y: y * f, duration: 0.05, ease: 'none' }, pos + i * 0.05));
+
+Video.escena('mansa', ({ tl, $, dur }) => {
+  const t = SplitText.create($('.t .titular'), { type: 'words,chars' }), toro = $('.toro');
+  tl.from(t.chars, { yPercent: 70, opacity: 0, stagger: 0.024, duration: 0.3, ease: 'suave' }, 0.05)
+    .from(toro, { y: 900, duration: 0.45, ease: 'tension' }, 0)
+    // Rumia.
+    .to($('.flor'), { rotation: 9, svgOrigin: '37 48', duration: 0.15, yoyo: true, repeat: 17, ease: 'sine.inOut' }, 0.4)
+    .to(toro, { rotation: -3, transformOrigin: C, duration: 0.3, yoyo: true, repeat: 7, ease: 'sine.inOut' }, 0.5)
+    .to($('.pupilas'), { x: -2.4, y: 1, duration: 0.15 }, 1.95);
+  salta(tl, $('.pide'), 1.65); salta(tl, $('.muu'), 2.8);
+  tl.fromTo($('.furia'), { opacity: 0 }, { opacity: 1, duration: 0.5 }, 3.4)
+    .to([$('.pide'), $('.muu'), $('.t')], { scale: 0, opacity: 0, duration: 0.2, ease: 'power3.in' }, 3.4)
+    .to($('.prado'), { y: 700, duration: 0.4, ease: 'power2.in' }, 3.4)
+    // Se le caen los ojos de despiste y la flor: debajo estaba el miura.
+    .to($('.ojos'), { y: 45, rotation: 40, opacity: 0, duration: 0.4, ease: 'power2.in' }, 3.55)
+    .to($('.flor'), { x: 30, y: 30, opacity: 0, duration: 0.35, ease: 'power2.in' }, 3.55)
+    .to(toro, { scale: 0.7, duration: 0.55, ease: 'power2.inOut' }, dur - 0.6);
+  tiembla(tl, $('.golpe'), 3.6); tiembla(tl, $('.golpe'), 3.9, 1.5);
+});
+
+Video.escena('embiste', ({ tl, $, dur }) => {
+  const toro = $('.toro');
+  tl.from(toro, { scale: 0.3, transformOrigin: C, duration: 0.3, ease: 'power4.in' }, 0);
+  tiembla(tl, $('.golpe'), 0.3, 2.4);
+  cae(tl, $('.n'), 0.4); tiembla(tl, $('.golpe'), 0.6);
+  tl.from($('.s'), { y: 50, opacity: 0, duration: 0.2, ease: 'suave' }, 0.75)
+    .to(toro, { rotation: 6, duration: 0.15, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.8)
+    .to(toro, { scale: 8, duration: 0.25, ease: 'power3.in' }, dur - 0.25);
+});
+
+Video.escena('aprende', ({ tl, $, $$, dur }) => {
+  const toro = $('.toro'), lados = VERTICAL ? [[-700, -500], [700, 300], [-700, 400], [700, -500]] : [[-1200, -200], [1200, 100], [-1200, 200], [1200, -300]];
+  cae(tl, $('.t'), 0.05); tl.from(toro, { scale: 0, transformOrigin: C, duration: 0.3, ease: 'power3.in' }, 0);
+  $$('.ficha').forEach((f, i) => {
+    const s = 0.6 + i * 0.6 - 0.3, [x, y] = lados[i];
+    // Se asoma, se deja leer y va a la boca.
+    tl.fromTo(f, { x: x * 1.3, y, rotation: x / 30, scale: 1.3 }, { x: x * (VERTICAL ? 0.45 : 0.5), y: y * 0.7, rotation: x / 120, duration: 0.14, ease: 'suave' }, s - 0.24)
+      .to(f, { x: 0, y: 0, rotation: 0, scale: 0.8, duration: 0.14, ease: 'power3.in' }, s + 0.16)
+      .to(f, { scale: 0, duration: 0.05 }, s + 0.3)
+      .to(toro, { scale: 1.12 + i * 0.12, rotation: i % 2 ? 7 : -7, duration: 0.1, ease: 'power3.out' }, s + 0.3)
+      .to(toro, { scale: 1.06 + i * 0.1, rotation: 0, duration: 0.15 }, s + 0.4);
+    tiembla(tl, $('.golpe'), s + 0.3, 0.5 + i * 0.3);
+  });
+  tl.to(toro, { scale: 6, duration: 0.2, ease: 'power3.in' }, dur - 0.2);
+});
+
+const truco = (id, gag) => Video.escena(id, (e) => {
+  const toro = e.$('.toro');
+  gsap.set(toro, { transformOrigin: C });
+  cae(e.tl, e.$('.nombre'), 0); tiembla(e.tl, e.$('.golpe'), 0.2, 0.8);
+  e.tl.from(e.$('.hace'), { y: 60, opacity: 0, duration: 0.2, ease: 'suave' }, 0.25);
+  gag(e, toro);
+});
+truco('illo', ({ tl, $$ }, toro) => { tl.from(toro, { scale: 0, duration: 0.2, ease: 'power3.in' }, 0).to(toro, { rotation: 16, duration: 0.15 }, 0.35).to(toro, { rotation: -16, duration: 0.2 }, 0.75); $$('.duda').forEach((d, i) => salta(tl, d, 0.1 + i * 0.15)); });
+truco('video-s', ({ tl, $ }, toro) => { salta(tl, $('.cine'), 0); tl.fromTo(toro, { scale: 0.05 }, { scale: 0.6, duration: 0.45, ease: 'none' }, 0.05).to(toro, { scale: 1.12, duration: 0.12, ease: 'power4.in' }, 0.5); tiembla(tl, $('.golpe'), 0.62, 1.4); });
+truco('voz', ({ tl, $$ }, toro) => { tl.from(toro, { scale: 0, duration: 0.2, ease: 'power3.in' }, 0).to(toro, { y: -26, duration: 0.15, yoyo: true, repeat: 5, ease: 'sine.inOut' }, 0.25); $$('.ondas i').forEach((b, i) => tl.fromTo(b, { scaleY: 0.1 }, { scaleY: 1, duration: 0.12 + azar(i) * 0.1, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.1 + i * 0.012)); });
+truco('dieciseis', ({ tl, $, $$ }, toro) => { tl.from([toro, $('.jinetes')], { y: 700, duration: 0.3, ease: 'tension' }, 0).to([toro, $('.jinetes')], { y: -34, duration: 0.12, yoyo: true, repeat: 5, ease: 'sine.out' }, 0.4); $$('.jinetes > div').forEach((p) => Kit.gesto(tl, p, 'contento', 0.3, 0.1)); });
+truco('pr', ({ tl, $ }, toro) => { salta(tl, $('.no'), 0); tl.from(toro, { scale: 0.1, duration: 0.5, ease: 'power4.in' }, 0).to($('.no'), { scale: 3, rotation: 120, opacity: 0, duration: 0.2, ease: 'power2.out' }, 0.5); salta(tl, $('.si'), 0.55); tiembla(tl, $('.golpe'), 0.5, 1.4); });
+Video.escena('manada', ({ tl, $, $$, dur }) => {
+  $$('.tropa .toro').forEach((t, i) => tl.from(t, { scale: 0, transformOrigin: C, duration: 0.25, ease: 'power3.in' }, azar(i) * 0.15)
+    .to(t, { y: -30 - azar(i) * 30, duration: 0.1 + azar(i + 3) * 0.05, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 0.42));
+  cae(tl, $('.n'), 0.15); tiembla(tl, $('.golpe'), 0.35, 1.6); tiembla(tl, $('.golpe'), 0.7, 1);
+  tl.to($('.tropa'), { scale: 1.9, transformOrigin: '50% 80%', duration: 0.4, ease: 'power3.in' }, dur - 0.4);
+});
+
+Video.escena('cierre', ({ tl, $ }) => {
+  const toro = $('.toro');
+  tl.from(toro, { scale: 0.05, transformOrigin: C, duration: 0.3, ease: 'power4.in' }, 0);
+  tiembla(tl, $('.golpe'), 0.3, 1.6);
+  cae(tl, $('.n'), 0.4);
+  cae(tl, $('.g'), 1); tiembla(tl, $('.golpe'), 1.2, 1.4);
+  cae(tl, $('.s'), 1.6);
+  tl.from($('.url'), { opacity: 0, y: 30, duration: 0.3 }, 2.1)
+    .from($('.gafas'), { opacity: 0, duration: 0.05 }, 1.9).from($('.gafas'), { y: -45, rotation: -50, transformOrigin: C, duration: 0.5, ease: 'power2.in' }, 1.9);
+  tiembla(tl, $('.golpe'), 2.4, 0.6);
+  // Asiente al compás.
+  [2.4, 3, 3.6].forEach((s) => tl.to(toro, { y: 34, duration: 0.12, yoyo: true, repeat: 1, ease: 'sine.inOut' }, s));
+});
+</script>
+</body>
+</html>

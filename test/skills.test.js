@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { buildPrompt, parseFrontmatter, readSkills } from "../lib/skills.js";
@@ -51,6 +51,10 @@ test("every language has all the texts of the site", () => {
     assert.equal(TEXTS[lang].questions.length, TEXTS.es.questions.length, lang);
     assert.equal(TEXTS[lang].aboutText.length, TEXTS.es.aboutText.length, lang);
   }
+});
+
+test("the home video is there in every language, for computers and for phones", () => {
+  for (const lang of site.langs) for (const file of [".mp4", ".vtt", "-v.mp4", "-v.vtt"]) assert.ok(existsSync(resolve("public/portada", lang + file)), `public/portada/${lang}${file} is missing`);
 });
 
 test("every skill of the repository is translated", () => {

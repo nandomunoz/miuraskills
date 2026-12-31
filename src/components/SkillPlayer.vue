@@ -75,6 +75,7 @@ function wake() {
 
 defineExpose({
   play, pause, rewind, unlock,
+  toggle: () => (paused.value ? play() : pause()),
   box: () => figure.value.getBoundingClientRect(),
   focus: () => figure.value.querySelector("button").focus({ preventScroll: true }),
 });
@@ -83,7 +84,7 @@ defineExpose({
 <template>
   <figure ref="figure" dir="ltr" :class="{ 'is-awake': awake }" @pointermove="wake" @pointerleave="awake = false">
     <video
-      v-if="isVideo" ref="video" :src="src" :poster="local(example.poster)" :aria-label="example.alt" :muted="muted" playsinline preload="metadata"
+      v-if="isVideo" ref="video" :src="src" :poster="local(example.poster)" :aria-label="example.alt" :muted="muted" playsinline :preload="example.preload ?? 'metadata'"
       @play="read" @pause="read" @ended="read" @timeupdate="read" @seeked="read" @loadedmetadata="read(); captions()"
     >
       <track v-if="example.captions" :key="example.captions" kind="captions" :src="local(example.captions)" :srclang="example.lang" :label="t.captions" />

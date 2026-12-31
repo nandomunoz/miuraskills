@@ -1,6 +1,7 @@
 <script setup>
 // La portada del sitio o la de una skill: el toro a un lado y el titular al otro. El
-// ejemplo sale del propio toro: sus piezas forman la pantalla.
+// ejemplo sale del propio toro: sus piezas forman la pantalla. El vídeo de la portada
+// del sitio también, pero en grande: en una ventana centrada, sobre la página a oscuras.
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from "vue";
 import { useLang } from "../i18n.js";
 import { calm, clamp, halve } from "../utils.js";
@@ -10,9 +11,10 @@ import SkillPlayer from "./SkillPlayer.vue";
 import SkillTech from "./SkillTech.vue";
 import TheBull from "./TheBull.vue";
 
-// La portada del sitio llega como una skill sin nombre y con `heading`.
+// La portada del sitio llega como una skill sin nombre, con `heading` y con `film`,
+// la dirección de su vídeo sin la extensión.
 const props = defineProps({ skill: { type: Object, required: true } });
-const { t } = useLang();
+const { lang, t } = useLang();
 
 // El titular de una skill es lo que se escribe para usarla.
 const lines = computed(() => props.skill.heading?.split(/(?<= )/) ?? halve(`/${props.skill.name}`.split(/(?<=-)/)));
@@ -24,15 +26,25 @@ const bull = useTemplateRef("bull");
 const player = useTemplateRef("player");
 const play = useTemplateRef("play");
 const tech = useTemplateRef("tech");
+const cinema = useTemplateRef("cinema");
 const showing = ref(false);
 const shown = ref(false);
 const gone = ref(0);
+
+// En un móvil de pie, el vídeo de la portada es el vertical.
+const tall = ref(false);
+const film = computed(() => props.skill.film && {
+  type: "video", url: `${props.skill.film}${tall.value ? "-v" : ""}.mp4`, captions: `${props.skill.film}${tall.value ? "-v" : ""}.vtt`,
+  alt: t.value.filmAlt, lang: lang.value, preload: "none",
+});
+const pose = () => showing.value || (tall.value = matchMedia("(width < 40em) and (orientation: portrait)").matches);
 
 async function show() {
   if (showing.value) return;
   showing.value = true;
   player.value.unlock();
   bull.value.open(0);
+  cinema.value?.showModal(); // aún transparente: así se sabe dónde va la pantalla
   await bull.value.morph(1, player.value.box());
   if (!showing.value) return;
   shown.value = true;
@@ -46,9 +58,12 @@ async function hide({ instant = false } = {}) {
   shown.value = false;
   player.value?.rewind();
   const back = bull.value.morph(0);
-  if (instant) return;
+  if (instant) return cinema.value?.close();
   await back;
-  if (!showing.value) play.value?.focus({ preventScroll: true });
+  if (showing.value) return;
+  cinema.value?.close();
+  pose();
+  play.value?.focus({ preventScroll: true });
 }
 async function close() {
   if (document.fullscreenElement) await document.exitFullscreen();
@@ -57,9 +72,14 @@ async function close() {
 // Vale toda la superficie: el toro entero abre y el ejemplo entero cierra. La
 // barra queda fuera, salvo su botón de cerrar.
 function press({ target }) {
-  if (!props.skill.example) return;
+  if (!props.skill.example && !film.value) return;
   if (!showing.value) show();
   else if (shown.value && (target.closest(".close") || !target.closest(".bar"))) close();
+}
+// En la ventana, un clic en el vídeo lo para o lo sigue, y un clic fuera la cierra.
+function pressFilm({ target }) {
+  if (target === cinema.value || target.closest(".cinema-close")) close();
+  else if (target.tagName === "VIDEO") player.value.toggle();
 }
 // Con la ficha técnica abierta, Escape cierra solo la ficha.
 const key = (event) => event.key === "Escape" && !document.querySelector("dialog[open]") && showing.value && !document.fullscreenElement && close();
@@ -90,16 +110,19 @@ let size;
 onMounted(() => {
   if (scrollY < 10) assemble();
   pin();
+  pose();
   scroll();
   size = new ResizeObserver(pin);
   size.observe(hero.value);
   addEventListener("resize", pin);
+  addEventListener("resize", pose);
   addEventListener("scroll", scroll, { passive: true });
   addEventListener("keydown", key);
 });
 onBeforeUnmount(() => {
   size.disconnect();
   removeEventListener("resize", pin);
+  removeEventListener("resize", pose);
   removeEventListener("scroll", scroll);
   removeEventListener("keydown", key);
 });
@@ -108,7 +131,7 @@ watch(() => props.skill.name, assemble, { flush: "post" });
 </script>
 
 <template>
-  <section ref="hero" class="hero" :class="{ 'hero--home': skill.heading, 'has-example': skill.example, 'is-showing': showing }" @focusin="uncover">
+  <section ref="hero" class="hero" :class="{ 'hero--home': skill.heading, 'has-example': skill.example || film, 'is-showing': showing, 'is-full': film && shown }" @focusin="uncover">
     <div class="stage" @click="press">
       <TheBull ref="bull" />
       <template v-if="skill.example">
@@ -117,7 +140,12 @@ watch(() => props.skill.name, assemble, { flush: "post" });
         </button>
         <SkillPlayer :key="skill.name" ref="player" :class="{ 'is-in': shown }" :example="skill.example" />
       </template>
+      <button v-else-if="film" ref="play" type="button" class="play glass" :style="{ '--gone': gone }" :aria-label="t.playFilm"><PlayerIcon name="play" /></button>
     </div>
+    <dialog v-if="film" ref="cinema" class="cinema" :class="{ 'is-on': shown, 'is-tall': tall }" :aria-label="t.playFilm" @cancel.prevent="close" @close="hide()" @click="pressFilm">
+      <button type="button" class="cinema-close glass" :aria-label="t.closeFilm"><PlayerIcon name="close" /></button>
+      <SkillPlayer :key="film.url" ref="player" :class="{ 'is-in': shown }" :example="film" />
+    </dialog>
     <div class="intro">
       <h1 tabindex="-1" :style="{ '--n': longest }"><span v-for="line in lines" :key="line" dir="ltr">{{ line }}</span></h1>
       <p class="summary">{{ skill.summary }}<em v-if="skill.stress"> {{ skill.stress }}</em><template v-if="skill.tech">{{ " " }}<button type="button" class="tech-link" aria-haspopup="dialog" @click="tech.open()">{{ t.tech }}</button></template></p>

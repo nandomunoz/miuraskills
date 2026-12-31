@@ -20,7 +20,18 @@ const ARABIC = `
 
 for (const { name } of readdirSync(root, { withFileTypes: true }).filter((entry) => existsSync(join(root, entry.name, "textos.json")))) {
   const html = readFileSync(source[name] ?? join(root, name, "index.html"), "utf8");
-  const { textos, ar } = JSON.parse(readFileSync(join(root, name, "textos.json"), "utf8"));
+  const { textos, ar, vertical } = JSON.parse(readFileSync(join(root, name, "textos.json"), "utf8"));
+  // La misma página, compuesta para el móvil: su CSS mira la clase .v.
+  const guarda = (out, page) => {
+    mkdirSync(out, { recursive: true });
+    // Sin cambios no se toca, para que montar.mjs no repita el render.
+    const file = join(out, "index.html");
+    if (!existsSync(file) || readFileSync(file, "utf8") !== page) writeFileSync(file, page);
+    if (!vertical || out.endsWith("-v")) return;
+    guarda(`${out}-v`, page.replace('data-ancho="1920" data-alto="1080"', 'class="v" data-ancho="1080" data-alto="1920"'));
+    if (existsSync(join(out, "arabe.woff2"))) copyFileSync(join(out, "arabe.woff2"), join(`${out}-v`, "arabe.woff2"));
+  };
+  if (vertical) guarda(join(root, name, "salida", `${name}-es`), html);
   for (const [column, lang] of [[1, "en"], [2, "ar"]]) {
     let page = html;
     const swap = (from, to) => {
@@ -42,6 +53,6 @@ for (const { name } of readdirSync(root, { withFileTypes: true }).filter((entry)
       swap("stagger: 0.024", "stagger: 0.12");
       copyFileSync(join(fonts, "readex-pro-arabic-wght-normal.woff2"), join(out, "arabe.woff2"));
     }
-    writeFileSync(join(out, "index.html"), page);
+    guarda(out, page);
   }
 }

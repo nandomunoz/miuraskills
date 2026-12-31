@@ -29,7 +29,7 @@ Repositorio de skills para agentes de IA. Cada skill tiene su página con un pro
 | `summary-en`, `summary-ar`, `example-alt-en`, `example-alt-ar` | `metadata`, obligatorios | Lo mismo para las páginas en inglés y en árabe. `title` también se puede traducir así |
 | `tags` | `metadata` | Etiquetas separadas por comas |
 | `date` | `metadata` | `AAAA-MM-DD`. Las más nuevas van primero, detrás de la destacada |
-| `featured` | `metadata` | `"true"` la pone la primera del catálogo. Si no hay ninguna, va antes la más nueva |
+| `featured` | `metadata` | `"true"` la pone al principio del catálogo. Si hay varias, o ninguna, va antes la más nueva |
 | `example` | `metadata` | Una imagen (webp, png, jpg, gif, avif, svg) o un vídeo (mp4, webm) de la carpeta, mejor en 16:9 |
 | `example-alt` | `metadata` | Qué se ve en el ejemplo. Obligatorio con `example` |
 
@@ -50,7 +50,7 @@ npm run cards    # las imágenes que salen al compartir cada página; antes y de
 
 ## Buscadores e IA
 
-Cada página lleva su título, su descripción, sus enlaces entre idiomas y datos estructurados de schema.org (`src/seo.js`). Al compilar salen también `sitemap.xml`, `llms.txt`, `llms-full.txt` y una copia en Markdown de cada página (`lib/texts.js`). Repite las imágenes para compartir con `npm run cards` al añadir una skill o cambiar su descripción.
+Cada página lleva su título, su descripción, sus enlaces entre idiomas y datos estructurados de schema.org (`src/seo.js`). Al compilar salen también `sitemap.xml`, `llms.txt`, `llms-full.txt` y una copia en Markdown de cada página (`lib/texts.js`), y `skills/index.json`, el catálogo que lee `/miura`: una skill nueva aparece ahí sin hacer nada más (`lib/catalogue.js`). Repite las imágenes para compartir con `npm run cards` al añadir una skill o cambiar su descripción.
 
 El `robots.txt` que cuenta es el de la raíz de nandomunoz.com, que está en otro repositorio: añade ahí `Sitemap: https://nandomunoz.com/miuraskills/sitemap.xml`.
 

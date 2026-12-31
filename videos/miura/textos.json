@@ -1,0 +1,85 @@
+{
+  "textos": [
+    [
+      "<title>/miura: suelta al toro",
+      "<title>/miura: release the bull",
+      "<title>/miura: أطلق الثور"
+    ],
+    [
+      "¿Todavía buscas skills <span class=\"acento\">a mano</span>?",
+      "Still looking for skills <span class=\"acento\">by hand</span>?",
+      "أما زلت تبحث عن المهارات <span class=\"acento\">يدويًا</span>؟"
+    ],
+    [
+      "Suelta al miura.",
+      "Release the bull.",
+      "أطلق الثور."
+    ],
+    [
+      "Di qué quieres hacer",
+      "Say what you want to do",
+      "قل ما تريد فعله"
+    ],
+    [
+      "quiero enseñar mi web en un vídeo que entienda todo el mundo",
+      "I want to show my website in a video that everyone understands",
+      "أريد عرض موقعي في فيديو يفهمه الجميع"
+    ],
+    [
+      "Estas <span class=\"acento\">te sirven</span>",
+      "These <span class=\"acento\">will help you</span>",
+      "هذه <span class=\"acento\">تفيدك</span>"
+    ],
+    [
+      "Tu web, en un vídeo",
+      "Your website, in a video",
+      "موقعك في فيديو"
+    ],
+    [
+      "Que la entienda cualquiera",
+      "So that anyone gets it",
+      "ليفهمه أي شخص"
+    ],
+    [
+      "Con una voz que suena real",
+      "With a voice that sounds real",
+      "بصوت يبدو حقيقيًا"
+    ],
+    [
+      "Tu plan, sin huecos",
+      "Your plan, with no gaps",
+      "خطتك بلا ثغرات"
+    ],
+    [
+      "Ya la tienes",
+      "You have it",
+      "موجودة لديك"
+    ],
+    [
+      "Instaladas.",
+      "Installed.",
+      "تم التثبيت."
+    ],
+    [
+      "¿Mañana sale otra?",
+      "A new one tomorrow?",
+      "مهارة جديدة غدًا؟"
+    ],
+    [
+      "También la ve.",
+      "It sees that too.",
+      "ستراها أيضًا."
+    ],
+    [
+      "Tú pides. <span class=\"resalte\">El toro embiste.</span>",
+      "You ask. <span class=\"resalte\">The bull charges.</span>",
+      "أنت تطلب. <span class=\"resalte\">والثور ينطلق.</span>"
+    ]
+  ],
+  "ar": [
+    [
+      "bdi { width: 270px;",
+      "bdi { width: 270px; text-align: right;"
+    ]
+  ]
+}

@@ -117,6 +117,27 @@ figure:fullscreen { display: grid; grid-template-rows: minmax(0, 1fr) auto; bord
 figure:fullscreen video { block-size: 100%; aspect-ratio: auto; }
 pre { max-block-size: 20rem; padding: 1.75rem; font: 400 0.875rem/1.65 var(--luz-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; }
 
+/* --- El vídeo de la portada: una ventana centrada, tan grande como quepa -------- */
+.hero--home::before { content: ""; position: absolute; inset: 0; z-index: 2; background: rgb(20 6 10 / 0.8); opacity: 0; pointer-events: none; transition: opacity 0.5s; }
+.hero--home.is-showing::before { opacity: 1; transition: opacity 0.35s 0.55s; }
+.hero--home .intro { transition: opacity 0.3s; }
+.hero--home.is-showing .intro { opacity: 0; }
+.hero--home.is-showing .stage { position: relative; z-index: 3; }
+.is-full .bull { opacity: 0; transition: opacity 0.1s 0.25s; }
+html:has(.cinema[open]) { overflow: hidden; scrollbar-gutter: stable; }
+.cinema { --ratio: 16 / 9; inline-size: 100%; block-size: 100dvh; max-inline-size: none; max-block-size: none; margin: 0; padding: 4rem 1rem 1rem; border: 0; background: none; overflow: hidden; }
+.cinema[open] { display: grid; place-items: center; }
+.cinema.is-tall { --ratio: 9 / 16; }
+.cinema::backdrop { background: rgb(20 6 10 / 0.85); opacity: 0; transition: opacity 0.3s; }
+.cinema.is-on::backdrop { opacity: 1; }
+.cinema figure { inline-size: min(100%, (100dvh - 8.5rem) * var(--ratio)); }
+.cinema figure > video { aspect-ratio: var(--ratio); cursor: pointer; }
+.cinema .bar { padding-block-start: 0.4rem; }
+.cinema .close { display: none !important; }
+.cinema .cinema-close { position: absolute; inset-block-start: 0.5rem; inset-inline-end: 0.75rem; inline-size: 3rem; block-size: 3rem; opacity: 0; }
+.cinema.is-on .cinema-close { opacity: 1; }
+.cinema-close svg { inline-size: 1.1rem; }
+
 /* --- Ficha técnica: hoja desde abajo en el móvil, ventana centrada en lo demás --- */
 .tech-link { margin: -0.5rem 0; padding: 0.5rem 0; border: 0; background: none; color: var(--miura-quiet); font: inherit; font-size: 0.8em; font-style: italic; text-decoration: underline 1px; text-underline-offset: 0.25em; cursor: pointer; }
 .tech-link:hover { color: #fff; text-decoration-thickness: 2px; }
