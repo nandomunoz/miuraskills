@@ -12,7 +12,7 @@
    Encuentra trucos conocidos. Un texto malicioso bien escrito se le puede escapar: hace falta también leer los cambios. */
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, lstatSync, readFileSync, readlinkSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 
 // Los que se ven raros se escriben con su código: aquí no debe haber ninguno de verdad.
@@ -115,7 +115,10 @@ function main(args) {
   } else {
     archivos = new Map(git(repo, "ls-files", "-z").split("\0").filter(Boolean).map((ruta) => {
       const lleno = `${repo}/${ruta}`;
-      return [ruta, existsSync(lleno) ? readFileSync(lleno, "utf8").split("\n").map((t, i) => [i + 1, t.replace(/\r$/, "")]) : []];
+      if (!existsSync(lleno)) return [ruta, []];
+      // De un enlace se mira adónde apunta, como hace git: puede llevar a una carpeta.
+      const texto = lstatSync(lleno).isSymbolicLink() ? readlinkSync(lleno) : readFileSync(lleno, "utf8");
+      return [ruta, texto.split("\n").map((t, i) => [i + 1, t.replace(/\r$/, "")])];
     }));
   }
   const hallazgos = [];
