@@ -27,8 +27,12 @@
   },
   "devDependencies": {
     "@vitejs/plugin-vue": "^6.1.2",
+    "html-minifier-terser": "file:lib/sin-minificador",
     "vite": "^8.4.6",
     "vite-ssg": "^29.1.0",
     "yaml": "^2.9.1"
+  },
+  "overrides": {
+    "html-minifier-terser": "$html-minifier-terser"
   }
 }
