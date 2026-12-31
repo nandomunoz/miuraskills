@@ -82,7 +82,7 @@ def stamp(t):
 
 def main():
     spanish, only = Path(sys.argv[1]), sys.argv[2:]
-    names = sorted(p.parent.name for p in ROOT.glob("*/voz.json"))
+    names = sorted(p.parent.name for p in ROOT.glob("*/voz.json") if p.parent.name not in ("voz", "pr"))  # esos, con voces_cpu.py
     try:  # en la GPU va mucho más rápido, si cuBLAS y cuDNN de CUDA 12 están en LD_LIBRARY_PATH
         ear = WhisperModel("large-v3-turbo", device="cuda", compute_type="int8_float16")
         list(ear.transcribe(np.zeros(16000, "<f4"), language="es")[0])

@@ -1,0 +1,44 @@
+name: Prompt injection
+
+# Looks for instructions hidden for an AI in everything that is about to reach main.
+# pull_request_target uses this file and the script as they are in main, so a pull request
+# cannot weaken its own check. The code of the pull request is only read, never run:
+# do not add npm ci, npm test or anything else that runs it to this workflow.
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: seguridad-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  prompt-injection:
+    name: prompt-injection
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Review what the pull request adds
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          git fetch --no-tags origin "+refs/pull/$NUMBER/head:refs/remotes/pr"
+          node skills/pr/scripts/revisa.mjs --base "$BASE" --head "$HEAD" --permitidos .github/revisado.json
+      - name: Review its title and description
+        env:
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s\n%s\n' "$TITLE" "$BODY" | node skills/pr/scripts/revisa.mjs --texto

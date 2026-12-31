@@ -1,0 +1,63 @@
+use: "/voz crea audios con voces naturales en tu propio ordenador. Escribe /voz y lo que quieres oír, por ejemplo «/voz la bienvenida de mi web en español e inglés». Te pregunta los idiomas, te deja elegir la voz de oído y te dice dónde están los audios."
+use-en: "/voz makes audio with natural voices on your own computer. Type /voz and what you want to hear, for example “/voz the welcome message of my website in Spanish and English”. It asks for the languages, lets you choose the voice by ear and tells you where the audio files are."
+use-ar: "تنشئ /voz ملفات صوتية بأصوات طبيعية على حاسوبك. اكتب /voz ثم ما تريد سماعه، مثل: «/voz رسالة الترحيب في موقعي بالإسبانية والإنجليزية». تسألك عن اللغات، وتتيح لك اختيار الصوت بالاستماع، ثم تخبرك بمكان الملفات."
+licences: []
+dependencies:
+  - name: uv
+    licence: MIT o Apache-2.0
+    licence-en: MIT or Apache-2.0
+    licence-ar: MIT أو Apache-2.0
+    url: https://docs.astral.sh/uv/
+    note: Instala lo demás, cada modelo en su carpeta. No hace falta tener Python.
+    note-en: It installs the rest, each model in its own folder. You do not need Python.
+    note-ar: يثبّت البقية، كل نموذج في مجلده. لا تحتاج إلى تثبيت Python.
+  - name: Whisper, con faster-whisper
+    name-en: Whisper, with faster-whisper
+    name-ar: Whisper مع faster-whisper
+    licence: MIT
+    url: https://github.com/SYSTRAN/faster-whisper
+    note: Comprueba que cada audio se entiende. Se descarga solo.
+    note-en: It checks that each audio is understood. It downloads itself.
+    note-ar: يتحقق من أن كل مقطع مفهوم. يُنزَّل تلقائيًا.
+  - name: Supertonic 3
+    licence: OpenRAIL-M
+    url: https://huggingface.co/Supertone/supertonic-3
+    note: 31 idiomas, sin tarjeta gráfica. Hay que decir que el audio lo ha generado una máquina.
+    note-en: 31 languages, no graphics card needed. You must say that the audio is machine-generated.
+    note-ar: 31 لغة دون بطاقة رسومات. يجب التصريح بأن الصوت مولَّد آليًا.
+    optional: true
+  - name: Kokoro 82M
+    licence: Apache-2.0
+    url: https://huggingface.co/hexgrad/Kokoro-82M
+    note: Destaca en inglés, sin tarjeta gráfica.
+    note-en: Best in English, no graphics card needed.
+    note-ar: الأفضل بالإنجليزية، دون بطاقة رسومات.
+    optional: true
+  - name: Piper
+    licence: GPL-3.0
+    url: https://github.com/OHF-Voice/piper1-gpl
+    note: Más de 50 idiomas, sin tarjeta gráfica. Cada voz tiene su licencia, y la skill te dice cuál.
+    note-en: More than 50 languages, no graphics card needed. Each voice has its own licence, and the skill tells you which.
+    note-ar: أكثر من 50 لغة دون بطاقة رسومات. لكل صوت رخصته، وتخبرك المهارة بها.
+    optional: true
+  - name: VoxCPM2
+    licence: Apache-2.0
+    url: https://huggingface.co/openbmb/VoxCPM2
+    note: El más natural, en 30 idiomas. Pide una tarjeta NVIDIA de 8 GB.
+    note-en: The most natural, in 30 languages. It needs an NVIDIA card with 8 GB.
+    note-ar: الأكثر طبيعية، بـ30 لغة. يحتاج إلى بطاقة NVIDIA بذاكرة 8 غيغابايت.
+    optional: true
+  - name: Chatterbox Multilingual
+    licence: MIT
+    url: https://github.com/resemble-ai/chatterbox
+    note: Español con acento de España. Pide una tarjeta NVIDIA de 6 GB.
+    note-en: Spanish with an accent from Spain. It needs an NVIDIA card with 6 GB.
+    note-ar: الإسبانية بلهجة إسبانيا. يحتاج إلى بطاقة NVIDIA بذاكرة 6 غيغابايت.
+    optional: true
+  - name: OmniVoice
+    licence: CC-BY-NC-4.0
+    url: https://huggingface.co/k2-fsa/OmniVoice
+    note: Más de 600 idiomas, sin uso comercial. Pide una tarjeta NVIDIA de 6 GB.
+    note-en: More than 600 languages, non-commercial use only. It needs an NVIDIA card with 6 GB.
+    note-ar: أكثر من 600 لغة، للاستخدام غير التجاري فقط. يحتاج إلى بطاقة NVIDIA بذاكرة 6 غيغابايت.
+    optional: true

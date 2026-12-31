@@ -23,6 +23,9 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      # Nothing is published without this: it also covers what gets to main without a pull request.
+      - name: Prompt injection
+        run: node skills/pr/scripts/revisa.mjs --todo --permitidos .github/revisado.json
       - run: npm ci
       - run: npm test
       - run: npm run build

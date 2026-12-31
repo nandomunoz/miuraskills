@@ -1,0 +1,38 @@
+{
+  "es": [
+    ["titulo", 0.6, "¿Cuánto tiempo lleva esperando tu pull request?"],
+    ["abre", 0.7, "Escribes barra pe erre, y abre el pull request de tu rama."],
+    ["abre", 5.2, "Después espera a las comprobaciones."],
+    ["arregla", 0.7, "Si algo sale en rojo, no se queda ahí."],
+    ["arregla", 3.9, "Lee el error, lo arregla y lo vuelve a probar."],
+    ["arregla", 8.0, "Y nunca hace trampas para que salga verde."],
+    ["busca", 0.7, "Antes de fusionar, busca órdenes escondidas para una inteligencia artificial."],
+    ["busca", 6.4, "Si encuentra alguna, se para y te avisa."],
+    ["fusiona", 0.7, "Con todo en verde, tu rama se une a la principal."],
+    ["cierre", 0.7, "Tú escribes el código. Del resto, se encarga la skill."]
+  ],
+  "en": [
+    ["titulo", 0.6, "How long has your pull request been waiting?"],
+    ["abre", 0.7, "Type slash P R, and it opens the pull request of your branch."],
+    ["abre", 5.2, "Then it waits for the checks."],
+    ["arregla", 0.7, "If something is red, it doesn't stop there."],
+    ["arregla", 3.9, "It reads the error, fixes it and tries again."],
+    ["arregla", 8.0, "And it never cheats to turn it green."],
+    ["busca", 0.7, "Before merging, it looks for hidden orders aimed at an A I."],
+    ["busca", 6.4, "If it finds one, it stops and tells you."],
+    ["fusiona", 0.7, "With everything green, your branch joins main."],
+    ["cierre", 0.7, "You write the code. The skill takes care of the rest."]
+  ],
+  "ar": [
+    ["titulo", 0.6, "منذ متى ينتظر طلب السحب الخاص بك؟"],
+    ["abre", 0.7, "اكتب اسم المهارة، فتفتح طلب السحب لفرعك."],
+    ["abre", 5.2, "ثم تنتظر نتائج الفحوص."],
+    ["arregla", 0.7, "إذا فشل شيء، فهي لا تتوقف."],
+    ["arregla", 3.9, "تقرأ الخطأ وتصلحه ثم تعيد المحاولة."],
+    ["arregla", 8.0, "ولا تغش أبدًا لكي تنجح الفحوص."],
+    ["busca", 0.7, "قبل الدمج، تبحث عن أوامر مخفية موجهة إلى الذكاء الاصطناعي."],
+    ["busca", 6.9, "وإذا وجدت شيئًا، تتوقف وتخبرك."],
+    ["fusiona", 0.7, "عندما ينجح كل شيء، ينضم فرعك إلى الفرع الرئيسي."],
+    ["cierre", 0.7, "أنت تكتب البرنامج، والمهارة تتولى الباقي."]
+  ]
+}

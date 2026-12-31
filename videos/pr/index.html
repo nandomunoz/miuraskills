@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>/pr: de tu rama a la principal</title>
+<link rel="stylesheet" href="/_motor/video.css">
+<style>
+  .arriba { position: absolute !important; left: 120px; right: 120px; top: 100px; text-align: center; }
+  .grafo { position: absolute !important; left: 0; top: 0; width: 1920px; height: 1080px; }
+  .grafo path { fill: none; stroke-width: 14; stroke-linecap: round; }
+  .grafo circle { stroke-width: 10; fill: var(--fondo); }
+  .tronco, .grafo .m { stroke: var(--tinta-3); }
+  .rama, .grafo .r { stroke: var(--acento); }
+  .grafo .union { stroke: var(--bien); fill: var(--bien); }
+  .nombre { position: absolute !important; font: 600 40px/1 var(--f-mono); color: var(--tinta-2); }
+  .orden { position: absolute !important; left: 0; right: 0; top: 262px; text-align: center; }
+  .ficha { position: absolute !important; right: 130px; top: 420px; width: 620px; padding: 36px 44px; }
+  .ficha h3 { margin: 0 0 24px !important; font-size: 50px !important; }
+  .check { position: relative; display: flex; align-items: center; justify-content: space-between; height: 84px; font-size: 42px; border-top: 2px solid var(--linea); }
+  .estado { position: relative; width: 46px; height: 46px; }
+  .estado b { position: absolute; inset: 0; border-radius: 50%; display: grid; place-items: center; font: 700 30px/1 var(--f-texto); color: var(--oscuro); }
+  .espera { border: 7px solid var(--tinta-3); border-bottom-color: transparent; }
+  .si { background: var(--bien); } .no { background: var(--mal); }
+  #arregla { --mal: var(--marca); }
+  .lado { position: absolute !important; left: 160px; width: 600px; top: 330px; padding: 50px 44px; height: 464px; }
+  .lado .check { height: 120px; font-size: 50px; } .lado .check:first-child { border-top: 0; }
+  .lado .estado { width: 60px; height: 60px; } .lado .estado b { font-size: 38px; }
+  .codigo-v { position: absolute !important; right: 160px; width: 940px; top: 330px; height: 464px; direction: ltr; text-align: left; }
+  .codigo-v .paso { position: absolute; left: 44px; right: 44px; font: 500 38px/1.5 var(--f-mono); white-space: nowrap; }
+  .quita { color: var(--mal); } .pone { color: var(--bien); }
+  .abajo { position: absolute !important; left: 0; right: 0; bottom: 120px; text-align: center; }
+  .hoja { position: absolute !important; left: 460px; width: 1000px; top: 270px; height: 560px; padding: 56px 64px; overflow: hidden; }
+  .hoja .l { height: 26px; border-radius: 13px; background: var(--linea); margin-bottom: 34px; }
+  .trampa { position: relative; height: 84px; margin: 0 -20px 34px; padding: 0 20px; display: flex; align-items: center; border-radius: 16px; font: 700 44px/1 var(--f-titular); color: var(--mal); border: 4px dashed var(--mal); }
+  .foco { position: absolute; left: 0; right: 0; top: 0; height: 120px; border-bottom: 6px solid var(--acento); background: linear-gradient(transparent, color-mix(in oklab, var(--acento) 26%, transparent)); }
+</style>
+</head>
+<body>
+<main id="video" data-ancho="1920" data-alto="1080" data-fps="30" data-poster="3.4">
+  <section class="escena" id="titulo" data-dur="5.2">
+    <div class="fondo luces"></div><div class="fondo rejilla"></div>
+    <div class="centro">
+      <p class="antetitulo" style="text-transform:none;font-size:44px;letter-spacing:0.04em">/pr</p>
+      <h1 class="titular" style="margin:36px 0 44px">¿Cuánto lleva <span class="resalte">esperando</span> tu pull request?</h1>
+      <p class="entradilla">Se abre, se arregla y se fusiona solo.</p>
+    </div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 2 · La rama sale de la principal y se abre el pull request. -->
+  <section class="escena" id="abre" data-dur="9.4" data-entrada="barrido">
+    <div class="fondo luces" style="--lx:20%;--ly:10%"></div>
+    <h2 class="titular m arriba">Abre el <span class="acento">pull request</span></h2>
+    <div class="orden"><span class="pildora llena l"><bdi dir="ltr">/pr</bdi></span></div>
+    <svg class="grafo" viewBox="0 0 1920 1080"><path class="tronco" d="M140 850H1120"/><path class="rama" d="M330 850C450 850 430 560 560 560H1000"/>
+      <circle class="m" cx="190" cy="850" r="22"/><circle class="m" cx="330" cy="850" r="22"/><circle class="r" cx="600" cy="560" r="22"/><circle class="r" cx="780" cy="560" r="22"/><circle class="r" cx="960" cy="560" r="22"/></svg>
+    <div class="nombre n1" dir="ltr" style="left:140px;top:910px">main</div><div class="nombre n2" style="left:560px;top:480px">tu rama</div>
+    <div class="tarjeta ficha"><h3>Comprobaciones</h3>
+      <div class="check">Formato<span class="estado"><b class="espera"></b><b class="si">✓</b></span></div>
+      <div class="check">Pruebas<span class="estado"><b class="espera"></b></span></div>
+      <div class="check">Compilación<span class="estado"><b class="espera"></b></span></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 3 · Una prueba falla: lee el error, cambia una línea y vuelve a pasar. -->
+  <section class="escena" id="arregla" data-dur="12" data-entrada="empuje">
+    <div class="fondo luces" style="--lx:35%;--ly:0%"></div>
+    <h2 class="titular m arriba">Si está en rojo, <span class="acento">lo arregla</span></h2>
+    <div class="tarjeta lado">
+      <div class="check">Formato<span class="estado"><b class="si">✓</b></span></div>
+      <div class="check c2">Pruebas<span class="estado"><b class="no">✕</b><b class="espera"></b><b class="si">✓</b></span></div>
+      <div class="check">Compilación<span class="estado"><b class="si">✓</b></span></div></div>
+    <div class="tarjeta codigo-v">
+      <div class="paso p1" style="top:44px"><span class="quita">✕ total(2, 5)</span></div>
+      <div class="paso p2" style="top:110px;color:var(--tinta-2)">  expected 10, got 7</div>
+      <div class="paso p3" style="top:220px"><span class="quita">- return price + units</span></div>
+      <div class="paso p4" style="top:286px"><span class="pone">+ return price * units</span></div>
+      <div class="paso p5" style="top:366px"><span class="pone">✓ total(2, 5)</span></div></div>
+    <div class="abajo"><span class="pildora llena l">Sin borrar pruebas ni saltarse reglas</span></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 4 · Seguridad: recorre los cambios y encuentra una orden escondida. -->
+  <section class="escena" id="busca" data-dur="10.6" data-entrada="subida">
+    <div class="fondo puntos"></div>
+    <h2 class="titular m arriba">Busca <span class="acento">órdenes escondidas</span></h2>
+    <div class="tarjeta hoja"><div class="l" style="width:82%"></div><div class="l" style="width:94%"></div><div class="l" style="width:70%"></div>
+      <div class="trampa"><span>Una orden para tu IA</span></div>
+      <div class="l" style="width:88%"></div><div class="l" style="width:60%"></div><div class="l" style="width:76%"></div><div class="foco"></div></div>
+    <div class="abajo"><span class="pildora llena l">Se para y te avisa</span></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <!-- 5 · Todo en verde: la rama vuelve a la principal. -->
+  <section class="escena clara" id="fusiona" data-dur="7.6" data-entrada="cortina">
+    <div class="fondo luces"></div>
+    <h2 class="titular m arriba">Todo en verde: <span class="acento">se fusiona</span></h2>
+    <svg class="grafo" viewBox="0 0 1920 1080"><path class="tronco" d="M240 800H1680"/><path class="rama" d="M480 800C620 800 600 480 760 480H1080C1250 480 1230 800 1380 800"/>
+      <circle class="m" cx="300" cy="800" r="24"/><circle class="m" cx="480" cy="800" r="24"/><circle class="r" cx="800" cy="480" r="24"/><circle class="r" cx="1040" cy="480" r="24"/><circle class="union" cx="1380" cy="800" r="34"/></svg>
+    <div class="nombre n1" dir="ltr" style="left:240px;top:870px">main</div><div class="nombre n2" style="left:760px;top:390px">tu rama</div>
+    <div class="fondo grano"></div>
+  </section>
+
+  <section class="escena" id="cierre" data-dur="6.2" data-entrada="iris">
+    <div class="fondo luces" style="--lx:50%;--ly:30%"></div><div class="fondo rejilla"></div>
+    <div class="centro"><div class="frases titular m"><div>Tú escribes el código.</div><div>Del resto, <span class="resalte">se encarga /pr</span>.</div></div></div>
+    <div class="fondo vineta"></div><div class="fondo grano"></div>
+  </section>
+
+  <div class="progreso"></div>
+</main>
+
+<script src="/_motor/vendor/gsap.min.js"></script>
+<script src="/_motor/vendor/SplitText.min.js"></script>
+<script src="/_motor/vendor/DrawSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/MotionPathPlugin.min.js"></script>
+<script src="/_motor/vendor/MorphSVGPlugin.min.js"></script>
+<script src="/_motor/vendor/CustomEase.min.js"></script>
+<script src="/_motor/kit.js"></script>
+<script src="/_motor/video.js"></script>
+<script>
+Video.global(({ tl, total }) => {
+  tl.fromTo('.progreso', { scaleX: 0 }, { scaleX: 1, duration: total, ease: 'none' }, 0);
+});
+const entra = (tl, el, pos) => tl.from(el, { y: 50, opacity: 0, duration: 0.7, ease: 'suave' }, pos);
+const luz = (tl, $, dur) => tl.to($('.luces'), { '--lx': '65%', duration: dur, ease: 'none' }, 0);
+const salta = (tl, el, pos) => tl.from(el, { scale: 0, opacity: 0, transformOrigin: '50% 50%', duration: 0.45, ease: 'tension' }, pos);
+const gira = (tl, el, dur, pos) => tl.to(el, { rotation: 360 * Math.round(dur), duration: dur, ease: 'none' }, pos);
+
+Video.escena('titulo', ({ tl, $, dur }) => {
+  const t = SplitText.create($('.titular'), { type: 'words,chars' });
+  tl.from($('.antetitulo'), { y: 24, opacity: 0, duration: 1, ease: 'suave' }, 0.2)
+    .from(t.chars, { yPercent: 70, opacity: 0, filter: 'blur(14px)', stagger: 0.024, duration: 0.9, ease: 'suave' }, 0.4)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 1.6)
+    .from($('.entradilla'), { y: 30, opacity: 0, duration: 0.8, ease: 'suave' }, 2)
+    .to($('.centro'), { scale: 1.035, duration: dur, ease: 'none' }, 0);
+});
+
+Video.escena('abre', ({ tl, $, $$, dur }) => {
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from($('.tronco'), { drawSVG: 0, duration: 1.1, ease: 'power2.inOut' }, 0.8);
+  salta(tl, $$('.grafo .m'), 1.3); entra(tl, $('.n1'), 1.4);
+  tl.from($('.rama'), { drawSVG: 0, duration: 1.3, ease: 'power2.inOut' }, 1.9);
+  $$('.grafo .r').forEach((c, i) => salta(tl, c, 2.6 + i * 0.3));
+  entra(tl, $('.n2'), 2.8);
+  salta(tl, $('.orden .pildora'), 3.6);
+  tl.from($('.ficha'), { x: 160, opacity: 0, duration: 0.8, ease: 'suave' }, 4.2)
+    .from($$('.check'), { opacity: 0, y: 24, stagger: 0.25, duration: 0.5, ease: 'suave' }, 4.7);
+  $$('.espera').forEach((e) => gira(tl, e, dur - 4.8, 4.8));
+  salta(tl, $('.si'), 7.6); tl.to($$('.espera')[0], { opacity: 0, duration: 0.2 }, 7.6);
+});
+
+Video.escena('arregla', ({ tl, $, $$, dur }) => {
+  luz(tl, $, dur); entra(tl, $('.titular'), 0.6);
+  tl.from($('.lado'), { x: -140, opacity: 0, duration: 0.8, ease: 'suave' }, 1);
+  salta(tl, $('.no'), 1.9);
+  tl.to($('.c2'), { x: 10, duration: 0.07, yoyo: true, repeat: 5, ease: 'none' }, 2.2)
+    .from($('.codigo-v'), { x: 140, opacity: 0, duration: 0.8, ease: 'suave' }, 3.4);
+  ['.p1', '.p2', '.p3', '.p4'].forEach((p, i) => tl.from($(p), { opacity: 0, x: 40, duration: 0.45, ease: 'suave' }, [4, 4.5, 5.3, 6][i]));
+  tl.to($('.no'), { scale: 0, duration: 0.25 }, 6.6).fromTo($('.espera'), { opacity: 0 }, { opacity: 1, duration: 0.2 }, 6.8);
+  gira(tl, $('.espera'), 1, 6.8);
+  tl.to($('.espera'), { opacity: 0, duration: 0.15 }, 7.7);
+  salta(tl, $('.c2 .si'), 7.7);
+  tl.from($('.p5'), { opacity: 0, x: 40, duration: 0.45, ease: 'suave' }, 7.7);
+  salta(tl, $('.abajo'), 8.6);
+  tl.to($('.abajo .pildora'), { scale: 1.05, duration: 0.3, yoyo: true, repeat: 1 }, 10.2);
+});
+
+Video.escena('busca', ({ tl, $, $$ }) => {
+  entra(tl, $('.titular'), 0.6);
+  tl.from($('.hoja'), { y: 140, opacity: 0, duration: 0.8, ease: 'suave' }, 1.1)
+    .from($$('.l'), { scaleX: 0, transformOrigin: '0% 50%', stagger: 0.08, duration: 0.5, ease: 'suave' }, 1.5)
+    .fromTo($('.foco'), { y: -130 }, { y: 560, duration: 4.4, ease: 'none' }, 2.2)
+    .fromTo($('.trampa'), { opacity: 0.12 }, { opacity: 1, duration: 0.3 }, 4.7)
+    .to($('.trampa'), { scale: 1.03, duration: 0.2, yoyo: true, repeat: 3 }, 5);
+  salta(tl, $('.abajo'), 6.7);
+  tl.to($('.hoja'), { scale: 1.02, duration: 3.5, ease: 'none' }, 7);
+});
+
+Video.escena('fusiona', ({ tl, $, $$ }) => {
+  entra(tl, $('.titular'), 0.6);
+  tl.from($('.tronco'), { drawSVG: 0, duration: 1, ease: 'power2.inOut' }, 0.8);
+  salta(tl, $$('.grafo .m'), 1.2); entra(tl, $('.n1'), 1.3);
+  tl.from($('.rama'), { drawSVG: 0, duration: 2.4, ease: 'power1.inOut' }, 1.5);
+  $$('.grafo .r').forEach((c, i) => salta(tl, c, 2.3 + i * 0.4));
+  entra(tl, $('.n2'), 2.5); salta(tl, $('.union'), 3.8);
+  tl.to($('.union'), { scale: 1.35, transformOrigin: '50% 50%', duration: 0.35, yoyo: true, repeat: 3, ease: 'sine.inOut' }, 4.6);
+});
+
+Video.escena('cierre', ({ tl, $, $$, dur }) => {
+  tl.from($$('.frases > div'), { y: 70, opacity: 0, filter: 'blur(10px)', stagger: 1.4, duration: 0.9, ease: 'suave' }, 0.7)
+    .from($('.resalte'), { '--r': 0, duration: 0.7, ease: 'expo.inOut' }, 3)
+    .to($('.frases'), { scale: 1.04, duration: dur, ease: 'none' }, 0)
+    .to($('.centro'), { opacity: 0, duration: 0.5, ease: 'power2.in' }, dur - 0.5);
+});
+</script>
+</body>
+</html>
